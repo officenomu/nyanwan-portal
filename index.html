@@ -145,11 +145,15 @@ main{padding-bottom:64px}
 .box{background:var(--card);border-radius:18px;max-width:680px;width:100%;max-height:calc(100% - 32px);overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start}
 .box .hd{grid-column:1/-1;position:sticky;top:0;z-index:2;background:var(--card);display:flex;align-items:center;gap:10px;padding:12px 12px 12px 20px;border-bottom:1px solid var(--line)}
 .box .hd h3{margin:0;font-size:24px;line-height:1.2;flex:1}
-.box .ph{aspect-ratio:1;min-height:0}
+.box .mph{background:var(--pale)}
+.box .mph img{display:block;width:100%;height:auto}
+.box .mpaw{display:grid;place-items:center;aspect-ratio:1}
+.box .mpaw[hidden]{display:none}
+.box .mpaw svg{width:40%;fill:var(--line)}
 .box .b{padding:20px;display:grid;gap:8px;align-content:start}
 .x{flex:none;border:0;background:var(--pale);color:var(--ink);border-radius:50%;width:44px;height:44px;font-size:22px;cursor:pointer}
 html.lock,html.lock body{overflow:hidden}
-@media(max-width:600px){.dlg{padding:10px}.box{grid-template-columns:minmax(0,1fr);max-height:calc(100% - 20px)}}
+@media(max-width:600px){.dlg{padding:10px}.box{display:block;max-height:calc(100% - 20px)}}
 </style>
 <style>
 footer{background:var(--ink);color:var(--bg);padding:32px 0 40px}
@@ -226,11 +230,12 @@ function setView(v){
  document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===tab));
  const imp=false;$('list-view').style.display=imp?'none':'';$('bar').style.display=(imp||view==='orgs')?'none':'';$('org-head').style.display=org?'':'none';
  if(!imp)render();window.scrollTo(0,0)}
+function bigPhoto(r){const c=igCode(r.url)[2];const src=r.img?`img/${esc(r.img)}.jpg`:(c&&/^[\w-]+$/.test(c)?`thumbs/${c}.jpg`:'');const paw=`<div class="mpaw"${src?' hidden':''}>${PAW}</div>`;return src?`<img src="${src}" alt="${esc(r.name)}の写真" onerror="this.hidden=true;this.nextElementSibling.hidden=false">${paw}`:paw}
 function open(i){
  const r=all()[i];if(!r)return;
  const rows=[['種類',r.sp],['性別',r.sex],['年齢',r.age],['地域',r.area],['場所',r.place],['日付',r.date]].filter(x=>x[1]);
  const ig=!!igCode(r.url)[2];
- $('box').innerHTML=`<div class="hd">${r.st?`<span class="tag">${esc(r.st)}</span>`:''}<h3 id="dn">${esc(r.name||'（名前なし）')}</h3><button class="x" id="x" aria-label="閉じる">×</button></div><div class="ph">${photo(r)}</div><div class="b">${r.org?`<a class="lnk" href="#${slug(r.org)}" data-close="1">${esc(r.org)}のページへ</a>`:''}${rows.map(x=>`<div><span class="meta">${esc(x[0])}</span>　${esc(x[1])}</div>`).join('')}${r.txt?`<p style="margin:4px 0">${esc(r.txt)}</p>`:''}${r.url?`<a class="lnk" href="${esc(r.url)}" target="_blank" rel="noopener">${ig?'Instagramの投稿で詳しく見る →':'元の投稿・ページで詳しく見る →'}</a>`:''}<p class="meta" style="margin:0">お問い合わせは掲載元の団体・保護主さんへ直接どうぞ。</p></div>`;
+ $('box').innerHTML=`<div class="hd">${r.st?`<span class="tag">${esc(r.st)}</span>`:''}<h3 id="dn">${esc(r.name||'（名前なし）')}</h3><button class="x" id="x" aria-label="閉じる">×</button></div><div class="mph">${bigPhoto(r)}</div><div class="b">${r.org?`<a class="lnk" href="#${slug(r.org)}" data-close="1">${esc(r.org)}のページへ</a>`:''}${rows.map(x=>`<div><span class="meta">${esc(x[0])}</span>　${esc(x[1])}</div>`).join('')}${r.txt?`<p style="margin:4px 0">${esc(r.txt)}</p>`:''}${r.url?`<a class="lnk" href="${esc(r.url)}" target="_blank" rel="noopener">${ig?'Instagramの投稿で詳しく見る →':'元の投稿・ページで詳しく見る →'}</a>`:''}<p class="meta" style="margin:0">お問い合わせは掲載元の団体・保護主さんへ直接どうぞ。</p></div>`;
  $('dlg').classList.add('on');document.documentElement.classList.add('lock');$('box').scrollTop=0;$('x').focus()}
 const close=()=>{$('dlg').classList.remove('on');document.documentElement.classList.remove('lock')};
 
