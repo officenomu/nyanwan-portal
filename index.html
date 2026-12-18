@@ -101,6 +101,9 @@ main{padding-bottom:64px}
 .tag{font-size:13px;border-radius:6px;padding:0 7px;background:var(--pale);white-space:nowrap}
 .tag.none{background:transparent;border:1px dashed var(--line);color:var(--mute)}
 .tag.new{background:var(--ink);color:var(--bg)}
+.igmark{position:absolute;right:10px;bottom:10px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);border-radius:99px;padding:2px 10px}
+.igph{background:#fff;min-height:520px}
+.igph iframe{width:100%;height:100%;min-height:520px;border:0;display:block}
 .empty{border:2px dashed var(--line);border-radius:16px;padding:40px 20px;text-align:center;color:var(--mute);margin-top:14px}
 .empty h3{color:var(--ink);margin:0 0 6px}
 .lnk{color:var(--ginD);font-weight:700}
@@ -197,7 +200,8 @@ function match(r){
  if(f.sex&&r.sex!==f.sex)return false;
  if(f.kw){const h=[r.name,r.txt,r.area,r.place,r.org,r.age,r.sp].join(' ');if(!f.kw.split(/\s+/).every(w=>h.includes(w)))return false}
  return true}
-function photo(r){return r.img?`<img src="img/${esc(r.img)}.jpg" alt="${esc(r.name)}の写真" loading="lazy">`:PAW}
+const igCode=u=>((u||'').match(/instagram\.com\/(?:[\w.]+\/)?(p|reel)\/([\w-]+)/)||[]);
+function photo(r){if(!r.img&&igCode(r.url)[2])return `<span class="igmark">Instagram</span>${PAW}`;return r.img?`<img src="img/${esc(r.img)}.jpg" alt="${esc(r.name)}の写真" loading="lazy">`:PAW}
 function card(r,i){
  const sub=r.t==='events'?[r.date,r.place].filter(Boolean).join('・'):r.t==='lost'?[r.place,r.date].filter(Boolean).join('・'):[r.sex,r.age].filter(Boolean).join('・');
  return `<button class="card" data-i="${i}"><div class="ph">${photo(r)}${r.st?`<span class="st${isDone(r)?' ok':''}">${esc(r.st)}</span>`:''}</div><div class="b"><h3>${esc(r.name||'（名前なし）')}</h3><div class="meta">${esc(sub)||'&nbsp;'}</div><div class="tags">${r.sp?`<span class="tag">${esc(r.sp)}</span>`:'<span class="tag none">種類 未設定</span>'}${r.area?`<span class="tag">${esc(r.area)}</span>`:'<span class="tag none">地域 未設定</span>'}${isNew(r)?'<span class="tag new">新着</span>':''}</div>${!org&&r.org?`<div class="otag">${esc(r.org)}</div>`:''}</div></button>`}
@@ -224,7 +228,7 @@ function setView(v){
 function open(i){
  const r=all()[i];if(!r)return;
  const rows=[['種類',r.sp],['性別',r.sex],['年齢',r.age],['地域',r.area],['場所',r.place],['日付',r.date]].filter(x=>x[1]);
- $('box').innerHTML=`<div class="ph">${photo(r)}</div><div class="b"><button class="x" id="x" aria-label="閉じる">×</button>${r.st?`<span class="tag" style="justify-self:start">${esc(r.st)}</span>`:''}<h3 id="dn">${esc(r.name||'（名前なし）')}</h3>${r.org?`<a class="lnk" href="#${slug(r.org)}" data-close="1">${esc(r.org)}のページへ</a>`:''}${rows.map(x=>`<div><span class="meta">${esc(x[0])}</span>　${esc(x[1])}</div>`).join('')}${r.txt?`<p style="margin:4px 0">${esc(r.txt)}</p>`:''}${r.url?`<a class="lnk" href="${esc(r.url)}" target="_blank" rel="noopener">元の投稿・ページで詳しく見る →</a>`:''}<p class="meta" style="margin:0">お問い合わせは掲載元の団体・保護主さんへ直接どうぞ。</p></div>`;
+ const ig=igCode(r.url);$('box').innerHTML=`<div class="ph${ig[2]&&!r.img?' igph':''}">${ig[2]&&!r.img?`<iframe src="https://www.instagram.com/${ig[1]}/${esc(ig[2])}/embed/" title="Instagramの投稿" loading="lazy" allowtransparency="true" scrolling="no"></iframe>`:photo(r)}</div><div class="b"><button class="x" id="x" aria-label="閉じる">×</button>${r.st?`<span class="tag" style="justify-self:start">${esc(r.st)}</span>`:''}<h3 id="dn">${esc(r.name||'（名前なし）')}</h3>${r.org?`<a class="lnk" href="#${slug(r.org)}" data-close="1">${esc(r.org)}のページへ</a>`:''}${rows.map(x=>`<div><span class="meta">${esc(x[0])}</span>　${esc(x[1])}</div>`).join('')}${r.txt?`<p style="margin:4px 0">${esc(r.txt)}</p>`:''}${r.url?`<a class="lnk" href="${esc(r.url)}" target="_blank" rel="noopener">元の投稿・ページで詳しく見る →</a>`:''}<p class="meta" style="margin:0">お問い合わせは掲載元の団体・保護主さんへ直接どうぞ。</p></div>`;
  $('dlg').classList.add('on');$('x').focus()}
 const close=()=>$('dlg').classList.remove('on');
 
@@ -239,7 +243,7 @@ $('kw').addEventListener('input',e=>{f.kw=e.target.value.trim();render()});
 $('area').addEventListener('change',e=>{f.area=e.target.value;render()});
 $('sex').addEventListener('change',e=>{f.sex=e.target.value;render()});
 $('done').addEventListener('change',e=>{f.done=e.target.checked;render()});
-window.addEventListener('hashchange',()=>setView(location.hash.slice(1)));
+window.addEventListener('hashchange',()=>{close();setView(location.hash.slice(1))});
 
 // 団体さんがフォームから送った情報（Googleスプレッドシートの公開CSV）
 const SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vShd6TtRh4Sxqxl-gr_LeXnzXpwwgz7ZROLRVVIdAzXyE6wsQZzgTtVi-yAMWozlZGbnUTrS_q8gq3B/pub?single=true&output=csv&gid=';
@@ -260,7 +264,7 @@ function muse(text,org,day){
   out.push({t,st,name:o['名前']||(t==='events'?'譲渡会':''),sp,sex:(o['性別']||'').replace('男の子','オス').replace('女の子','メス'),age:o['年齢']||'',area:TOWNS.find(w=>hay.includes(w))||o['地域']||'',place:o['場所']||'',date,org,txt:body,url,img:'',added:day});
  }
  return out}
-const keyOf=r=>r.url||[r.t,r.name,r.org,r.t==='events'?r.date:''].join('|');
+const keyOf=r=>r.t==='events'&&r.date?['events',r.org,r.date].join('|'):(r.name?[r.t,r.name,r.org].join('|'):r.url||Math.random());
 function merge(list,extra){const m=new Map();for(const r of list.concat(extra))m.set(keyOf(r),r);return [...m.values()]}
 const sheet=g=>fetch(SHEET+g+'&t='+Date.now()).then(r=>r.ok?r.text():'').then(csv).catch(()=>[]);
 Promise.all([fetch('data.json').then(r=>r.json()),fetch('orgs.json').then(r=>r.json()).catch(()=>[]),sheet(0),sheet(1)]).then(([d,o,posts,groups])=>{
