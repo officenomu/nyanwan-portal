@@ -103,8 +103,6 @@ main{padding-bottom:64px}
 .tag.new{background:var(--ink);color:var(--bg)}
 .igmark{position:absolute;right:10px;bottom:10px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);border-radius:99px;padding:2px 10px}
 .ph img.thumb{position:absolute;inset:0}
-.igph{background:#fff;min-height:520px}
-.igph iframe{width:100%;height:100%;min-height:520px;border:0;display:block}
 .empty{border:2px dashed var(--line);border-radius:16px;padding:40px 20px;text-align:center;color:var(--mute);margin-top:14px}
 .empty h3{color:var(--ink);margin:0 0 6px}
 .lnk{color:var(--ginD);font-weight:700}
@@ -144,12 +142,14 @@ main{padding-bottom:64px}
 <style>
 .dlg{position:fixed;inset:0;background:rgba(20,12,8,.55);display:none;place-items:center;padding:16px;z-index:20}
 .dlg.on{display:grid}
-.box{background:var(--card);border-radius:18px;max-width:640px;width:100%;max-height:calc(100% - 32px);overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.box .ph{aspect-ratio:auto;min-height:260px}
+.box{background:var(--card);border-radius:18px;max-width:680px;width:100%;max-height:calc(100% - 32px);overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start}
+.box .hd{grid-column:1/-1;position:sticky;top:0;z-index:2;background:var(--card);display:flex;align-items:center;gap:10px;padding:12px 12px 12px 20px;border-bottom:1px solid var(--line)}
+.box .hd h3{margin:0;font-size:24px;line-height:1.2;flex:1}
+.box .ph{aspect-ratio:1;min-height:0}
 .box .b{padding:20px;display:grid;gap:8px;align-content:start}
-.box h3{margin:0;font-size:26px;line-height:1.15}
-.x{position:sticky;top:0;justify-self:end;border:0;background:var(--pale);border-radius:50%;width:44px;height:44px;font-size:22px;cursor:pointer}
-@media(max-width:600px){.box{grid-template-columns:minmax(0,1fr)}.box .ph{min-height:0;aspect-ratio:1}}
+.x{flex:none;border:0;background:var(--pale);color:var(--ink);border-radius:50%;width:44px;height:44px;font-size:22px;cursor:pointer}
+html.lock,html.lock body{overflow:hidden}
+@media(max-width:600px){.dlg{padding:10px}.box{grid-template-columns:minmax(0,1fr);max-height:calc(100% - 20px)}}
 </style>
 <style>
 footer{background:var(--ink);color:var(--bg);padding:32px 0 40px}
@@ -229,9 +229,10 @@ function setView(v){
 function open(i){
  const r=all()[i];if(!r)return;
  const rows=[['種類',r.sp],['性別',r.sex],['年齢',r.age],['地域',r.area],['場所',r.place],['日付',r.date]].filter(x=>x[1]);
- const ig=igCode(r.url);$('box').innerHTML=`<div class="ph${ig[2]&&!r.img?' igph':''}">${ig[2]&&!r.img?`<iframe src="https://www.instagram.com/${ig[1]}/${esc(ig[2])}/embed/" title="Instagramの投稿" loading="lazy" allowtransparency="true" scrolling="no"></iframe>`:photo(r)}</div><div class="b"><button class="x" id="x" aria-label="閉じる">×</button>${r.st?`<span class="tag" style="justify-self:start">${esc(r.st)}</span>`:''}<h3 id="dn">${esc(r.name||'（名前なし）')}</h3>${r.org?`<a class="lnk" href="#${slug(r.org)}" data-close="1">${esc(r.org)}のページへ</a>`:''}${rows.map(x=>`<div><span class="meta">${esc(x[0])}</span>　${esc(x[1])}</div>`).join('')}${r.txt?`<p style="margin:4px 0">${esc(r.txt)}</p>`:''}${r.url?`<a class="lnk" href="${esc(r.url)}" target="_blank" rel="noopener">元の投稿・ページで詳しく見る →</a>`:''}<p class="meta" style="margin:0">お問い合わせは掲載元の団体・保護主さんへ直接どうぞ。</p></div>`;
- $('dlg').classList.add('on');$('x').focus()}
-const close=()=>$('dlg').classList.remove('on');
+ const ig=!!igCode(r.url)[2];
+ $('box').innerHTML=`<div class="hd">${r.st?`<span class="tag">${esc(r.st)}</span>`:''}<h3 id="dn">${esc(r.name||'（名前なし）')}</h3><button class="x" id="x" aria-label="閉じる">×</button></div><div class="ph">${photo(r)}</div><div class="b">${r.org?`<a class="lnk" href="#${slug(r.org)}" data-close="1">${esc(r.org)}のページへ</a>`:''}${rows.map(x=>`<div><span class="meta">${esc(x[0])}</span>　${esc(x[1])}</div>`).join('')}${r.txt?`<p style="margin:4px 0">${esc(r.txt)}</p>`:''}${r.url?`<a class="lnk" href="${esc(r.url)}" target="_blank" rel="noopener">${ig?'Instagramの投稿で詳しく見る →':'元の投稿・ページで詳しく見る →'}</a>`:''}<p class="meta" style="margin:0">お問い合わせは掲載元の団体・保護主さんへ直接どうぞ。</p></div>`;
+ $('dlg').classList.add('on');document.documentElement.classList.add('lock');$('box').scrollTop=0;$('x').focus()}
+const close=()=>{$('dlg').classList.remove('on');document.documentElement.classList.remove('lock')};
 
 document.addEventListener('click',e=>{
  const c=e.target.closest('.card');if(c){open(+c.dataset.i);return}
