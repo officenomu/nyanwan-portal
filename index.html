@@ -241,7 +241,33 @@ $('sex').addEventListener('change',e=>{f.sex=e.target.value;render()});
 $('done').addEventListener('change',e=>{f.done=e.target.checked;render()});
 window.addEventListener('hashchange',()=>setView(location.hash.slice(1)));
 
-Promise.all([fetch('data.json').then(r=>r.json()),fetch('orgs.json').then(r=>r.json()).catch(()=>[])]).then(([d,o])=>{base=d;META={};o.forEach(x=>META[x.name]=x);areas();setView(location.hash.slice(1))}).catch(()=>{$('grid').innerHTML='<div class="empty">データを読み込めませんでした。</div>'});
+// 団体さんがフォームから送った情報（Googleスプレッドシートの公開CSV）
+const SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vShd6TtRh4Sxqxl-gr_LeXnzXpwwgz7ZROLRVVIdAzXyE6wsQZzgTtVi-yAMWozlZGbnUTrS_q8gq3B/pub?single=true&output=csv&gid=';
+function csv(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!=='\r')f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows}
+const KIND=[['里親','adopt'],['迷子','lost'],['イベント','events'],['譲渡会','events']];
+function muse(text,org,day){
+ const out=[];
+ for(const blk of text.split(/^\s*-{3,}\s*$/m)){
+  const o={};for(const line of blk.split('\n')){const m=line.match(/^\s*[・\-*]?\s*([^:：]{1,8})\s*[:：]\s*(.*)$/);if(m)o[m[1].trim()]=m[2].trim()}
+  if(!o['種別']&&!o['名前'])continue;
+  const k=KIND.find(x=>(o['種別']||'').includes(x[0]));const t=k?k[1]:'adopt';
+  const body=o['内容']||'';const hay=[o['地域'],o['場所'],body].join(' ');
+  const sp=/犬/.test(o['種類']||'')?'犬':/猫/.test(o['種類']||'')?'猫':'';
+  const date=((o['日付']||'').match(/\d{4}-\d{2}-\d{2}/)||[''])[0];
+  let st=t==='lost'?(/保護/.test((o['種別']||'')+body)?'保護しています':'探しています'):t==='events'?'':'保護中';
+  if(/譲渡決定|決まりました|卒業/.test(body+(o['種別']||'')))st='譲渡決定';
+  const url=/^https?:\/\//.test(o['投稿URL']||'')?o['投稿URL']:'';
+  out.push({t,st,name:o['名前']||(t==='events'?'譲渡会':''),sp,sex:(o['性別']||'').replace('男の子','オス').replace('女の子','メス'),age:o['年齢']||'',area:TOWNS.find(w=>hay.includes(w))||o['地域']||'',place:o['場所']||'',date,org,txt:body,url,img:'',added:day});
+ }
+ return out}
+const keyOf=r=>r.url||[r.t,r.name,r.org,r.t==='events'?r.date:''].join('|');
+function merge(list,extra){const m=new Map();for(const r of list.concat(extra))m.set(keyOf(r),r);return [...m.values()]}
+const sheet=g=>fetch(SHEET+g+'&t='+Date.now()).then(r=>r.ok?r.text():'').then(csv).catch(()=>[]);
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('orgs.json').then(r=>r.json()).catch(()=>[]),sheet(0),sheet(1)]).then(([d,o,posts,groups])=>{
+ META={};o.forEach(x=>META[x.name]=x);
+ groups.slice(1).forEach(g=>{const [name,id,intro,ig,fb,other]=g.map(s=>(s||'').trim());if(!name)return;const links=[['Instagram',ig],['Facebook',fb],['ホームページ',other]].filter(x=>/^https?:\/\//.test(x[1])).map(x=>({label:x[0],url:x[1]}));META[name]=Object.assign({},META[name],{name,id:/^[\w-]+$/.test(id)?id:(META[name]&&META[name].id),intro:intro||(META[name]&&META[name].intro)||'',links:links.length?links:((META[name]&&META[name].links)||[])})});
+ let extra=[];posts.slice(1).forEach(p=>{const [day,name,text]=p;if(name&&text)extra=merge(extra,muse(text,name.trim(),(day||'').trim()))});
+ const ku=new Set(extra.map(r=>r.url).filter(Boolean)),kn=new Set(extra.map(r=>[r.t,r.name,r.org].join('|')));base=d.filter(r=>!(r.url&&ku.has(r.url))&&!kn.has([r.t,r.name,r.org].join('|'))).concat(extra);areas();setView(location.hash.slice(1))}).catch(()=>{$('grid').innerHTML='<div class="empty">データを読み込めませんでした。</div>'});
 }
 </script>
 </body>
