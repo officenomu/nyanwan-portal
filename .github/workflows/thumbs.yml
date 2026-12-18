@@ -1,0 +1,23 @@
+name: Instagramのサムネイルを取り込む
+on:
+  schedule:
+    - cron: '23 */2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python scripts/fetch_thumbs.py
+      - name: 変更があればコミット
+        run: |
+          git add thumbs
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git -c user.name="thumbs-bot" -c user.email="actions@github.com" commit -m "サムネイルを追加"
+          git push
