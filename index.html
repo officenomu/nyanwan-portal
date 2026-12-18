@@ -102,6 +102,7 @@ main{padding-bottom:64px}
 .tag.none{background:transparent;border:1px dashed var(--line);color:var(--mute)}
 .tag.new{background:var(--ink);color:var(--bg)}
 .igmark{position:absolute;right:10px;bottom:10px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);border-radius:99px;padding:2px 10px}
+.ph img.thumb{position:absolute;inset:0}
 .igph{background:#fff;min-height:520px}
 .igph iframe{width:100%;height:100%;min-height:520px;border:0;display:block}
 .empty{border:2px dashed var(--line);border-radius:16px;padding:40px 20px;text-align:center;color:var(--mute);margin-top:14px}
@@ -201,7 +202,7 @@ function match(r){
  if(f.kw){const h=[r.name,r.txt,r.area,r.place,r.org,r.age,r.sp].join(' ');if(!f.kw.split(/\s+/).every(w=>h.includes(w)))return false}
  return true}
 const igCode=u=>((u||'').match(/instagram\.com\/(?:[\w.]+\/)?(p|reel)\/([\w-]+)/)||[]);
-function photo(r){if(!r.img&&igCode(r.url)[2])return `<span class="igmark">Instagram</span>${PAW}`;return r.img?`<img src="img/${esc(r.img)}.jpg" alt="${esc(r.name)}の写真" loading="lazy">`:PAW}
+function photo(r){const c=igCode(r.url)[2];if(!r.img&&c&&/^[\w-]+$/.test(c))return `${PAW}<img class="thumb" src="thumbs/${c}.jpg" alt="${esc(r.name)}の写真" loading="lazy" onerror="this.remove()"><span class="igmark">Instagram</span>`;return r.img?`<img src="img/${esc(r.img)}.jpg" alt="${esc(r.name)}の写真" loading="lazy">`:PAW}
 function card(r,i){
  const sub=r.t==='events'?[r.date,r.place].filter(Boolean).join('・'):r.t==='lost'?[r.place,r.date].filter(Boolean).join('・'):[r.sex,r.age].filter(Boolean).join('・');
  return `<button class="card" data-i="${i}"><div class="ph">${photo(r)}${r.st?`<span class="st${isDone(r)?' ok':''}">${esc(r.st)}</span>`:''}</div><div class="b"><h3>${esc(r.name||'（名前なし）')}</h3><div class="meta">${esc(sub)||'&nbsp;'}</div><div class="tags">${r.sp?`<span class="tag">${esc(r.sp)}</span>`:'<span class="tag none">種類 未設定</span>'}${r.area?`<span class="tag">${esc(r.area)}</span>`:'<span class="tag none">地域 未設定</span>'}${isNew(r)?'<span class="tag new">新着</span>':''}</div>${!org&&r.org?`<div class="otag">${esc(r.org)}</div>`:''}</div></button>`}
