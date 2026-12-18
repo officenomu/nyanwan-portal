@@ -140,6 +140,38 @@ main{padding-bottom:64px}
 
 
 <style>
+.ed{display:none;padding-block:20px 64px}
+.ed h2{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0 0 4px}
+.ed .lead{color:var(--mute);margin:0 0 16px;max-width:60ch}
+.erow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.erow .th{width:64px;height:64px;border-radius:10px;overflow:hidden;background:var(--pale);position:relative;display:grid;place-items:center}
+.erow .th img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.erow .th svg{width:50%;fill:var(--line)}
+.erow b{display:block;font-size:17px}
+.btn{border:0;background:var(--gin);color:#fff;font-weight:700;border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer;white-space:nowrap}
+.btn.sub{background:var(--pale);color:var(--ink)}
+.btn.warn{background:transparent;color:#b3261e;border:2px solid #e6b8b4}
+.adds{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.ef{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card);margin-top:14px;display:grid;gap:12px}
+.ef label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.ef input,.ef select,.ef textarea{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+.ef textarea{min-height:110px}
+.ef .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ef .acts{display:flex;flex-wrap:wrap;gap:8px}
+.emsg{font-weight:700;color:var(--ok)}
+.emsg.err{color:#b3261e}
+@media(max-width:600px){.ef .two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ed wrap" id="edit-view">
+ <h2 id="ed-title"></h2>
+ <p class="lead">直したい掲載の「修正する」を押して、変えたいところだけ書き換えて送ってください。数分でサイトに反映されます。このページのリンクは、団体さん専用です。ほかの人には教えないでください。</p>
+ <div class="adds"><button class="btn sub" data-add="adopt">＋ 里親募集を追加</button><button class="btn sub" data-add="lost">＋ 迷子情報を追加</button><button class="btn sub" data-add="events">＋ イベントを追加</button></div>
+ <div id="ed-form"></div>
+ <p class="emsg" id="ed-msg" aria-live="polite"></p>
+ <div id="ed-list"></div>
+</section>
+
+<style>
 .dlg{position:fixed;inset:0;background:rgba(20,12,8,.55);display:none;place-items:center;padding:16px;z-index:20}
 .dlg.on{display:grid}
 .box{background:var(--card);border-radius:18px;max-width:680px;width:100%;max-height:calc(100% - 32px);overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start}
@@ -183,7 +215,7 @@ const ini=n=>esc(n.replace(/^(NPO法人|一般社団法人|団体)/,'').charAt(0
 $('bar').before($('org-head'));
 
 const all=()=>base.concat(added);
-const live=r=>!(r.t==='events'&&r.date&&r.date<today);
+const live=r=>!r.hide&&!(r.t==='events'&&r.date&&r.date<today);
 const isNew=r=>r.added&&(new Date(today)-new Date(r.added))/864e5<=7;
 const isDone=r=>/決定|決まり|卒業/.test(r.st||'');
 
@@ -223,6 +255,8 @@ function render(){
  $('srcnote').style.display=kind==='adopt'?'':'none'}
 function setView(v){
  org='';
+ if((v||'').startsWith('edit=')){view='edit';document.querySelectorAll('.tabs a').forEach(a=>a.removeAttribute('aria-current'));$('import-view')&&($('import-view').style.display='none');$('list-view').style.display='none';$('bar').style.display='none';$('org-head').style.display='none';$('edit-view').style.display='block';edOpen(v);window.scrollTo(0,0);return}
+ $('edit-view').style.display='none';
  if(/^g-[\w-]+$/.test(v||'')){const n=orgs().find(x=>slug(x)===v);if(n){sub='adopt';org=n}v='orgs'}
  view=['adopt','lost','events','orgs'].includes(v)?v:'adopt';
  if(org)view='org';
@@ -252,33 +286,109 @@ $('sex').addEventListener('change',e=>{f.sex=e.target.value;render()});
 $('done').addEventListener('change',e=>{f.done=e.target.checked;render()});
 window.addEventListener('hashchange',()=>{close();setView(location.hash.slice(1))});
 
+// 団体さん専用の修正ページ（#edit=<ページID>&k=<合言葉>）
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSeG0Cz5UoXjKFFgujqvHhez_4l1uqSQX__oUtcboYm2pzKwxw/formResponse';
+let ED=null;
+const TLAB={adopt:'里親募集',lost:'迷子',events:'イベント'};
+const STS={adopt:['保護中','譲渡決定'],lost:['探しています','保護しています','解決しました'],events:['']};
+function edList(){
+ const items=all().filter(r=>r.org===ED.org&&!r.hide&&!(r.t==='events'&&r.date&&r.date<today));
+ $('ed-list').innerHTML=items.length?items.map(r=>{const i=all().indexOf(r);return `<div class="erow"><div class="th">${PAW}${smallImg(r)}</div><div><b>${esc(r.name||'（名前なし）')}</b><span class="meta">${esc(TLAB[r.t]||'')}${r.st?'・'+esc(r.st):''}${r.date?'・'+esc(r.date):''}${r.area?'・'+esc(r.area):''}</span></div><button class="btn" data-edit="${i}">修正する</button></div>`}).join(''):'<p class="meta">まだ掲載がありません。上のボタンから追加できます。</p>'}
+function smallImg(r){const c=igCode(r.url)[2];const s=r.img?`img/${esc(r.img)}.jpg`:(c&&/^[\w-]+$/.test(c)?`thumbs/${c}.jpg`:'');return s?`<img src="${s}" alt="" loading="lazy" onerror="this.remove()">`:''}
+function edForm(r,t){
+ const isNew=!r;r=r||{t,name:'',sp:'',sex:'',age:'',area:'',place:'',date:'',txt:'',url:'',st:STS[t][0]};t=r.t;
+ ED.cur={orig:isNew?null:Object.assign({},r),t,id:isNew?'':keyOf(r)};
+ const opt=(arr,v)=>arr.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
+ $('ed-form').innerHTML=`<form class="ef" id="ef"><b>${isNew?esc(TLAB[t])+'を追加':esc(r.name)+' を修正'}</b>
+ <label>名前<input id="f-name" value="${esc(r.name)}" ${isNew?'':'readonly'} placeholder="${t==='events'?'例：保護猫譲渡会（会場名）':'例：むぎ'}"></label>
+ ${t!=='events'?`<div class="two"><label>種類<select id="f-sp">${opt(['','猫','犬'],r.sp)}</select></label><label>性別<select id="f-sex">${opt(['','オス','メス'],r.sex)}</select></label></div><label>年齢<input id="f-age" value="${esc(r.age)}" placeholder="例：約8ヶ月"></label>`:''}
+ <div class="two"><label>地域<select id="f-area">${opt([''].concat(TOWNS),TOWNS.includes(r.area)?r.area:'')}</select></label><label>${t==='events'?'開催日':t==='lost'?'迷子になった日・保護した日':'日付（任意）'}<input id="f-date" type="date" value="${esc(r.date)}"></label></div>
+ <label>${t==='events'?'会場':'場所（任意）'}<input id="f-place" value="${esc(r.place)}"></label>
+ <label>内容（性格・特徴・条件など）<textarea id="f-txt">${esc(r.txt)}</textarea></label>
+ <label>Instagramなどの投稿URL（任意）<input id="f-url" type="url" value="${esc(r.url)}" placeholder="https://www.instagram.com/p/..."></label>
+ ${t!=='events'?`<label>状態<select id="f-st">${opt(STS[t],r.st)}</select></label>`:''}
+ <div class="acts"><button class="btn" type="submit">送信する</button><button class="btn sub" type="button" data-cancel="1">やめる</button>${isNew?'':'<button class="btn warn" type="button" data-hide="1">この掲載を消す</button>'}</div></form>`;
+ $('ef').scrollIntoView({behavior:'smooth',block:'start'})}
+function edBlock(hide){
+ const c=ED.cur,v=id=>{const e=$(id);return e?e.value.trim():undefined};
+ const now={name:v('f-name'),sp:v('f-sp'),sex:v('f-sex'),age:v('f-age'),area:v('f-area'),date:v('f-date'),place:v('f-place'),txt:v('f-txt'),url:v('f-url'),st:v('f-st')};
+ const JP={name:'名前',sp:'種類',sex:'性別',age:'年齢',area:'地域',date:'日付',place:'場所',txt:'内容',url:'投稿URL',st:'状態'};
+ const lines=['---','種別: '+{adopt:'里親募集',lost:'迷子',events:'イベント'}[c.t]];
+ if(c.id)lines.push('ID: '+c.id);
+ if(!now.name&&c.t!=='events')return null;
+ lines.push('名前: '+(now.name||(c.orig&&c.orig.name)||''));
+ let changed=0;
+ for(const k of Object.keys(JP)){if(k==='name'||now[k]===undefined)continue;const before=c.orig?(c.orig[k]||''):'';if(now[k]!==before&&now[k]!==''){lines.push(JP[k]+': '+now[k].replace(/\n+/g,' '));changed++}}
+ if(hide){lines.push('状態: 掲載終了');changed++}
+ if(c.t==='lost'&&now.st==='解決しました'){lines.push('状態: 掲載終了')}
+ return changed||!c.orig?lines.join('\n'):''}
+async function edSend(hide){
+ const b=edBlock(hide);const m=$('ed-msg');m.className='emsg';
+ if(b===null){m.className='emsg err';m.textContent='名前を入れてください。';return}
+ if(!b){m.className='emsg err';m.textContent='変更がありません。';return}
+ const fd=new URLSearchParams({'entry.1787102463':ED.org,'entry.1082165350':ED.k,'entry.212754466':b});
+ m.textContent='送信しています…';
+ try{await fetch(FORM,{method:'POST',mode:'no-cors',body:fd});
+  parse(b).forEach(x=>apply(base,x,ED.org,new Date().toISOString().slice(0,19)));
+  $('ed-form').innerHTML='';edList();areas();
+  m.textContent=hide?'消す依頼を送りました。数分でサイトから消えます。':'送信しました。数分でサイトに反映されます。'}
+ catch(e){m.className='emsg err';m.textContent='送信できませんでした。電波のよいところでもう一度お試しください。'}}
+function edOpen(v){
+ const q=new URLSearchParams(v);const id=q.get('edit'),k=q.get('k')||'';
+ const org=orgs().find(n=>META[n]&&META[n].id===id);
+ ED={org,k};
+ $('ed-title').textContent=org?org+'さんの修正ページ':'このリンクは使えません';
+ if(!org){$('ed-list').innerHTML='<p class="meta">リンクが正しいか、にゃんわん通信までお問い合わせください。</p>';return}
+ $('ed-form').innerHTML='';$('ed-msg').textContent='';edList()}
+document.addEventListener('click',e=>{
+ const ed=e.target.closest('[data-edit]');if(ed){edForm(all()[+ed.dataset.edit]);return}
+ const ad=e.target.closest('[data-add]');if(ad){edForm(null,ad.dataset.add);return}
+ if(e.target.closest('[data-cancel]')){$('ed-form').innerHTML='';return}
+ if(e.target.closest('[data-hide]')){edSend(true);return}
+});
+document.addEventListener('submit',e=>{if(e.target.id==='ef'){e.preventDefault();edSend(false)}});
 // 団体さんがフォームから送った情報（Googleスプレッドシートの公開CSV）
 const SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vShd6TtRh4Sxqxl-gr_LeXnzXpwwgz7ZROLRVVIdAzXyE6wsQZzgTtVi-yAMWozlZGbnUTrS_q8gq3B/pub?single=true&output=csv&gid=';
 function csv(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!=='\r')f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows}
 const KIND=[['里親','adopt'],['迷子','lost'],['イベント','events'],['譲渡会','events']];
-function muse(text,org,day){
+const FIELDS={'名前':'name','種類':'sp','性別':'sex','年齢':'age','地域':'area','場所':'place','日付':'date','内容':'txt','投稿URL':'url','状態':'st'};
+function parse(text){
  const out=[];
  for(const blk of text.split(/^\s*-{3,}\s*$/m)){
-  const o={};for(const line of blk.split('\n')){const m=line.match(/^\s*[・\-*]?\s*([^:：]{1,8})\s*[:：]\s*(.*)$/);if(m)o[m[1].trim()]=m[2].trim()}
-  if(!o['種別']&&!o['名前'])continue;
-  const k=KIND.find(x=>(o['種別']||'').includes(x[0]));const t=k?k[1]:'adopt';
-  const body=o['内容']||'';const hay=[o['地域'],o['場所'],body].join(' ');
-  const sp=/犬/.test(o['種類']||'')?'犬':/猫/.test(o['種類']||'')?'猫':'';
-  const date=((o['日付']||'').match(/\d{4}-\d{2}-\d{2}/)||[''])[0];
-  let st=t==='lost'?(/保護/.test((o['種別']||'')+body)?'保護しています':'探しています'):t==='events'?'':'保護中';
-  if(/譲渡決定|決まりました|卒業/.test(body+(o['種別']||'')))st='譲渡決定';
-  const url=/^https?:\/\//.test(o['投稿URL']||'')?o['投稿URL']:'';
-  out.push({t,st,name:o['名前']||(t==='events'?'譲渡会':''),sp,sex:(o['性別']||'').replace('男の子','オス').replace('女の子','メス'),age:o['年齢']||'',area:TOWNS.find(w=>hay.includes(w))||o['地域']||'',place:o['場所']||'',date,org,txt:body,url,img:'',added:day});
- }
+  const o={};for(const line of blk.split('\n')){const m=line.match(/^\s*[・\-*]?\s*([^:：]{1,8}|ID)\s*[:：]\s*(.*)$/);if(m&&m[2].trim())o[m[1].trim()]=m[2].trim()}
+  if(!o['種別']&&!o['名前']&&!o['ID'])continue;
+  const p={};const k=KIND.find(x=>(o['種別']||'').includes(x[0]));if(k)p.t=k[1];
+  for(const [jp,en] of Object.entries(FIELDS))if(o[jp])p[en]=o[jp];
+  if(p.sp)p.sp=/犬/.test(p.sp)?'犬':/猫/.test(p.sp)?'猫':'';
+  if(p.sex)p.sex=p.sex.replace('男の子','オス').replace('女の子','メス');
+  if(p.date)p.date=(p.date.match(/\d{4}-\d{2}-\d{2}/)||[''])[0];
+  if(p.url&&!/^https?:\/\//.test(p.url))delete p.url;
+  if(p.st&&/掲載終了|削除|非表示/.test(p.st)){p.hide=true;delete p.st}
+  if(!p.st&&/譲渡決定|決まりました|卒業/.test((p.txt||'')+(o['種別']||'')))p.st='譲渡決定';
+  if(o['ID'])p.id=o['ID'];
+  if(!p.st&&p.t==='lost'&&/保護/.test(o['種別']||''))p.lostKind='保護しています';
+  out.push(p)}
  return out}
-const keyOf=r=>r.t==='events'&&r.date?['events',r.org,r.date].join('|'):(r.name?[r.t,r.name,r.org].join('|'):r.url||Math.random());
-function merge(list,extra){const m=new Map();for(const r of list.concat(extra))m.set(keyOf(r),r);return [...m.values()]}
+const keyOf=r=>r.t==='events'&&r.date?['events',r.org,r.date].join('|'):[r.t,r.name,r.org].join('|');
+function finalize(p,org,day){
+ const r=Object.assign({t:'adopt',name:'',sp:'',sex:'',age:'',area:'',place:'',date:'',txt:'',url:'',img:''},p,{org,added:day.slice(0,10)});
+ if(!r.name&&r.t==='events')r.name='譲渡会';
+ if(!r.st)r.st=r.t==='lost'?(p.lostKind||'探しています'):r.t==='events'?'':'保護中';
+ delete r.lostKind;delete r.id;
+ if(!TOWNS.includes(r.area)){const t=TOWNS.find(w=>[r.area,r.place,r.txt].join(' ').includes(w));if(t)r.area=t}
+ return r}
+function apply(list,p,org,day){
+ const probe=Object.assign({t:'adopt'},p,{org});
+ const key=p.id||keyOf(probe);
+ const hit=list.find(r=>r.org===org&&(keyOf(r)===key||(p.url&&r.url===p.url&&r.name===probe.name)));
+ if(hit){for(const [k,v] of Object.entries(p))if(!['id','lostKind'].includes(k)&&v!==undefined&&v!=='')hit[k]=v;if(p.area&&!TOWNS.includes(hit.area)){const t=TOWNS.find(w=>hit.area.includes(w));if(t)hit.area=t}return}
+ if(p.hide||!probe.name&&probe.t!=='events')return;
+ list.push(finalize(p,org,day))}
 const sheet=g=>fetch(SHEET+g+'&t='+Date.now()).then(r=>r.ok?r.text():'').then(csv).catch(()=>[]);
 Promise.all([fetch('data.json').then(r=>r.json()),fetch('orgs.json').then(r=>r.json()).catch(()=>[]),sheet(0),sheet(1)]).then(([d,o,posts,groups])=>{
  META={};o.forEach(x=>META[x.name]=x);
  groups.slice(1).forEach(g=>{const [name,id,intro,ig,fb,other,contact]=g.map(s=>(s||'').trim());if(!name)return;const links=[['Instagram',ig],['Facebook',fb],['ホームページ',other]].filter(x=>/^https?:\/\//.test(x[1])).map(x=>({label:x[0],url:x[1]}));META[name]=Object.assign({},META[name],{name,id:/^[\w-]+$/.test(id)?id:(META[name]&&META[name].id),intro:intro||(META[name]&&META[name].intro)||'',links:links.length?links:((META[name]&&META[name].links)||[]),contact:contact||''})});
- let extra=[];posts.slice(1).forEach(p=>{const [day,name,text]=p;if(name&&text)extra=merge(extra,muse(text,name.trim(),(day||'').trim()))});
- const ku=new Set(extra.map(r=>r.url).filter(Boolean)),kn=new Set(extra.map(r=>[r.t,r.name,r.org].join('|')));base=d.filter(r=>!(r.url&&ku.has(r.url))&&!kn.has([r.t,r.name,r.org].join('|'))).concat(extra);areas();setView(location.hash.slice(1))}).catch(()=>{$('grid').innerHTML='<div class="empty">データを読み込めませんでした。</div>'});
+ base=d.slice();posts.slice(1).filter(p=>p[1]&&p[2]).map((p,i)=>[(p[0]||'').trim(),i,p]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]).forEach(([day,,p])=>{const org=p[1].trim();parse(p[2]).forEach(x=>apply(base,x,org,day))});areas();setView(location.hash.slice(1))}).catch(()=>{$('grid').innerHTML='<div class="empty">データを読み込めませんでした。</div>'});
 }
 </script>
 </body>
