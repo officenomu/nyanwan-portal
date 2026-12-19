@@ -91,7 +91,7 @@ main{padding-bottom:64px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;transition:transform .15s}
 .card:hover{transform:translateY(-3px)}
 .ph{position:relative;aspect-ratio:1;background:var(--pale);display:grid;place-items:center}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.phm img{width:100%;height:100%;object-fit:cover;display:block}
 .ph svg{width:40%;fill:var(--line)}
 .st{position:absolute;left:10px;top:10px;font-size:13px;font-weight:700;background:var(--gin);color:#fff;border-radius:99px;padding:2px 10px}
 .st.ok{background:var(--ok)}
@@ -189,11 +189,11 @@ html.orgmode .credit{display:block}
 .dbtns .line{background:#06c755;color:#fff;border-color:#06c755}
 .lnk.big{font-size:17px}
 .phs{display:grid;gap:6px}.phl{display:flex;flex-wrap:wrap;gap:8px}
-.ph{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;background:var(--pale)}
+.phm{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;background:var(--pale)}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph button{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:15px;line-height:1;cursor:pointer;padding:0}
-.ph button.up{right:auto;left:3px}
-.ph .nw{position:absolute;bottom:3px;left:3px;font-size:11px;background:var(--gin);color:#fff;border-radius:6px;padding:0 5px}
+.phm button{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:15px;line-height:1;cursor:pointer;padding:0}
+.phm button.up{right:auto;left:3px}
+.phm .nw{position:absolute;bottom:3px;left:3px;font-size:11px;background:var(--gin);color:#fff;border-radius:6px;padding:0 5px}
 .dv a:not(.back):not(.line){color:var(--ginD)}
 </style>
 <main class="wrap" id="list-view">
@@ -399,6 +399,7 @@ function render(){
  if(org)orgHead();
  const kind=org?sub:view;
  const list=all(),hits=[];list.forEach((r,i)=>{if(match(r))hits.push([r,i])});
+ if(kind!=='events')hits.sort((a,b)=>(isDone(a[0])-isDone(b[0]))||String(b[0].added||'').localeCompare(String(a[0].added||''))||(a[0].added?b[1]-a[1]:a[1]-b[1]));
  const name=(org?org+'の':'')+{adopt:'里親募集',lost:'迷子情報',events:'イベント'}[kind];
  $('count').innerHTML=`${esc(name)} <strong>${hits.length}</strong> 件`;
  $('grid').innerHTML=hits.map(([r,i])=>card(r,i)).join('');
@@ -511,7 +512,7 @@ function edForm(r,t){
  <div class="acts"><button class="btn" type="submit">送信する</button><button class="btn sub" type="button" data-cancel="1">やめる</button>${isNew?'':'<button class="btn warn" type="button" data-hide="1">この掲載を消す</button>'}</div></form>`;
  edPics();$('f-photo').onchange=async e=>{for(const f of e.target.files){try{ED.newFiles.push(await shrinkImg(f))}catch(x){}}e.target.value='';edPics()};
  $('ef').scrollIntoView({behavior:'smooth',block:'start'})}
-function edPics(){const all=ED.pics.map((u,i)=>({u,i,kind:'old'})).concat(ED.newFiles.map((u,i)=>({u,i,kind:'new'})));$('phl').innerHTML=all.length?all.map((x,n)=>`<div class="ph"><img src="${esc(x.u)}" alt="">${x.kind==='new'?'<span class="nw">新</span>':''}<button type="button" data-phdel="${x.kind}:${x.i}" aria-label="この写真を外す">×</button>${n>0&&x.kind==='old'?`<button type="button" class="up" data-phup="${x.i}" aria-label="前へ">◀</button>`:''}</div>`).join(''):'<p class="meta" style="margin:0">写真はまだありません。</p>'}
+function edPics(){const all=ED.pics.map((u,i)=>({u,i,kind:'old'})).concat(ED.newFiles.map((u,i)=>({u,i,kind:'new'})));$('phl').innerHTML=all.length?all.map((x,n)=>`<div class="phm"><img src="${esc(x.u)}" alt="">${x.kind==='new'?'<span class="nw">新</span>':''}<button type="button" data-phdel="${x.kind}:${x.i}" aria-label="この写真を外す">×</button>${n>0&&x.kind==='old'?`<button type="button" class="up" data-phup="${x.i}" aria-label="前へ">◀</button>`:''}</div>`).join(''):'<p class="meta" style="margin:0">写真はまだありません。</p>'}
 function shrinkImg(file){return new Promise((ok,ng)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1000/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.82))};im.onerror=ng;im.src=fr.result};fr.onerror=ng;fr.readAsDataURL(file)})}
 document.addEventListener('click',e=>{const d=e.target.closest('[data-phdel]');if(d){const [k,i]=d.dataset.phdel.split(':');(k==='new'?ED.newFiles:ED.pics).splice(+i,1);edPics();return}const u=e.target.closest('[data-phup]');if(u){const i=+u.dataset.phup;[ED.pics[i-1],ED.pics[i]]=[ED.pics[i],ED.pics[i-1]];edPics()}});
 function edBlock(hide){
