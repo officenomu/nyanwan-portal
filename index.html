@@ -188,6 +188,12 @@ html.orgmode .credit{display:block}
 .dbtns a,.dbtns button{display:inline-flex;align-items:center;min-height:42px;padding:6px 16px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ginD);cursor:pointer;font-size:15px}
 .dbtns .line{background:#06c755;color:#fff;border-color:#06c755}
 .lnk.big{font-size:17px}
+.phs{display:grid;gap:6px}.phl{display:flex;flex-wrap:wrap;gap:8px}
+.ph{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;background:var(--pale)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph button{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:15px;line-height:1;cursor:pointer;padding:0}
+.ph button.up{right:auto;left:3px}
+.ph .nw{position:absolute;bottom:3px;left:3px;font-size:11px;background:var(--gin);color:#fff;border-radius:6px;padding:0 5px}
 .dv a:not(.back):not(.line){color:var(--ginD)}
 </style>
 <main class="wrap" id="list-view">
@@ -324,7 +330,8 @@ function match(r){
  if(f.kw){const h=[r.name,r.txt,r.area,r.place,r.org,r.age,r.sp,r.health,r.other,r.looks].join(' ');if(!f.kw.split(/\s+/).every(w=>h.includes(w)))return false}
  return true}
 const igCode=u=>((u||'').match(/instagram\.com\/(?:[\w.]+\/)?(p|reel)\/([\w-]+)/)||[]);
-function photo(r){const c=igCode(r.url)[2];if(!r.img&&c&&/^[\w-]+$/.test(c))return `${PAW}<img class="thumb" src="thumbs/${c}.jpg" alt="${esc(r.name)}の写真" loading="lazy" onerror="this.remove()"><span class="igmark">Instagram</span>`;return r.img?`<img src="img/${esc(r.img)}.jpg" alt="${esc(r.name)}の写真" loading="lazy">`:PAW}
+function picsOf(r){if(Array.isArray(r.pics)&&r.pics.length)return r.pics.filter(okPic);const c=igCode(r.url)[2];return [r.img?`img/${r.img}.jpg`:(c&&/^[\w-]+$/.test(c)?`thumbs/${c}.jpg`:''),...(r.imgs||[]).map(x=>`img/${x}.jpg`)].filter(Boolean)}
+function photo(r){if(Array.isArray(r.pics)&&r.pics.length){const s=picsOf(r)[0];if(s)return `${PAW}<img class="thumb" src="${esc(s)}" alt="${esc(r.name)}の写真" loading="lazy" onerror="this.remove()">`}const c=igCode(r.url)[2];if(!r.img&&c&&/^[\w-]+$/.test(c))return `${PAW}<img class="thumb" src="thumbs/${c}.jpg" alt="${esc(r.name)}の写真" loading="lazy" onerror="this.remove()"><span class="igmark">Instagram</span>`;return r.img?`<img src="img/${esc(r.img)}.jpg" alt="${esc(r.name)}の写真" loading="lazy">`:PAW}
 function card(r,i){
  const sub=r.t==='events'?[r.date,r.place].filter(Boolean).join('・'):r.t==='lost'?[r.place,r.date].filter(Boolean).join('・'):[r.sex,r.age].filter(Boolean).join('・');
  return `<button class="card" data-i="${i}"><div class="ph">${photo(r)}${r.st?`<span class="st${isDone(r)?' ok':''}">${esc(r.st)}</span>`:''}</div><div class="b"><h3>${esc(r.name||'（名前なし）')}</h3><div class="meta">${esc(sub)||'&nbsp;'}</div><div class="tags">${r.sp?`<span class="tag">${esc(r.sp)}</span>`:'<span class="tag none">種類 未設定</span>'}${r.area?`<span class="tag">${esc(r.area)}</span>`:'<span class="tag none">地域 未設定</span>'}${isNew(r)?'<span class="tag new">新着</span>':''}</div>${!org&&r.org?`<div class="otag">${esc(r.org)}</div>`:''}</div></button>`}
@@ -354,7 +361,7 @@ function setView(v){
  const imp=false;$('list-view').style.display=imp?'none':'';$('bar').style.display=(imp||view==='orgs')?'none':'';$('org-head').style.display=org?'':'none';theme();
  $('maigo-box').style.display=view==='lost'?'':'none';if(view==='lost')mgLoad();
  if(!imp)render();window.scrollTo(0,0)}
-function bigPhoto(r){const c=igCode(r.url)[2];const src=r.img?`img/${esc(r.img)}.jpg`:(c&&/^[\w-]+$/.test(c)?`thumbs/${c}.jpg`:'');const paw=`<div class="mpaw"${src?' hidden':''}>${PAW}</div>`;return src?`<img src="${src}" alt="${esc(r.name)}の写真" onerror="this.hidden=true;this.nextElementSibling.hidden=false">${paw}`:paw}
+function bigPhoto(r){if(Array.isArray(r.pics)&&r.pics.length){const s=picsOf(r)[0];if(s)return `<img src="${esc(s)}" alt="${esc(r.name)}の写真">`}const c=igCode(r.url)[2];const src=r.img?`img/${esc(r.img)}.jpg`:(c&&/^[\w-]+$/.test(c)?`thumbs/${c}.jpg`:'');const paw=`<div class="mpaw"${src?' hidden':''}>${PAW}</div>`;return src?`<img src="${src}" alt="${esc(r.name)}の写真" onerror="this.hidden=true;this.nextElementSibling.hidden=false">${paw}`:paw}
 function open(i){
  const r=all()[i];if(!r)return;
  const rows=[['種類',r.sp],['性別',r.sex],['年齢',r.age],['地域',r.area],['場所',r.place],['日付',r.date]].filter(x=>x[1]);
@@ -374,7 +381,7 @@ function detail(v){
  if(!r){el.innerHTML='<p>この子の情報は見つかりませんでした。掲載が終わったのかもしれません。</p><p><a class="back" href="#adopt">← 一覧へ</a></p>';return}
  const backHref=org?'#'+slug(org):'#'+r.t;const backTxt=org?`← ${org}のページへ`:`← ${({adopt:'里親募集',lost:'迷子情報',events:'イベント'})[r.t]||'一覧'}へ`;
  const c=igCode(r.url)[2];
- const pics=[r.img?`img/${r.img}.jpg`:(c&&/^[\w-]+$/.test(c)?`thumbs/${c}.jpg`:''),...(r.imgs||[]).map(x=>`img/${x}.jpg`)].filter(Boolean);
+ const pics=picsOf(r);
  const rows=[['種類',r.sp],['性別',r.sex],['年齢',r.age],['地域',r.area],['場所',r.place],['日付',r.date]].filter(x=>x[1]);
  const T=r.t==='lost'?{txt:'特徴・性格',other:'その他・状況'}:{txt:'性格・特徴',other:'その他（募集経緯・譲渡条件など）'};
  const blk=(t,s)=>s?`<div class="blk"><h2>${t}</h2><p>${lk(s)}</p></div>`:'';
@@ -423,10 +430,10 @@ const STS={adopt:['保護中','譲渡決定'],lost:['探しています','保護
 function edList(){
  const items=all().filter(r=>r.org===ED.org&&!r.hide&&!(r.t==='events'&&r.date&&r.date<today));
  $('ed-list').innerHTML=items.length?items.map(r=>{const i=all().indexOf(r);return `<div class="erow"><div class="th">${PAW}${smallImg(r)}</div><div><b>${esc(r.name||'（名前なし）')}</b><span class="meta">${esc(TLAB[r.t]||'')}${r.st?'・'+esc(r.st):''}${r.date?'・'+esc(r.date):''}${r.area?'・'+esc(r.area):''}</span></div><button class="btn" data-edit="${i}">修正する</button></div>`}).join(''):'<p class="meta">まだ掲載がありません。上のボタンから追加できます。</p>'}
-function smallImg(r){const c=igCode(r.url)[2];const s=r.img?`img/${esc(r.img)}.jpg`:(c&&/^[\w-]+$/.test(c)?`thumbs/${c}.jpg`:'');return s?`<img src="${s}" alt="" loading="lazy" onerror="this.remove()">`:''}
+function smallImg(r){if(Array.isArray(r.pics)&&r.pics.length){const s=picsOf(r)[0];if(s)return `<img src="${esc(s)}" alt="" loading="lazy" onerror="this.remove()">`}const c=igCode(r.url)[2];const s=r.img?`img/${esc(r.img)}.jpg`:(c&&/^[\w-]+$/.test(c)?`thumbs/${c}.jpg`:'');return s?`<img src="${s}" alt="" loading="lazy" onerror="this.remove()">`:''}
 function edForm(r,t){
  const isNew=!r;r=r||{t,name:'',sp:'',sex:'',age:'',area:'',place:'',date:'',txt:'',url:'',st:STS[t][0]};t=r.t;
- ED.cur={orig:isNew?null:Object.assign({},r),t,id:isNew?'':keyOf(r)};
+ ED.cur={orig:isNew?null:Object.assign({},r),t,id:isNew?'':keyOf(r)};ED.pics=isNew?[]:picsOf(r);ED.pics0=ED.pics.join(' ');ED.newFiles=[];
  const opt=(arr,v)=>arr.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
  $('ed-form').innerHTML=`<form class="ef" id="ef"><b>${isNew?esc(TLAB[t])+'を追加':esc(r.name)+' を修正'}</b>
  <label>名前<input id="f-name" value="${esc(r.name)}" ${isNew?'':'readonly'} placeholder="${t==='events'?'例：保護猫譲渡会（会場名）':'例：むぎ'}"></label>
@@ -434,25 +441,34 @@ function edForm(r,t){
  <div class="two"><label>地域<select id="f-area">${opt([''].concat(TOWNS),TOWNS.includes(r.area)?r.area:'')}</select></label><label>${t==='events'?'開催日':t==='lost'?'迷子になった日・保護した日':'日付（任意）'}<input id="f-date" type="date" value="${esc(r.date)}"></label></div>
  <label>${t==='events'?'会場':'場所（任意）'}<input id="f-place" value="${esc(r.place)}"></label>
  <label>内容（性格・特徴・条件など）<textarea id="f-txt">${esc(r.txt)}</textarea></label>
+ ${t!=='events'?`${t==='lost'?`<label>外見の様子（毛色・柄・首輪など）<textarea id="f-looks">${esc(r.looks||'')}</textarea></label>`:''}<label>健康状況（ワクチン・手術・検査など）<textarea id="f-health">${esc(r.health||'')}</textarea></label><label>${t==='lost'?'その他・状況':'その他（募集経緯・譲渡条件など）'}<textarea id="f-other">${esc(r.other||'')}</textarea></label><label>この子の連絡先（任意・空欄なら団体の連絡先）<textarea id="f-contact" style="min-height:60px">${esc(r.contact||'')}</textarea></label>`:''}
+ <div class="phs"><b>写真</b><div class="phl" id="phl"></div><label class="btn sub" style="display:inline-flex;width:auto;cursor:pointer">＋ 写真を追加<input type="file" id="f-photo" accept="image/*" multiple hidden></label><p class="meta" style="margin:4px 0 0">いちばん左が一覧に出る写真です。「◀」で順番を前にできます。</p></div>
  <label>Instagramなどの投稿URL（任意）<input id="f-url" type="text" inputmode="url" autocapitalize="off" value="${esc(r.url)}" placeholder="https://www.instagram.com/p/..."></label>
  ${t!=='events'?`<label>状態<select id="f-st">${opt(STS[t],r.st)}</select></label>`:''}
  <div class="acts"><button class="btn" type="submit">送信する</button><button class="btn sub" type="button" data-cancel="1">やめる</button>${isNew?'':'<button class="btn warn" type="button" data-hide="1">この掲載を消す</button>'}</div></form>`;
+ edPics();$('f-photo').onchange=async e=>{for(const f of e.target.files){try{ED.newFiles.push(await shrinkImg(f))}catch(x){}}e.target.value='';edPics()};
  $('ef').scrollIntoView({behavior:'smooth',block:'start'})}
+function edPics(){const all=ED.pics.map((u,i)=>({u,i,kind:'old'})).concat(ED.newFiles.map((u,i)=>({u,i,kind:'new'})));$('phl').innerHTML=all.length?all.map((x,n)=>`<div class="ph"><img src="${esc(x.u)}" alt="">${x.kind==='new'?'<span class="nw">新</span>':''}<button type="button" data-phdel="${x.kind}:${x.i}" aria-label="この写真を外す">×</button>${n>0&&x.kind==='old'?`<button type="button" class="up" data-phup="${x.i}" aria-label="前へ">◀</button>`:''}</div>`).join(''):'<p class="meta" style="margin:0">写真はまだありません。</p>'}
+function shrinkImg(file){return new Promise((ok,ng)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1000/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.82))};im.onerror=ng;im.src=fr.result};fr.onerror=ng;fr.readAsDataURL(file)})}
+document.addEventListener('click',e=>{const d=e.target.closest('[data-phdel]');if(d){const [k,i]=d.dataset.phdel.split(':');(k==='new'?ED.newFiles:ED.pics).splice(+i,1);edPics();return}const u=e.target.closest('[data-phup]');if(u){const i=+u.dataset.phup;[ED.pics[i-1],ED.pics[i]]=[ED.pics[i],ED.pics[i-1]];edPics()}});
 function edBlock(hide){
  const c=ED.cur,v=id=>{const e=$(id);return e?e.value.trim():undefined};
- const now={name:v('f-name'),sp:v('f-sp'),sex:v('f-sex'),age:v('f-age'),area:v('f-area'),date:v('f-date'),place:v('f-place'),txt:v('f-txt'),url:v('f-url'),st:v('f-st')};
- const JP={name:'名前',sp:'種類',sex:'性別',age:'年齢',area:'地域',date:'日付',place:'場所',txt:'内容',url:'投稿URL',st:'状態'};
+ const now={name:v('f-name'),sp:v('f-sp'),sex:v('f-sex'),age:v('f-age'),area:v('f-area'),date:v('f-date'),place:v('f-place'),txt:v('f-txt'),url:v('f-url'),st:v('f-st'),health:v('f-health'),other:v('f-other'),contact:v('f-contact'),looks:v('f-looks')};
+ const JP={name:'名前',sp:'種類',sex:'性別',age:'年齢',area:'地域',date:'日付',place:'場所',txt:'内容',url:'投稿URL',st:'状態',health:'健康状況',other:'その他',contact:'連絡先',looks:'外見'};
  const lines=['---','種別: '+{adopt:'里親募集',lost:'迷子',events:'イベント'}[c.t]];
  if(c.id)lines.push('ID: '+c.id);
  if(!now.name&&c.t!=='events')return null;
  lines.push('名前: '+(now.name||(c.orig&&c.orig.name)||''));
  let changed=0;
- for(const k of Object.keys(JP)){if(k==='name'||now[k]===undefined)continue;const before=c.orig?(c.orig[k]||''):'';if(now[k]!==before&&now[k]!==''){lines.push(JP[k]+': '+now[k].replace(/\n+/g,' '));changed++}}
+ for(const k of Object.keys(JP)){if(k==='name'||now[k]===undefined)continue;const before=c.orig?(c.orig[k]||''):'';if(now[k]!==before){if(now[k]!==''){lines.push(JP[k]+': '+now[k].replace(/\r/g,'').replace(/\n/g,'\\n'));changed++}else if(before&&['health','other','contact','looks'].includes(k)){lines.push(JP[k]+': なし');changed++}}}
+ if(ED.picsFinal!==undefined&&ED.picsFinal!==ED.pics0){lines.push('写真: '+(ED.picsFinal||'なし'));changed++}
  if(hide){lines.push('状態: 掲載終了');changed++}
  if(c.t==='lost'&&now.st==='解決しました'){lines.push('状態: 掲載終了')}
  return changed||!c.orig?lines.join('\n'):''}
 async function edSend(hide){
- const b=edBlock(hide);const m=$('ed-msg');m.className='emsg';
+ const m=$('ed-msg');m.className='emsg';ED.picsFinal=undefined;
+ if(!hide&&$('phl')){try{const up=[];for(let i=0;i<ED.newFiles.length;i++){m.textContent=`写真を送っています…（${i+1}/${ED.newFiles.length}）`;const r=await fetch(MAIGO_API,{method:'POST',body:JSON.stringify({a:'orgphoto',org:ED.org,pass:ED.k,photo:ED.newFiles[i]})}).then(x=>x.json());if(!r.ok)throw new Error(r.error);up.push(r.url)}ED.picsFinal=ED.pics.concat(up).join(' ')}catch(x){m.className='emsg err';m.textContent='写真を送れませんでした：'+(x.message||'通信エラー');return}}
+ const b=edBlock(hide);
  if(b===null){m.className='emsg err';m.textContent='名前を入れてください。';return}
  if(!b){m.className='emsg err';m.textContent='変更がありません。';return}
  const fd=new URLSearchParams({'entry.1787102463':ED.org,'entry.1082165350':ED.k,'entry.212754466':b});
@@ -506,7 +522,8 @@ document.addEventListener('submit',e=>{if(e.target.id==='ef'){e.preventDefault()
 const SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vShd6TtRh4Sxqxl-gr_LeXnzXpwwgz7ZROLRVVIdAzXyE6wsQZzgTtVi-yAMWozlZGbnUTrS_q8gq3B/pub?single=true&output=csv&gid=';
 function csv(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!=='\r')f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows}
 const KIND=[['里親','adopt'],['迷子','lost'],['イベント','events'],['譲渡会','events']];
-const FIELDS={'名前':'name','種類':'sp','性別':'sex','年齢':'age','地域':'area','場所':'place','日付':'date','内容':'txt','投稿URL':'url','状態':'st'};
+const FIELDS={'名前':'name','種類':'sp','性別':'sex','年齢':'age','地域':'area','場所':'place','日付':'date','内容':'txt','投稿URL':'url','状態':'st','健康状況':'health','その他':'other','連絡先':'contact','外見':'looks','写真':'pics'};
+const CLR='__clear__';const okPic=u=>/^(https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]+(=w\d+)?|img\/[\w-]+\.jpg|thumbs\/[\w-]+\.jpg)$/.test(u);
 const OF={'紹介文':'intro','お問い合わせ':'contact','Instagram':'ig','Facebook':'fb','ホームページ':'hp','テーマ色':'color','画像':'img'};
 function orgInfo(text){
  const out=[];
@@ -532,7 +549,9 @@ function parse(text){
   if(!o['種別']&&!o['名前']&&!o['ID'])continue;
   if((o['種別']||'').includes('団体情報'))continue;
   const p={};const k=KIND.find(x=>(o['種別']||'').includes(x[0]));if(k)p.t=k[1];
-  for(const [jp,en] of Object.entries(FIELDS))if(o[jp])p[en]=o[jp];
+  for(const [jp,en] of Object.entries(FIELDS))if(o[jp])p[en]=o[jp].replace(/\\n/g,'\n');
+  for(const k of ['health','other','contact','looks'])if(p[k]==='なし')p[k]=CLR;
+  if(p.pics)p.pics=p.pics==='なし'?CLR:p.pics.split(/\s+/).filter(okPic);
   if(p.sp)p.sp=/犬/.test(p.sp)?'犬':/猫/.test(p.sp)?'猫':'';
   if(p.sex)p.sex=p.sex.replace('男の子','オス').replace('女の子','メス');
   if(p.date)p.date=(p.date.match(/\d{4}-\d{2}-\d{2}/)||[''])[0];
@@ -548,14 +567,14 @@ function finalize(p,org,day){
  const r=Object.assign({t:'adopt',name:'',sp:'',sex:'',age:'',area:'',place:'',date:'',txt:'',url:'',img:''},p,{org,added:day.slice(0,10)});
  if(!r.name&&r.t==='events')r.name='譲渡会';
  if(!r.st)r.st=r.t==='lost'?(p.lostKind||'探しています'):r.t==='events'?'':'保護中';
- delete r.lostKind;delete r.id;
+ delete r.lostKind;delete r.id;for(const k in r)if(r[k]===CLR)r[k]=k==='pics'?[]:'';
  if(!TOWNS.includes(r.area)){const t=TOWNS.find(w=>[r.area,r.place,r.txt].join(' ').includes(w));if(t)r.area=t}
  return r}
 function apply(list,p,org,day){
  const probe=Object.assign({t:'adopt'},p,{org});
  const key=p.id||keyOf(probe);
  const hit=list.find(r=>r.org===org&&(keyOf(r)===key||(p.url&&r.url===p.url&&r.name===probe.name)));
- if(hit){for(const [k,v] of Object.entries(p))if(!['id','lostKind'].includes(k)&&v!==undefined&&v!=='')hit[k]=v;if(p.area&&!TOWNS.includes(hit.area)){const t=TOWNS.find(w=>hit.area.includes(w));if(t)hit.area=t}return}
+ if(hit){for(const [k,v] of Object.entries(p))if(!['id','lostKind'].includes(k)&&v!==undefined&&v!==''){hit[k]=v===CLR?(k==='pics'?[]:''):v;if(k==='pics'){hit.img='';hit.imgs=[]}}if(p.area&&!TOWNS.includes(hit.area)){const t=TOWNS.find(w=>hit.area.includes(w));if(t)hit.area=t}return}
  if(p.hide||!probe.name&&probe.t!=='events')return;
  list.push(finalize(p,org,day))}
 const sheet=g=>fetch(SHEET+g+'&t='+Date.now()).then(r=>r.ok?r.text():'').then(csv).catch(()=>[]);

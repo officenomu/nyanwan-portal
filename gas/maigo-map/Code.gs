@@ -73,6 +73,7 @@ function doPost(e) {
       case 'delPost': r = ownerDel_(b, 'posts'); break;
       case 'update': r = updateCase_(b); break;
       case 'rotate': r = rotate_(b); break;
+      case 'orgphoto': r = orgPhoto_(b); break;
       default: throw new Error('不明な操作です');
     }
     return out_(r);
@@ -191,6 +192,20 @@ function rotate_(b) {
   return { ok: true, helperKey: nk };
 }
 
+/* ---------- ポータル：団体さんの写真アップロード ---------- */
+var PORTAL_SHEET = '15rgcqIouB6ahJlT0GWSTSY-EsnnFVBajcsy-uRKOmao'; // 掲載データ（非公開）
+function orgPhoto_(b) {
+  var org = clean_(b.org, 60), pass = clean_(b.pass, 40);
+  if (!org || !pass) throw new Error('団体名と合言葉が必要です');
+  var v = SpreadsheetApp.openById(PORTAL_SHEET).getSheetByName('団体').getDataRange().getValues();
+  var ok = v.some(function (r, i) { return i > 0 && String(r[0]).trim() === org && String(r[1]).trim() === pass; });
+  if (!ok) throw new Error('合言葉が違います');
+  var cache = CacheService.getScriptCache(), ck = 'op_' + Utilities.base64EncodeWebSafe(org).slice(0, 40), n = +(cache.get(ck) || 0);
+  if (n >= 60) throw new Error('写真が多すぎます。1時間ほどおいてください');
+  cache.put(ck, String(n + 1), 3600);
+  return { ok: true, url: savePhoto_(b.photo, 'portal', 'PORTAL_FOLDER', 'ポータル 掲載写真') };
+}
+
 /* ---------- 補助 ---------- */
 function pubCase_(c, nPins, updated) {
   return { id: c.id, name: c['名前'], kind: c['種類'], area: c['地域'], feature: c['特徴'], lost: c['いなくなった日'], photo: c['写真'], contact: c['連絡先'], status: c['状態'], created: c['作成日時'], updated: updated || c['作成日時'], pins: nPins };
@@ -235,21 +250,22 @@ function sheet_(kind) {
   if (!s) { setup(); s = ss_().getSheetByName(SH[kind]); }
   return s;
 }
-function savePhoto_(dataUrl, caseId) {
+function savePhoto_(dataUrl, caseId, prop, name) {
   var m = String(dataUrl).match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/);
   if (!m) throw new Error('写真の形式が読み取れません');
   var bytes = Utilities.base64Decode(m[2]);
   if (bytes.length > 1500000) throw new Error('写真が大きすぎます');
-  var folder = photoFolder_();
+  var folder = photoFolder_(prop, name);
   var f = folder.createFile(Utilities.newBlob(bytes, m[1], caseId + '_' + Date.now() + '.jpg'));
   f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
   return 'https://lh3.googleusercontent.com/d/' + f.getId() + '=w900';
 }
-function photoFolder_() {
-  var p = PropertiesService.getScriptProperties(), id = p.getProperty('PHOTO_FOLDER');
+function photoFolder_(prop, name) {
+  prop = prop || 'PHOTO_FOLDER'; name = name || '迷子さがしマップ 写真';
+  var p = PropertiesService.getScriptProperties(), id = p.getProperty(prop);
   if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
-  var f = DriveApp.createFolder('迷子さがしマップ 写真');
-  p.setProperty('PHOTO_FOLDER', f.getId());
+  var f = DriveApp.createFolder(name);
+  p.setProperty(prop, f.getId());
   return f;
 }
 function fuzz_(lat, lng) {
