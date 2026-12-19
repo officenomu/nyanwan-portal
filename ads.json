@@ -1,0 +1,14 @@
+{
+ "note": "url に Square のリンク決済URLを入れると「カードで申し込む」ボタンが出ます。空欄なら公式LINEでの申し込み案内になります。",
+ "sizes": [
+  {"id": "1", "name": "広告サイズ①", "desc": "", "plans": [
+   {"months": 6, "price": 99000, "url": ""},
+   {"months": 12, "price": 178200, "url": ""}]},
+  {"id": "2", "name": "広告サイズ②", "desc": "", "plans": [
+   {"months": 6, "price": 49500, "url": ""},
+   {"months": 12, "price": 89100, "url": ""}]},
+  {"id": "3", "name": "広告サイズ③", "desc": "", "plans": [
+   {"months": 6, "price": 27500, "url": ""},
+   {"months": 12, "price": 49500, "url": ""}]}
+ ]
+}
