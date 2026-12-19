@@ -175,7 +175,7 @@ html.orgmode .credit{display:block}
 <section class="ed wrap" id="edit-view">
  <h2 id="ed-title"></h2>
  <p class="lead">直したい掲載の「修正する」を押して、変えたいところだけ書き換えて送ってください。数分でサイトに反映されます。このページのリンクは、団体さん専用です。ほかの人には教えないでください。</p>
- <div class="adds"><button class="btn sub" data-add="adopt">＋ 里親募集を追加</button><button class="btn sub" data-add="lost">＋ 迷子情報を追加</button><button class="btn sub" data-add="events">＋ イベントを追加</button></div>
+ <div class="adds"><button class="btn" data-orgedit="1">団体ページの紹介・画像・色を変える</button><button class="btn sub" data-add="adopt">＋ 里親募集を追加</button><button class="btn sub" data-add="lost">＋ 迷子情報を追加</button><button class="btn sub" data-add="events">＋ イベントを追加</button></div>
  <div id="ed-form"></div>
  <p class="emsg" id="ed-msg" aria-live="polite"></p>
  <div id="ed-list"></div>
@@ -234,11 +234,12 @@ function counts(){for(const t of ['adopt','lost','events'])$('n-'+t).textContent
 const active=(n,t)=>all().filter(r=>r.org===n&&(!t||r.t===t)&&live(r)&&!isDone(r));
 function orgList(){
  $('count').innerHTML=`登録している団体 <strong>${orgs().length}</strong>`;
- $('grid').innerHTML=`<div class="ogrid" style="grid-column:1/-1">${orgs().map(n=>{const a=active(n),ph=a.filter(r=>r.img).slice(0,4);return `<a class="oc" href="#${slug(n)}">${META[n]&&META[n].img?`<span class="av" style="background:#fff center/cover no-repeat url('${esc(/^https?:/.test(META[n].img)?META[n].img:'orgimg/'+META[n].img)}');border:1px solid var(--line)"></span>`:`<span class="av" style="background:${col(n)}">${ini(n)}</span>`}<div><h3>${esc(n)}</h3><div class="meta">里親募集 ${active(n,'adopt').length}・迷子 ${active(n,'lost').length}・イベント ${active(n,'events').length}</div></div><div class="thumbs">${ph.map(r=>`<img src="img/${esc(r.img)}.jpg" alt="" loading="lazy">`).join('')}${'<i></i>'.repeat(4-ph.length)}</div></a>`}).join('')}</div>`}
+ $('grid').innerHTML=`<div class="ogrid" style="grid-column:1/-1">${orgs().map(n=>{const a=active(n),ph=a.filter(r=>r.img).slice(0,4);return `<a class="oc" href="#${slug(n)}">${META[n]&&META[n].img?`<span class="av" style="background:#fff center/cover no-repeat url('${esc(orgImg(META[n]))}');border:1px solid var(--line)"></span>`:`<span class="av" style="background:${col(n)}">${ini(n)}</span>`}<div><h3>${esc(n)}</h3><div class="meta">里親募集 ${active(n,'adopt').length}・迷子 ${active(n,'lost').length}・イベント ${active(n,'events').length}</div></div><div class="thumbs">${ph.map(r=>`<img src="img/${esc(r.img)}.jpg" alt="" loading="lazy">`).join('')}${'<i></i>'.repeat(4-ph.length)}</div></a>`}).join('')}</div>`}
+const orgImg=m=>!m||!m.img?'':(/^https?:\/\//.test(m.img)||m.img.includes('/')?m.img:'orgimg/'+m.img);
 function orgHead(){
  const m=META[org]||{};
- const img=m.img?(/^https?:\/\//.test(m.img)?m.img:'orgimg/'+m.img):'';
- $('org-inner').innerHTML=`${img?`<div class="hero"><img src="${esc(img)}" alt="${esc(org)}"></div>`:''}<div class="oinfo">${img?'':`<span class="av" style="background:var(--gin)">${ini(org)}</span>`}<div><h2>${esc(org)}</h2>${m.intro?`<p>${esc(m.intro)}</p>`:''}${m.contact?`<p class="ct">お問い合わせ：${esc(m.contact)}</p>`:''}<div class="links">${(m.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div></div></div><div class="sub" role="group" aria-label="表示する情報">${[['adopt','里親募集'],['lost','迷子情報'],['events','イベント']].map(([k,l])=>`<button data-s="${k}" aria-pressed="${k===sub}">${l} ${active(org,k).length}</button>`).join('')}</div>`}
+ const img=orgImg(m);
+ $('org-inner').innerHTML=`${img?`<div class="hero"><img src="${esc(img)}" alt="${esc(org)}" onerror="this.parentNode.remove()"></div>`:''}<div class="oinfo">${img?'':`<span class="av" style="background:var(--gin)">${ini(org)}</span>`}<div><h2>${esc(org)}</h2>${m.intro?`<p>${esc(m.intro)}</p>`:''}${m.contact?`<p class="ct">お問い合わせ：${esc(m.contact)}</p>`:''}<div class="links">${(m.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div></div></div><div class="sub" role="group" aria-label="表示する情報">${[['adopt','里親募集'],['lost','迷子情報'],['events','イベント']].map(([k,l])=>`<button data-s="${k}" aria-pressed="${k===sub}">${l} ${active(org,k).length}</button>`).join('')}</div>`}
 function theme(){
  const m=org?META[org]||{}:{};const c=/^#[0-9a-fA-F]{6}$/.test(m.color||'')?m.color:'';
  document.documentElement.classList.toggle('orgmode',!!org);
@@ -323,7 +324,7 @@ function edForm(r,t){
  <div class="two"><label>地域<select id="f-area">${opt([''].concat(TOWNS),TOWNS.includes(r.area)?r.area:'')}</select></label><label>${t==='events'?'開催日':t==='lost'?'迷子になった日・保護した日':'日付（任意）'}<input id="f-date" type="date" value="${esc(r.date)}"></label></div>
  <label>${t==='events'?'会場':'場所（任意）'}<input id="f-place" value="${esc(r.place)}"></label>
  <label>内容（性格・特徴・条件など）<textarea id="f-txt">${esc(r.txt)}</textarea></label>
- <label>Instagramなどの投稿URL（任意）<input id="f-url" type="url" value="${esc(r.url)}" placeholder="https://www.instagram.com/p/..."></label>
+ <label>Instagramなどの投稿URL（任意）<input id="f-url" type="text" inputmode="url" autocapitalize="off" value="${esc(r.url)}" placeholder="https://www.instagram.com/p/..."></label>
  ${t!=='events'?`<label>状態<select id="f-st">${opt(STS[t],r.st)}</select></label>`:''}
  <div class="acts"><button class="btn" type="submit">送信する</button><button class="btn sub" type="button" data-cancel="1">やめる</button>${isNew?'':'<button class="btn warn" type="button" data-hide="1">この掲載を消す</button>'}</div></form>`;
  $('ef').scrollIntoView({behavior:'smooth',block:'start'})}
@@ -351,6 +352,31 @@ async function edSend(hide){
   $('ed-form').innerHTML='';edList();areas();
   m.textContent=hide?'消す依頼を送りました。数分でサイトから消えます。':'送信しました。数分でサイトに反映されます。'}
  catch(e){m.className='emsg err';m.textContent='送信できませんでした。電波のよいところでもう一度お試しください。'}}
+function edOrgForm(){
+ const m=META[ED.org]||{};const lk=l=>((m.links||[]).find(x=>x.label===l)||{}).url||'';
+ ED.org0={intro:m.intro||'',contact:m.contact||'',ig:lk('Instagram'),fb:lk('Facebook'),hp:lk('ホームページ'),color:m.color||'',img:''};
+ $('ed-form').innerHTML=`<form class="ef" id="eo"><b>団体ページの情報を変える</b>
+ <label>紹介文<textarea id="o-intro">${esc(m.intro||'')}</textarea></label>
+ <label>お問い合わせ先<input id="o-contact" value="${esc(m.contact||'')}"></label>
+ <label>InstagramのURL<input id="o-ig" type="text" inputmode="url" autocapitalize="off" value="${esc(lk('Instagram'))}" placeholder="https://www.instagram.com/..."></label>
+ <label>FacebookのURL<input id="o-fb" type="text" inputmode="url" autocapitalize="off" value="${esc(lk('Facebook'))}"></label>
+ <label>ホームページのURL<input id="o-hp" type="text" inputmode="url" autocapitalize="off" value="${esc(lk('ホームページ'))}"></label>
+ <div class="two"><label>テーマ色<input id="o-color" type="color" value="${esc(/^#[0-9a-fA-F]{6}$/.test(m.color||'')?m.color:'#d9661f')}" style="height:48px;padding:4px"></label>
+ <label>ページ上部の画像<input id="o-img" type="text" inputmode="url" autocapitalize="off" placeholder="Instagramの投稿URL、または画像のURL"></label></div>
+ <p class="meta" style="margin:0">画像は、ロゴや写真を載せたInstagramの投稿のURLを貼るのがかんたんです（反映まで最大2時間ほど）。消したい項目には「なし」と入れてください。</p>
+ <div class="acts"><button class="btn" type="submit">送信する</button><button class="btn sub" type="button" data-cancel="1">やめる</button></div></form>`;
+ $('eo').scrollIntoView({behavior:'smooth',block:'start'})}
+async function edOrgSend(){
+ const v=id=>$(id).value.trim();const now={intro:v('o-intro').replace(/\n+/g,' '),contact:v('o-contact'),ig:v('o-ig'),fb:v('o-fb'),hp:v('o-hp'),color:v('o-color'),img:v('o-img')};
+ const JP={intro:'紹介文',contact:'お問い合わせ',ig:'Instagram',fb:'Facebook',hp:'ホームページ',color:'テーマ色',img:'画像'};
+ const lines=['---','種別: 団体情報'];
+ for(const k of Object.keys(JP)){if(now[k]&&now[k]!==ED.org0[k]&&!(k==='color'&&!ED.org0.color&&now[k]==='#d9661f'))lines.push(JP[k]+': '+now[k])}
+ const m=$('ed-msg');m.className='emsg';
+ if(lines.length<3){m.className='emsg err';m.textContent='変更がありません。';return}
+ const b=lines.join('\n');m.textContent='送信しています…';
+ try{await fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1787102463':ED.org,'entry.1082165350':ED.k,'entry.212754466':b})});
+  orgInfo(b).forEach(x=>applyOrg(ED.org,x));$('ed-form').innerHTML='';m.textContent='送信しました。数分で団体ページに反映されます。'}
+ catch(e){m.className='emsg err';m.textContent='送信できませんでした。電波のよいところでもう一度お試しください。'}}
 function edOpen(v){
  const q=new URLSearchParams(v);const id=q.get('edit'),k=q.get('k')||'';
  const org=orgs().find(n=>META[n]&&META[n].id===id);
@@ -361,20 +387,40 @@ function edOpen(v){
 document.addEventListener('click',e=>{
  const ed=e.target.closest('[data-edit]');if(ed){edForm(all()[+ed.dataset.edit]);return}
  const ad=e.target.closest('[data-add]');if(ad){edForm(null,ad.dataset.add);return}
+ if(e.target.closest('[data-orgedit]')){edOrgForm();return}
  if(e.target.closest('[data-cancel]')){$('ed-form').innerHTML='';return}
  if(e.target.closest('[data-hide]')){edSend(true);return}
 });
-document.addEventListener('submit',e=>{if(e.target.id==='ef'){e.preventDefault();edSend(false)}});
+document.addEventListener('submit',e=>{if(e.target.id==='ef'){e.preventDefault();edSend(false)}if(e.target.id==='eo'){e.preventDefault();edOrgSend()}});
 // 団体さんがフォームから送った情報（Googleスプレッドシートの公開CSV）
 const SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vShd6TtRh4Sxqxl-gr_LeXnzXpwwgz7ZROLRVVIdAzXyE6wsQZzgTtVi-yAMWozlZGbnUTrS_q8gq3B/pub?single=true&output=csv&gid=';
 function csv(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!=='\r')f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows}
 const KIND=[['里親','adopt'],['迷子','lost'],['イベント','events'],['譲渡会','events']];
 const FIELDS={'名前':'name','種類':'sp','性別':'sex','年齢':'age','地域':'area','場所':'place','日付':'date','内容':'txt','投稿URL':'url','状態':'st'};
+const OF={'紹介文':'intro','お問い合わせ':'contact','Instagram':'ig','Facebook':'fb','ホームページ':'hp','テーマ色':'color','画像':'img'};
+function orgInfo(text){
+ const out=[];
+ for(const blk of text.split(/^\s*-{3,}\s*$/m)){
+  if(!/^\s*種別\s*[:：]\s*団体情報/m.test(blk))continue;
+  const o={};for(const line of blk.split('\n')){const m=line.match(/^\s*([^:：]{1,10})\s*[:：]\s*(.*)$/);if(m&&OF[m[1].trim()]&&m[2].trim())o[OF[m[1].trim()]]=m[2].trim()}
+  out.push(o)}
+ return out}
+function applyOrg(name,o){
+ const m=META[name]=META[name]||{name,links:[]};
+ const clr=v=>v==='なし'?'':v;
+ if(o.intro)m.intro=clr(o.intro);
+ if(o.contact)m.contact=clr(o.contact);
+ if(o.color&&(/^#[0-9a-fA-F]{6}$/.test(o.color)||o.color==='なし'))m.color=clr(o.color);
+ if(o.img){const c=igCode(o.img)[2];m.img=o.img==='なし'?'':c&&/^[\w-]+$/.test(c)?`thumbs/${c}.jpg`:/^https:\/\/\S+\.(jpe?g|png|webp|gif)(\?\S*)?$/i.test(o.img)?o.img:m.img}
+ const L={ig:'Instagram',fb:'Facebook',hp:'ホームページ'};
+ for(const k of ['ig','fb','hp'])if(o[k]){m.links=(m.links||[]).filter(l=>l.label!==L[k]);if(/^https?:\/\//.test(o[k]))m.links.push({label:L[k],url:o[k]})}
+ const ord=['Instagram','Facebook','ホームページ'];m.links.sort((a,b)=>ord.indexOf(a.label)-ord.indexOf(b.label))}
 function parse(text){
  const out=[];
  for(const blk of text.split(/^\s*-{3,}\s*$/m)){
   const o={};for(const line of blk.split('\n')){const m=line.match(/^\s*[・\-*]?\s*([^:：]{1,8}|ID)\s*[:：]\s*(.*)$/);if(m&&m[2].trim())o[m[1].trim()]=m[2].trim()}
   if(!o['種別']&&!o['名前']&&!o['ID'])continue;
+  if((o['種別']||'').includes('団体情報'))continue;
   const p={};const k=KIND.find(x=>(o['種別']||'').includes(x[0]));if(k)p.t=k[1];
   for(const [jp,en] of Object.entries(FIELDS))if(o[jp])p[en]=o[jp];
   if(p.sp)p.sp=/犬/.test(p.sp)?'犬':/猫/.test(p.sp)?'猫':'';
@@ -406,7 +452,7 @@ const sheet=g=>fetch(SHEET+g+'&t='+Date.now()).then(r=>r.ok?r.text():'').then(cs
 Promise.all([fetch('data.json').then(r=>r.json()),fetch('orgs.json').then(r=>r.json()).catch(()=>[]),sheet(0),sheet(1)]).then(([d,o,posts,groups])=>{
  META={};o.forEach(x=>META[x.name]=x);
  groups.slice(1).forEach(g=>{const [name,id,intro,ig,fb,other,contact,img,color]=g.map(s=>(s||'').trim());if(!name)return;const links=[['Instagram',ig],['Facebook',fb],['ホームページ',other]].filter(x=>/^https?:\/\//.test(x[1])).map(x=>({label:x[0],url:x[1]}));META[name]=Object.assign({},META[name],{name,id:/^[\w-]+$/.test(id)?id:(META[name]&&META[name].id),intro:intro||(META[name]&&META[name].intro)||'',links:links.length?links:((META[name]&&META[name].links)||[]),contact:contact||'',img:/^[\w.-]+\.(jpe?g|png|webp)$/i.test(img)||/^https:\/\//.test(img)?img:'',color})});
- base=d.slice();posts.slice(1).filter(p=>p[1]&&p[2]).map((p,i)=>[(p[0]||'').trim(),i,p]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]).forEach(([day,,p])=>{const org=p[1].trim();parse(p[2]).forEach(x=>apply(base,x,org,day))});areas();setView(location.hash.slice(1))}).catch(()=>{$('grid').innerHTML='<div class="empty">データを読み込めませんでした。</div>'});
+ base=d.slice();posts.slice(1).filter(p=>p[1]&&p[2]).map((p,i)=>[(p[0]||'').trim(),i,p]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]).forEach(([day,,p])=>{const org=p[1].trim();parse(p[2]).forEach(x=>apply(base,x,org,day));orgInfo(p[2]).forEach(x=>applyOrg(org,x))});areas();setView(location.hash.slice(1))}).catch(()=>{$('grid').innerHTML='<div class="empty">データを読み込めませんでした。</div>'});
 }
 </script>
 </body>
