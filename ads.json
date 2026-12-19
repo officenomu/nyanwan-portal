@@ -1,14 +1,57 @@
 {
- "note": "url に Square のリンク決済URLを入れると「カードで申し込む」ボタンが出ます。空欄なら公式LINEでの申し込み案内になります。",
+ "note": "cardEnabled を true にすると、各プランに「カードで申し込む」（Squareリンク決済）ボタンが出ます。Squareの本人確認が終わるまでは false のままにする。",
  "sizes": [
-  {"id": "1", "name": "広告サイズ①", "desc": "", "plans": [
-   {"months": 6, "price": 99000, "url": ""},
-   {"months": 12, "price": 178200, "url": ""}]},
-  {"id": "2", "name": "広告サイズ②", "desc": "", "plans": [
-   {"months": 6, "price": 49500, "url": ""},
-   {"months": 12, "price": 89100, "url": ""}]},
-  {"id": "3", "name": "広告サイズ③", "desc": "", "plans": [
-   {"months": 6, "price": 27500, "url": ""},
-   {"months": 12, "price": 49500, "url": ""}]}
- ]
+  {
+   "id": "1",
+   "name": "広告サイズ①",
+   "desc": "",
+   "plans": [
+    {
+     "months": 6,
+     "price": 99000,
+     "url": "https://square.link/u/qP5DTJdy"
+    },
+    {
+     "months": 12,
+     "price": 178200,
+     "url": "https://square.link/u/nvE4aqsc"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "name": "広告サイズ②",
+   "desc": "",
+   "plans": [
+    {
+     "months": 6,
+     "price": 49500,
+     "url": "https://square.link/u/lHaaW63m"
+    },
+    {
+     "months": 12,
+     "price": 89100,
+     "url": "https://square.link/u/4ZMLhgc9"
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "name": "広告サイズ③",
+   "desc": "",
+   "plans": [
+    {
+     "months": 6,
+     "price": 27500,
+     "url": "https://square.link/u/ziAvL2md"
+    },
+    {
+     "months": 12,
+     "price": 49500,
+     "url": "https://square.link/u/ZvGExi9r"
+    }
+   ]
+  }
+ ],
+ "cardEnabled": false
 }
