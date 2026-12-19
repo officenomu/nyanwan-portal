@@ -67,9 +67,17 @@ def main():
                 print('画像なし', code)
                 continue
             data = get(html.unescape(src))
-            if len(data) < 2000 or data[:2] != b'\xff\xd8':
-                print('JPEGではない', code)
+            if len(data) < 2000:
+                print('画像が小さすぎる', code)
                 continue
+            if data[:2] != b'\xff\xd8':
+                # WebP など JPEG 以外で返ってくることがある。Pillow で JPEG に変換する
+                try:
+                    from PIL import Image
+                    Image.open(io.BytesIO(data)).verify()
+                except Exception as e:
+                    print('画像として読めない', code, data[:12], e)
+                    continue
             try:
                 from PIL import Image
                 im = Image.open(io.BytesIO(data)).convert('RGB')
