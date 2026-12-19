@@ -81,7 +81,7 @@ const KOCHI=[[32.70,132.40],[34.00,134.40]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const app=$('app');
-let S={},map,layer,timer;
+let S={},map,layer,timer,picking=null;
 
 function params(){const h=location.hash.slice(1);const [id,...rest]=h.split('&');const q=new URLSearchParams(rest.join('&'));return {id,k:q.get('k')||'',h:q.get('h')||''}}
 async function api(q){const r=await fetch(API+'?'+new URLSearchParams(q),{cache:'no-store'});const j=await r.json();if(!j.ok)throw new Error(j.error||'エラー');return j}
@@ -202,8 +202,8 @@ function paintPins(){
  if(!layer)return;layer.clearLayers();const owner=S.role==='owner';const ps=visiblePins();
  ps.forEach(p=>{const t=TYPES[p.type]||TYPES.sighting;
   const pop=`<b style="color:${t[1]}">${t[0]}</b>${p.when?`<br>${esc(fmt(p.when))}`:''}${p.note?`<br>${esc(p.note)}`:''}${p.by?`<br><span style="color:#777">${esc(p.by)}</span>`:''}${owner?`<br><button class="del" data-delpin="${esc(p.id)}">このピンを消す</button>`:''}`;
-  if(p.fuzzy){L.circle([p.lat,p.lng],{radius:p.fuzzy+40,color:t[1],weight:2,fillOpacity:.15,dashArray:'4 4'}).bindPopup(pop+'<br><span style="color:#777">（おおよその範囲）</span>').addTo(layer)}
-  else L.marker([p.lat,p.lng],{icon:icon(p.type)}).bindPopup(pop).addTo(layer)});
+  const lyr=p.fuzzy?L.circle([p.lat,p.lng],{radius:p.fuzzy+40,color:t[1],weight:2,fillOpacity:.15,dashArray:'4 4'}).bindPopup(pop+'<br><span style="color:#777">（おおよその範囲）</span>'):L.marker([p.lat,p.lng],{icon:icon(p.type)}).bindPopup(pop);
+  lyr.on('click',e=>{if(picking){setTimeout(()=>map.closePopup(),0);picking(e.latlng)}});lyr.addTo(layer)});
  const line=ps.filter(p=>p.type!=='trap').sort((a,b)=>String(a.when||a.created).localeCompare(String(b.when||b.created))).map(p=>[p.lat,p.lng]);
  if(line.length>1)L.polyline(line,{color:'#555',weight:2,dashArray:'6 6',opacity:.7}).addTo(layer);
  const pc=$('pc');if(pc)pc.textContent=`ピン ${ps.length}件`;
@@ -230,11 +230,11 @@ function pinForm(ll){
   catch(err){$('pe').textContent=err.message;$('pe').hidden=false;btn.disabled=false}}
 }
 let tmp=null;
-function cancelAdd(){S.adding=false;if(tmp){map.removeLayer(tmp);tmp=null}map.off('click');map.getContainer().style.cursor='';const b=$('addpin');if(b){b.textContent='＋ ピンを立てる';b.hidden=false}$('pinbox').innerHTML=''}
+function cancelAdd(){S.adding=false;picking=null;if(tmp){map.removeLayer(tmp);tmp=null}map.off('click');map.getContainer().style.cursor='';const b=$('addpin');if(b){b.textContent='＋ ピンを立てる';b.hidden=false}$('pinbox').innerHTML=''}
 function startAdd(){
  const b=$('addpin');b.textContent='地図をタップして場所を選んでください';
  const use=ll=>{if(!inKochi(ll)){alertBox('高知県内の場所を選んでください');return}if(tmp)tmp.setLatLng(ll);else tmp=L.marker(ll,{icon:icon('sighting'),opacity:.8}).addTo(map);b.hidden=true;pinForm(ll)};
- map.getContainer().style.cursor='crosshair';map.on('click',e=>use(e.latlng));
+ map.getContainer().style.cursor='crosshair';picking=use;map.on('click',e=>use(e.latlng));
  if(!$('gps')){const g=document.createElement('button');g.className='btn sub sm';g.id='gps';g.type='button';g.textContent='📍 今いる場所を使う';g.style.marginLeft='8px';g.onclick=()=>navigator.geolocation&&navigator.geolocation.getCurrentPosition(p=>{const ll=L.latLng(p.coords.latitude,p.coords.longitude);map.setView(ll,17);use(ll);g.remove()},()=>alertBox('現在地を取得できませんでした'),{enableHighAccuracy:true,timeout:10000});b.after(g)}
 }
 function alertBox(t){const pb=$('pinbox');pb.innerHTML=`<div class="msg err">${esc(t)}</div>`}
