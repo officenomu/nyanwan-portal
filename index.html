@@ -109,7 +109,17 @@ main{padding-bottom:64px}
 </style>
 <style>
 .oh{background:var(--pale);border-bottom:1px solid var(--line)}
-.oh .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 20px;align-items:center;padding-block:20px}
+.oh .wrap{display:grid;gap:16px;padding-block:20px}
+.oinfo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 20px;align-items:center}
+.hero{margin-inline:calc(-1*max(4vw,16px));background:color-mix(in srgb,var(--gin) 10%,var(--bg));display:grid;place-items:center;max-height:420px;overflow:hidden}
+.hero img{display:block;width:100%;max-width:900px;max-height:420px;object-fit:contain}
+.oh .ct{color:var(--ink)}
+html.orgmode .top,html.orgmode footer{display:none}
+html.orgmode{--pale:light-dark(color-mix(in srgb,var(--gin) 8%,#fff),color-mix(in srgb,var(--gin) 18%,#1a1412));--line:light-dark(color-mix(in srgb,var(--gin) 22%,#fff),color-mix(in srgb,var(--gin) 30%,#1a1412))}
+html.orgmode .oh .wrap{padding-top:0}
+.credit{display:none;text-align:center;font-size:12px;color:var(--mute);padding:24px 16px 40px}
+.credit a{color:var(--mute)}
+html.orgmode .credit{display:block}
 .av{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 30px "Zen Maru Gothic",sans-serif}
 .oh h2{margin:0;font-size:clamp(26px,4vw,36px);line-height:1.1}
 .oh p{margin:4px 0 0;color:var(--mute);max-width:60ch}
@@ -120,7 +130,7 @@ main{padding-bottom:64px}
 .sub button{border:2px solid var(--line);background:var(--card);border-radius:99px;min-height:44px;padding:0 16px;cursor:pointer;font-weight:700;white-space:nowrap}
 .sub button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .url{font-size:13px;color:var(--mute);margin-top:6px;overflow-wrap:anywhere}
-@media(max-width:700px){.oh .wrap{grid-template-columns:auto minmax(0,1fr)}.sub{grid-column:1/-1}.av{width:56px;height:56px;font-size:22px}}
+@media(max-width:700px){.av{width:56px;height:56px;font-size:22px}}
 .ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:18px;margin-top:14px}
 .oc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;color:inherit;text-decoration:none;transition:transform .15s}
 .oc:hover{transform:translateY(-3px)}
@@ -196,6 +206,7 @@ footer a.btn{background:var(--gin);color:#fff;text-decoration:none;font-weight:7
 @media(max-width:600px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <footer><div class="wrap"><div><h2>掲載を希望する団体・個人の方へ</h2><p>にゃんわん通信の公式LINEからご連絡ください。掲載中の子についてのお問い合わせは、各掲載元へ直接お願いします。</p></div><a class="btn" href="https://lin.ee/R9r74bQ" target="_blank" rel="noopener">公式LINEで連絡する</a></div></footer>
+<p class="credit">このページは <a href="#">にゃんわん通信ポータル</a> に掲載されています</p>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dn"><div class="box" id="box"></div></div>
 
 <script>
@@ -223,10 +234,17 @@ function counts(){for(const t of ['adopt','lost','events'])$('n-'+t).textContent
 const active=(n,t)=>all().filter(r=>r.org===n&&(!t||r.t===t)&&live(r)&&!isDone(r));
 function orgList(){
  $('count').innerHTML=`登録している団体 <strong>${orgs().length}</strong>`;
- $('grid').innerHTML=`<div class="ogrid" style="grid-column:1/-1">${orgs().map(n=>{const a=active(n),ph=a.filter(r=>r.img).slice(0,4);return `<a class="oc" href="#${slug(n)}"><span class="av" style="background:${col(n)}">${ini(n)}</span><div><h3>${esc(n)}</h3><div class="meta">里親募集 ${active(n,'adopt').length}・迷子 ${active(n,'lost').length}・イベント ${active(n,'events').length}</div></div><div class="thumbs">${ph.map(r=>`<img src="img/${esc(r.img)}.jpg" alt="" loading="lazy">`).join('')}${'<i></i>'.repeat(4-ph.length)}</div></a>`}).join('')}</div>`}
+ $('grid').innerHTML=`<div class="ogrid" style="grid-column:1/-1">${orgs().map(n=>{const a=active(n),ph=a.filter(r=>r.img).slice(0,4);return `<a class="oc" href="#${slug(n)}">${META[n]&&META[n].img?`<span class="av" style="background:#fff center/cover no-repeat url('${esc(/^https?:/.test(META[n].img)?META[n].img:'orgimg/'+META[n].img)}');border:1px solid var(--line)"></span>`:`<span class="av" style="background:${col(n)}">${ini(n)}</span>`}<div><h3>${esc(n)}</h3><div class="meta">里親募集 ${active(n,'adopt').length}・迷子 ${active(n,'lost').length}・イベント ${active(n,'events').length}</div></div><div class="thumbs">${ph.map(r=>`<img src="img/${esc(r.img)}.jpg" alt="" loading="lazy">`).join('')}${'<i></i>'.repeat(4-ph.length)}</div></a>`}).join('')}</div>`}
 function orgHead(){
  const m=META[org]||{};
- $('org-inner').innerHTML=`<span class="av" style="background:${col(org)}">${ini(org)}</span><div><a class="back" href="#orgs">← 保護団体一覧</a><h2>${esc(org)}</h2><p>${esc(m.intro||'団体の紹介文がここに入ります。')}</p>${m.contact?`<p>お問い合わせ：${esc(m.contact)}</p>`:''}<div class="links">${(m.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div></div><div class="sub" role="group" aria-label="表示する情報">${[['adopt','里親募集'],['lost','迷子情報'],['events','イベント']].map(([k,l])=>`<button data-s="${k}" aria-pressed="${k===sub}">${l} ${active(org,k).length}</button>`).join('')}</div>`}
+ const img=m.img?(/^https?:\/\//.test(m.img)?m.img:'orgimg/'+m.img):'';
+ $('org-inner').innerHTML=`${img?`<div class="hero"><img src="${esc(img)}" alt="${esc(org)}"></div>`:''}<div class="oinfo">${img?'':`<span class="av" style="background:var(--gin)">${ini(org)}</span>`}<div><h2>${esc(org)}</h2>${m.intro?`<p>${esc(m.intro)}</p>`:''}${m.contact?`<p class="ct">お問い合わせ：${esc(m.contact)}</p>`:''}<div class="links">${(m.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div></div></div><div class="sub" role="group" aria-label="表示する情報">${[['adopt','里親募集'],['lost','迷子情報'],['events','イベント']].map(([k,l])=>`<button data-s="${k}" aria-pressed="${k===sub}">${l} ${active(org,k).length}</button>`).join('')}</div>`}
+function theme(){
+ const m=org?META[org]||{}:{};const c=/^#[0-9a-fA-F]{6}$/.test(m.color||'')?m.color:'';
+ document.documentElement.classList.toggle('orgmode',!!org);
+ document.documentElement.style.setProperty('--gin',c||'');document.documentElement.style.setProperty('--ginD',c||'');
+ if(!c){document.documentElement.style.removeProperty('--gin');document.documentElement.style.removeProperty('--ginD')}
+ document.title=org?org:'にゃんわん通信ポータル'}
 function areas(){const s=new Set(all().map(r=>r.area).filter(Boolean));const cur=$('area').value;$('area').innerHTML='<option value="">地域すべて</option>'+TOWNS.filter(t=>s.has(t)).map(t=>`<option>${esc(t)}</option>`).join('')+'<option value="-">地域 未設定</option>';$('area').value=cur}
 function match(r){
  if(org&&r.org!==org)return false;
@@ -255,14 +273,14 @@ function render(){
  $('srcnote').style.display=kind==='adopt'?'':'none'}
 function setView(v){
  org='';
- if((v||'').startsWith('edit=')){view='edit';document.querySelectorAll('.tabs a').forEach(a=>a.removeAttribute('aria-current'));$('import-view')&&($('import-view').style.display='none');$('list-view').style.display='none';$('bar').style.display='none';$('org-head').style.display='none';$('edit-view').style.display='block';edOpen(v);window.scrollTo(0,0);return}
+ if((v||'').startsWith('edit=')){view='edit';theme();document.querySelectorAll('.tabs a').forEach(a=>a.removeAttribute('aria-current'));$('import-view')&&($('import-view').style.display='none');$('list-view').style.display='none';$('bar').style.display='none';$('org-head').style.display='none';$('edit-view').style.display='block';edOpen(v);window.scrollTo(0,0);return}
  $('edit-view').style.display='none';
  if(/^g-[\w-]+$/.test(v||'')){const n=orgs().find(x=>slug(x)===v);if(n){sub='adopt';org=n}v='orgs'}
  view=['adopt','lost','events','orgs'].includes(v)?v:'adopt';
  if(org)view='org';
  const tab=org?'orgs':view;
  document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===tab));
- const imp=false;$('list-view').style.display=imp?'none':'';$('bar').style.display=(imp||view==='orgs')?'none':'';$('org-head').style.display=org?'':'none';
+ const imp=false;$('list-view').style.display=imp?'none':'';$('bar').style.display=(imp||view==='orgs')?'none':'';$('org-head').style.display=org?'':'none';theme();
  if(!imp)render();window.scrollTo(0,0)}
 function bigPhoto(r){const c=igCode(r.url)[2];const src=r.img?`img/${esc(r.img)}.jpg`:(c&&/^[\w-]+$/.test(c)?`thumbs/${c}.jpg`:'');const paw=`<div class="mpaw"${src?' hidden':''}>${PAW}</div>`;return src?`<img src="${src}" alt="${esc(r.name)}の写真" onerror="this.hidden=true;this.nextElementSibling.hidden=false">${paw}`:paw}
 function open(i){
@@ -387,7 +405,7 @@ function apply(list,p,org,day){
 const sheet=g=>fetch(SHEET+g+'&t='+Date.now()).then(r=>r.ok?r.text():'').then(csv).catch(()=>[]);
 Promise.all([fetch('data.json').then(r=>r.json()),fetch('orgs.json').then(r=>r.json()).catch(()=>[]),sheet(0),sheet(1)]).then(([d,o,posts,groups])=>{
  META={};o.forEach(x=>META[x.name]=x);
- groups.slice(1).forEach(g=>{const [name,id,intro,ig,fb,other,contact]=g.map(s=>(s||'').trim());if(!name)return;const links=[['Instagram',ig],['Facebook',fb],['ホームページ',other]].filter(x=>/^https?:\/\//.test(x[1])).map(x=>({label:x[0],url:x[1]}));META[name]=Object.assign({},META[name],{name,id:/^[\w-]+$/.test(id)?id:(META[name]&&META[name].id),intro:intro||(META[name]&&META[name].intro)||'',links:links.length?links:((META[name]&&META[name].links)||[]),contact:contact||''})});
+ groups.slice(1).forEach(g=>{const [name,id,intro,ig,fb,other,contact,img,color]=g.map(s=>(s||'').trim());if(!name)return;const links=[['Instagram',ig],['Facebook',fb],['ホームページ',other]].filter(x=>/^https?:\/\//.test(x[1])).map(x=>({label:x[0],url:x[1]}));META[name]=Object.assign({},META[name],{name,id:/^[\w-]+$/.test(id)?id:(META[name]&&META[name].id),intro:intro||(META[name]&&META[name].intro)||'',links:links.length?links:((META[name]&&META[name].links)||[]),contact:contact||'',img:/^[\w.-]+\.(jpe?g|png|webp)$/i.test(img)||/^https:\/\//.test(img)?img:'',color})});
  base=d.slice();posts.slice(1).filter(p=>p[1]&&p[2]).map((p,i)=>[(p[0]||'').trim(),i,p]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]).forEach(([day,,p])=>{const org=p[1].trim();parse(p[2]).forEach(x=>apply(base,x,org,day))});areas();setView(location.hash.slice(1))}).catch(()=>{$('grid').innerHTML='<div class="empty">データを読み込めませんでした。</div>'});
 }
 </script>
