@@ -30,7 +30,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 <style>
 .top{background:var(--gin);color:#fff}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;padding-top:22px}
-.brand{display:flex;align-items:center;gap:12px;padding-bottom:14px}
+.brand{color:inherit;text-decoration:none;display:flex;align-items:center;gap:12px;padding-bottom:14px}
 .brand svg{width:44px;height:44px;flex:none}
 .brand h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.05;font-weight:900}
 .brand p{margin:2px 0 0;font-size:13px;opacity:.92}
@@ -43,10 +43,10 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 </style>
 <header class="top">
  <div class="wrap">
-  <div class="brand">
+  <a class="brand" href="#adopt" aria-label="トップページへ">
    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="30" r="10" fill="#fff"/><circle cx="11" cy="19" r="5" fill="#fff"/><circle cx="19" cy="11" r="5" fill="#fff"/><circle cx="29" cy="11" r="5" fill="#fff"/><circle cx="37" cy="19" r="5" fill="#fff"/></svg>
    <div><h1>にゃんわん通信ポータル</h1><p>高知の保護犬・保護猫の情報をひとつに</p></div>
-  </div>
+  </a>
   <nav class="tabs" aria-label="ページ">
    <a href="#adopt" data-v="adopt">里親募集 <b id="n-adopt">0</b></a>
    <a href="#lost" data-v="lost">迷子情報 <b id="n-lost">0</b></a>
@@ -115,7 +115,12 @@ main{padding-bottom:64px}
 .hero{margin-inline:calc(-1*max(4vw,16px));background:color-mix(in srgb,var(--gin) 10%,var(--bg));display:grid;place-items:center;max-height:420px;overflow:hidden}
 .hero img{display:block;width:100%;max-width:900px;max-height:420px;object-fit:contain}
 .oh .ct{color:var(--ink)}
-html.orgmode .top,html.orgmode footer{display:none}
+.totop{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:8;width:52px;height:52px;border-radius:50%;border:0;background:var(--gin,#d9702a);color:#fff;font:700 13px/1.1 inherit;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.22);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s;cursor:pointer}
+.totop.on{opacity:1;pointer-events:auto;transform:none}
+.totop span{font-size:20px;line-height:1}
+html.lock .totop{display:none}
+footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
+html.orgmode .top,html.orgmode footer,html.orgmode .totop{display:none}
 html.orgmode{--pale:light-dark(color-mix(in srgb,var(--gin) 8%,#fff),color-mix(in srgb,var(--gin) 18%,#1a1412));--line:light-dark(color-mix(in srgb,var(--gin) 22%,#fff),color-mix(in srgb,var(--gin) 30%,#1a1412))}
 html.orgmode .oh .wrap{padding-top:0}
 .credit{display:none;text-align:center;font-size:12px;color:var(--mute);padding:24px 16px 40px}
@@ -480,6 +485,10 @@ Promise.all([fetch('data.json').then(r=>r.json()),fetch('orgs.json').then(r=>r.j
  groups.slice(1).forEach(g=>{const [name,id,intro,ig,fb,other,contact,img,color]=g.map(s=>(s||'').trim());if(!name)return;const links=[['Instagram',ig],['Facebook',fb],['ホームページ',other]].filter(x=>/^https?:\/\//.test(x[1])).map(x=>({label:x[0],url:x[1]}));META[name]=Object.assign({},META[name],{name,id:/^[\w-]+$/.test(id)?id:(META[name]&&META[name].id),intro:intro||(META[name]&&META[name].intro)||'',links:links.length?links:((META[name]&&META[name].links)||[]),contact:contact||'',img:/^[\w.-]+\.(jpe?g|png|webp)$/i.test(img)||/^https:\/\//.test(img)?img:'',color})});
  base=d.slice();posts.slice(1).filter(p=>p[1]&&p[2]).map((p,i)=>[(p[0]||'').trim(),i,p]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]).forEach(([day,,p])=>{const org=p[1].trim();parse(p[2]).forEach(x=>apply(base,x,org,day));orgInfo(p[2]).forEach(x=>applyOrg(org,x))});areas();setView(location.hash.slice(1))}).catch(()=>{$('grid').innerHTML='<div class="empty">データを読み込めませんでした。</div>'});
 }
+</script>
+<button class="totop" id="totop" type="button" aria-label="ページの一番上へ"><div><span>↑</span><br>上へ</div></button>
+<script>
+(()=>{const b=document.getElementById('totop');const f=()=>b.classList.toggle('on',scrollY>500);addEventListener('scroll',f,{passive:true});f();b.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.querySelector('.brand').addEventListener('click',e=>{if(location.hash==='#adopt'||!location.hash){e.preventDefault();scrollTo({top:0,behavior:'smooth'})}})})();
 </script>
 </body>
 </html>
