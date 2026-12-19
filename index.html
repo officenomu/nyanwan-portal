@@ -147,6 +147,23 @@ html.orgmode .credit{display:block}
 .otag{font-size:13px;color:var(--ginD);font-weight:700}
 </style>
 <section class="oh" id="org-head" style="display:none"><div class="wrap" id="org-inner"></div></section>
+<section class="wrap mg" id="maigo-box" style="display:none">
+ <div class="mgh"><div><h2>迷子さがしマップ</h2><p>いなくなった子の目撃情報を地図に集めて、みんなで探すためのページです。高知県内なら、どなたでも作れます。</p></div><a class="mgbtn" href="maigo.html#new">＋ マップを作る</a></div>
+ <div class="mglist" id="mglist"></div>
+</section>
+<style>
+.mg{padding-top:16px}
+.mgh{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:var(--pale);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.mgh h2{margin:0 0 2px;font-size:22px}.mgh p{margin:0;font-size:14px;color:var(--mute);max-width:52ch}
+.mgbtn{flex:none;display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:999px;background:var(--gin);color:#fff;font-weight:700;text-decoration:none}
+.mglist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px;margin-top:12px}
+.mglist:empty{display:none}
+.mgc{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;color:var(--ink);text-decoration:none}
+.mgc img,.mgc .ph{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--pale);display:grid;place-items:center;font-size:28px}
+.mgc b{display:block;font-size:16px}.mgc span{font-size:13px;color:var(--mute)}
+.mgc em{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--gin);border-radius:999px;padding:1px 8px;margin-left:6px}
+.mgc em.f{background:var(--ok)}
+</style>
 <main class="wrap" id="list-view">
  <p class="count" id="count"></p>
  <div class="grid" id="grid"></div>
@@ -298,7 +315,7 @@ function render(){
  $('srcnote').style.display=kind==='adopt'?'':'none'}
 function setView(v){
  org='';
- $('sponsor-view').style.display='none';
+ $('sponsor-view').style.display='none';$('maigo-box').style.display='none';
  if(v==='sponsors'){view='sponsors';theme();document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='sponsors'));['list-view','bar','org-head','edit-view'].forEach(id=>$(id).style.display='none');$('sponsor-view').style.display='block';spRender();window.scrollTo(0,0);return}
  if((v||'').startsWith('edit=')){view='edit';theme();document.querySelectorAll('.tabs a').forEach(a=>a.removeAttribute('aria-current'));$('import-view')&&($('import-view').style.display='none');$('list-view').style.display='none';$('bar').style.display='none';$('org-head').style.display='none';$('edit-view').style.display='block';edOpen(v);window.scrollTo(0,0);return}
  $('edit-view').style.display='none';
@@ -308,6 +325,7 @@ function setView(v){
  const tab=org?'orgs':view;
  document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===tab));
  const imp=false;$('list-view').style.display=imp?'none':'';$('bar').style.display=(imp||view==='orgs')?'none':'';$('org-head').style.display=org?'':'none';theme();
+ $('maigo-box').style.display=view==='lost'?'':'none';if(view==='lost')mgLoad();
  if(!imp)render();window.scrollTo(0,0)}
 function bigPhoto(r){const c=igCode(r.url)[2];const src=r.img?`img/${esc(r.img)}.jpg`:(c&&/^[\w-]+$/.test(c)?`thumbs/${c}.jpg`:'');const paw=`<div class="mpaw"${src?' hidden':''}>${PAW}</div>`;return src?`<img src="${src}" alt="${esc(r.name)}の写真" onerror="this.hidden=true;this.nextElementSibling.hidden=false">${paw}`:paw}
 function open(i){
@@ -331,6 +349,9 @@ $('sex').addEventListener('change',e=>{f.sex=e.target.value;render()});
 $('done').addEventListener('change',e=>{f.done=e.target.checked;render()});
 window.addEventListener('hashchange',()=>{close();setView(location.hash.slice(1))});
 
+// 迷子さがしマップ
+const MAIGO_API='https://script.google.com/macros/s/AKfycbzV5nPeCrHRcWLlks0cAV_XnG7DNLd4CL2pl0ybnSPE0lmbyU9lFhUa25oGpfcrkaA/exec';let MG=null;
+function mgLoad(){if(MG||!/^https:/.test(MAIGO_API))return;MG=[];fetch(MAIGO_API+'?a=list',{cache:'no-store'}).then(r=>r.json()).then(j=>{MG=j.cases||[];$('mglist').innerHTML=MG.map(c=>`<a class="mgc" href="maigo.html#${encodeURIComponent(c.id)}">${c.photo?`<img src="${esc(c.photo)}" alt="" loading="lazy">`:`<div class="ph">${c.kind==='犬'?'🐶':'🐱'}</div>`}<div><b>${esc(c.name)}<em class="${c.status==='見つかりました'?'f':''}">${esc(c.status)}</em></b><span>${esc([c.kind,c.area].filter(Boolean).join('・'))}${c.pins?` ／ ピン${c.pins}件`:''}</span></div></a>`).join('')}).catch(()=>{MG=null})}
 // 協賛企業
 let SP=[];
 const SPL={web:'ホームページ ↗',instagram:'Instagram ↗',map:'地図 ↗'};
