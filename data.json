@@ -725,7 +725,7 @@
  },
  {
   "t": "lost",
-  "st": "保護中",
+  "st": "掲載終了（飼い主決定）",
   "name": "飼い主さん探しています",
   "sex": "",
   "age": "",
@@ -744,7 +744,8 @@
    "db3454_1a457821",
    "db3454_5009987a"
   ],
-  "src": "https://nyanwantushin.wixsite.com/portal/lost/18aee3c1-90fb-41c7-988d-5382a94b7160"
+  "src": "https://nyanwantushin.wixsite.com/portal/lost/18aee3c1-90fb-41c7-988d-5382a94b7160",
+  "hide": true
  },
  {
   "t": "lost",
