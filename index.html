@@ -52,6 +52,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
    <a href="#lost" data-v="lost">迷子情報 <b id="n-lost">0</b></a>
    <a href="#events" data-v="events">イベント <b id="n-events">0</b></a>
    <a href="#orgs" data-v="orgs">保護団体 <b id="n-orgs">0</b></a>
+   <a href="#sponsors" data-v="sponsors">協賛企業</a>
   </nav>
  </div>
 </header>
@@ -150,6 +151,24 @@ html.orgmode .credit{display:block}
 
 
 <style>
+.sp{display:none;padding-block:24px 64px}
+.sp h2{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0 0 6px}
+.sp .lead{color:var(--mute);margin:0 0 18px;max-width:60ch}
+.spgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px;align-items:start}
+.spc{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .15s}
+a.spc:hover{transform:translateY(-3px)}
+.spc img{display:block;width:100%;height:auto}
+.spc .sb{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;font-size:14px;background:var(--card)}
+.spc .sb b{font-weight:700;min-width:0}
+.spc .sb span{flex:none;color:var(--ginD);font-weight:700;white-space:nowrap}
+</style>
+<section class="sp wrap" id="sponsor-view">
+ <h2>協賛企業のみなさま</h2>
+ <p class="lead">にゃんわん通信は、こちらのみなさまのご協賛に支えられて発行しています。広告を押すと、各社のホームページやInstagramが開きます。</p>
+ <div class="spgrid" id="spgrid"></div>
+</section>
+
+<style>
 .ed{display:none;padding-block:20px 64px}
 .ed h2{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0 0 4px}
 .ed .lead{color:var(--mute);margin:0 0 16px;max-width:60ch}
@@ -205,7 +224,7 @@ footer p{margin:0;opacity:.85;font-size:15px}
 footer a.btn{background:var(--gin);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;min-height:46px;padding:0 20px;display:inline-flex;align-items:center;white-space:nowrap}
 @media(max-width:600px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<footer><div class="wrap"><div><h2>掲載を希望する団体・個人の方へ</h2><p>にゃんわん通信の公式LINEからご連絡ください。掲載中の子についてのお問い合わせは、各掲載元へ直接お願いします。</p></div><a class="btn" href="https://lin.ee/R9r74bQ" target="_blank" rel="noopener">公式LINEで連絡する</a></div></footer>
+<footer><div class="wrap"><div><h2>掲載を希望する団体・個人の方へ</h2><p>にゃんわん通信の公式LINEからご連絡ください。掲載中の子についてのお問い合わせは、各掲載元へ直接お願いします。</p></div><a class="btn" href="https://lin.ee/R9r74bQ" target="_blank" rel="noopener">公式LINEで連絡する</a><a href="#sponsors" style="color:inherit;font-size:14px;opacity:.85;grid-column:1/-1">協賛企業のみなさま →</a></div></footer>
 <p class="credit">このページは <a href="#">にゃんわん通信ポータル</a> に掲載されています</p>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dn"><div class="box" id="box"></div></div>
 
@@ -274,6 +293,8 @@ function render(){
  $('srcnote').style.display=kind==='adopt'?'':'none'}
 function setView(v){
  org='';
+ $('sponsor-view').style.display='none';
+ if(v==='sponsors'){view='sponsors';theme();document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='sponsors'));['list-view','bar','org-head','edit-view'].forEach(id=>$(id).style.display='none');$('sponsor-view').style.display='block';spRender();window.scrollTo(0,0);return}
  if((v||'').startsWith('edit=')){view='edit';theme();document.querySelectorAll('.tabs a').forEach(a=>a.removeAttribute('aria-current'));$('import-view')&&($('import-view').style.display='none');$('list-view').style.display='none';$('bar').style.display='none';$('org-head').style.display='none';$('edit-view').style.display='block';edOpen(v);window.scrollTo(0,0);return}
  $('edit-view').style.display='none';
  if(/^g-[\w-]+$/.test(v||'')){const n=orgs().find(x=>slug(x)===v);if(n){sub='adopt';org=n}v='orgs'}
@@ -305,6 +326,11 @@ $('sex').addEventListener('change',e=>{f.sex=e.target.value;render()});
 $('done').addEventListener('change',e=>{f.done=e.target.checked;render()});
 window.addEventListener('hashchange',()=>{close();setView(location.hash.slice(1))});
 
+// 協賛企業
+let SP=[];
+const SPL={web:'ホームページ ↗',instagram:'Instagram ↗',map:'地図 ↗'};
+function spRender(){$('spgrid').innerHTML=SP.map(s=>{const inner=`<img src="sponsors/${esc(s.img)}" alt="${esc(s.name)}" loading="lazy"><div class="sb"><b>${esc(s.name)}</b>${s.url?`<span>${esc(SPL[s.kind]||'開く ↗')}</span>`:''}</div>`;return s.url?`<a class="spc" href="${esc(s.url)}" target="_blank" rel="noopener sponsored">${inner}</a>`:`<div class="spc">${inner}</div>`}).join('')}
+fetch('sponsors.json').then(r=>r.json()).then(d=>{SP=d;if(view==='sponsors')spRender()}).catch(()=>{});
 // 団体さん専用の修正ページ（#edit=<ページID>&k=<合言葉>）
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSeG0Cz5UoXjKFFgujqvHhez_4l1uqSQX__oUtcboYm2pzKwxw/formResponse';
 let ED=null;

@@ -1,0 +1,122 @@
+[
+ {
+  "name": "高知動物医療センター",
+  "img": "s01.jpg",
+  "url": "https://www.alice-amc.jp/",
+  "kind": "web"
+ },
+ {
+  "name": "イタリア料理店 ピッツェリア エズ（高知パレスホテル）",
+  "img": "s02.jpg",
+  "url": "https://kochipalace.co.jp/",
+  "kind": "web"
+ },
+ {
+  "name": "株式会社 濱田水道工務店",
+  "img": "s03.jpg",
+  "url": "https://hamada-suidou.com/",
+  "kind": "web"
+ },
+ {
+  "name": "有限会社 じゃんず工房大方（isa）",
+  "img": "s04.jpg",
+  "url": "https://www.isa-kuroshio.com/",
+  "kind": "web"
+ },
+ {
+  "name": "株式会社 永野基礎",
+  "img": "s05.jpg",
+  "url": "http://www.naganokiso.com/",
+  "kind": "web"
+ },
+ {
+  "name": "西内獣医科病院",
+  "img": "s06.jpg",
+  "url": "https://www.google.com/maps/search/?api=1&query=%E8%A5%BF%E5%86%85%E7%8D%A3%E5%8C%BB%E7%A7%91%E7%97%85%E9%99%A2%20%E9%AB%98%E7%9F%A5%E7%9C%8C%E5%AE%89%E8%8A%B8%E5%B8%82%E5%9C%9F%E5%B1%852122-1",
+  "kind": "map"
+ },
+ {
+  "name": "猫雑貨店 3匹の猫",
+  "img": "s07.jpg",
+  "url": "https://www.instagram.com/sannbikino_neko/",
+  "kind": "instagram"
+ },
+ {
+  "name": "うなき社会保険労務士事務所",
+  "img": "s08.jpg",
+  "url": "http://www.sr-unaki.com/",
+  "kind": "web"
+ },
+ {
+  "name": "株式会社 R-K",
+  "img": "s09.jpg",
+  "url": "https://www.google.com/maps/search/?api=1&query=%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BER-K%20%E9%AB%98%E7%9F%A5%E5%B8%82%E7%80%AC%E6%88%B82%E4%B8%81%E7%9B%AE7-13",
+  "kind": "map"
+ },
+ {
+  "name": "エーゲットビジネス",
+  "img": "s10.jpg",
+  "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%A8%E3%83%BC%E3%82%B2%E3%83%83%E3%83%88%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%20%E9%AB%98%E7%9F%A5%E7%9C%8C%E5%90%BE%E5%B7%9D%E9%83%A1%E3%81%84%E3%81%AE%E7%94%BA%E6%9E%9D%E5%B7%9D2571-11",
+  "kind": "map"
+ },
+ {
+  "name": "有限会社 松元建設",
+  "img": "s11.jpg",
+  "url": "https://www.google.com/maps/search/?api=1&query=%E6%9C%89%E9%99%90%E4%BC%9A%E7%A4%BE%E6%9D%BE%E5%85%83%E5%BB%BA%E8%A8%AD%20%E9%AB%98%E7%9F%A5%E7%9C%8C%E9%AB%98%E5%B2%A1%E9%83%A1%E5%9B%9B%E4%B8%87%E5%8D%81%E7%94%BA%E5%8D%81%E5%B7%9D136",
+  "kind": "map"
+ },
+ {
+  "name": "はらいそ",
+  "img": "s12.jpg",
+  "url": "https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E7%9F%A5%E5%B8%82%E8%B5%A4%E7%9F%B3%E7%94%BA19%20%E3%81%AF%E3%82%89%E3%81%84%E3%81%9D",
+  "kind": "map"
+ },
+ {
+  "name": "株式会社 おち西森自動車",
+  "img": "s13.jpg",
+  "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E3%81%A1%E8%A5%BF%E6%A3%AE%E8%87%AA%E5%8B%95%E8%BB%8A%20%E9%AB%98%E7%9F%A5%E7%9C%8C%E9%AB%98%E5%B2%A1%E9%83%A1%E8%B6%8A%E7%9F%A5%E7%94%BA%E8%B6%8A%E7%9F%A5%E4%B8%99733-5",
+  "kind": "map"
+ },
+ {
+  "name": "朝峯神社",
+  "img": "s14.jpg",
+  "url": "https://www.instagram.com/asamine_jinja/",
+  "kind": "instagram"
+ },
+ {
+  "name": "dog's life（Wild & Organic）",
+  "img": "s15.jpg",
+  "url": "https://www.dogs-life.jp/",
+  "kind": "web"
+ },
+ {
+  "name": "医療法人博仁会 尾木医院",
+  "img": "s16.jpg",
+  "url": "https://www.ogiiin.com/",
+  "kind": "web"
+ },
+ {
+  "name": "デイサービス FUN＊BASE（ファンベース石立）",
+  "img": "s17.jpg",
+  "url": "https://www.instagram.com/fun_base.i/",
+  "kind": "instagram"
+ },
+ {
+  "name": "ペット可賃貸「かえるお家みつかった？」",
+  "img": "s18.jpg",
+  "url": "",
+  "kind": ""
+ },
+ {
+  "name": "株式会社 ジーエープラス",
+  "img": "s19.jpg",
+  "url": "https://www.google.com/maps/search/?api=1&query=%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E3%82%B8%E3%83%BC%E3%82%A8%E3%83%BC%E3%83%97%E3%83%A9%E3%82%B9%20%E9%AB%98%E7%9F%A5%E5%B8%82%E4%B8%80%E5%AE%AE%E7%94%BA2%E4%B8%81%E7%9B%AE2-6",
+  "kind": "map"
+ },
+ {
+  "name": "おむすび・たけざき・玉子焼 shop Takezaki",
+  "img": "s20.jpg",
+  "url": "https://www.instagram.com/shop_takezaki/",
+  "kind": "instagram"
+ }
+]
