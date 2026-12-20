@@ -213,7 +213,7 @@ html.orgmode .credit{display:block}
 .spgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px;align-items:start}
 .spc{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .15s}
 a.spc:hover{transform:translateY(-3px)}
-.spc img{display:block;width:100%;height:auto}
+.spc img{display:block;width:100%;height:auto}.spc img.tall{width:45%;max-width:170px;margin:10px auto}
 .spc .sb{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;font-size:14px;background:var(--card)}
 .spc .sb b{font-weight:700;min-width:0}
 .spc .sb span{flex:none;color:var(--ginD);font-weight:700;white-space:nowrap}
@@ -491,7 +491,7 @@ function adRender(){const go=d=>{$('adgrid').innerHTML=(d.sizeNote?`<p class="sz
 // 協賛企業
 let SP=[];
 const SPL={web:'ホームページ ↗',instagram:'Instagram ↗',map:'地図 ↗'};
-function spRender(){$('spgrid').innerHTML=SP.map(s=>{const inner=`<img src="sponsors/${esc(s.img)}" alt="${esc(s.name)}" loading="lazy"><div class="sb"><b>${esc(s.name)}</b>${s.url?`<span>${esc(SPL[s.kind]||'開く ↗')}</span>`:''}</div>`;return s.url?`<a class="spc" href="${esc(s.url)}" target="_blank" rel="noopener sponsored">${inner}</a>`:`<div class="spc">${inner}</div>`}).join('')}
+function spRender(){$('spgrid').innerHTML=SP.map(s=>{const inner=`<img src="sponsors/${esc(s.img)}"${s.tall?' class="tall"':''} alt="${esc(s.name)}" loading="lazy"><div class="sb"><b>${esc(s.name)}</b>${s.url?`<span>${esc(SPL[s.kind]||'開く ↗')}</span>`:''}</div>`;return s.url?`<a class="spc" href="${esc(s.url)}" target="_blank" rel="noopener sponsored">${inner}</a>`:`<div class="spc">${inner}</div>`}).join('')}
 fetch('sponsors.json').then(r=>r.json()).then(d=>{SP=d;if(view==='sponsors')spRender()}).catch(()=>{});
 // 団体さん専用の修正ページ（#edit=<ページID>&k=<合言葉>）
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSeG0Cz5UoXjKFFgujqvHhez_4l1uqSQX__oUtcboYm2pzKwxw/formResponse';

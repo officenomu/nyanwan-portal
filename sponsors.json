@@ -69,7 +69,8 @@
   "name": "はらいそ",
   "img": "s12.jpg",
   "url": "https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E7%9F%A5%E5%B8%82%E8%B5%A4%E7%9F%B3%E7%94%BA19%20%E3%81%AF%E3%82%89%E3%81%84%E3%81%9D",
-  "kind": "map"
+  "kind": "map",
+  "tall": true
  },
  {
   "name": "株式会社 おち西森自動車",
