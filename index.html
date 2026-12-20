@@ -52,6 +52,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
    <a href="#lost" data-v="lost">迷子情報 <b id="n-lost">0</b></a>
    <a href="#events" data-v="events">イベント <b id="n-events">0</b></a>
    <a href="#orgs" data-v="orgs">団体 <b id="n-orgs">0</b></a>
+   <a href="#paper" data-v="paper">冊子</a>
    <a href="#sponsors" data-v="sponsors">協賛企業</a>
   </nav>
  </div>
@@ -268,6 +269,26 @@ a.spc:hover{transform:translateY(-3px)}
 .law dt{background:var(--pale);font-weight:700}
 @media(max-width:560px){.law{grid-template-columns:1fr}.law dt{border-bottom:0;padding-bottom:2px}}
 </style>
+<style>
+.pp{display:none;padding-block:24px 64px}
+.pp h2{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0 0 6px}
+.pp .lead{color:var(--mute);margin:0 0 18px;max-width:60ch}
+.pplat{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;background:var(--pale);border:1px solid var(--line);border-radius:16px;padding:18px}
+.pplat .cv{flex:none;width:min(220px,46vw);aspect-ratio:210/297;border-radius:8px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:14px}
+.pplat .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.pplat .tx{flex:1 1 240px}.pplat .tx small{color:var(--ginD);font-weight:700}
+.pplat h3{margin:2px 0 6px;font-size:24px}.pplat p{margin:0 0 14px;color:var(--mute)}
+.ppbtn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:999px;background:var(--gin);color:#fff;font-weight:700;text-decoration:none}
+.ppy{margin:26px 0 8px;font-size:18px}
+.ppl{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.ppl a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none}
+.ppl a:hover{border-color:var(--gin);color:var(--ginD)}
+</style>
+<section class="pp wrap" id="paper-view">
+ <h2>冊子「にゃんわん通信」</h2>
+ <p class="lead">高知県内各所で毎月配布しているフリーペーパー（A4・全16ページ）を、ここでも読めます。押すとPDFが開きます。</p>
+ <div id="pp-body"><p class="meta">読み込んでいます…</p></div>
+</section>
 <section class="sp wrap" id="sponsor-view">
  <h2>協賛企業のみなさま</h2>
  <p class="lead">にゃんわん通信は、こちらのみなさまのご協賛に支えられて発行しています。広告を押すと、各社のホームページやInstagramが開きます。</p>
@@ -338,7 +359,7 @@ footer a.btn{background:var(--gin);color:#fff;text-decoration:none;font-weight:7
 .fsns{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.fsns span{font-size:14px;opacity:.9;flex-basis:100%}.fsns a{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;font-weight:700;font-size:15px}
 .flinks{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px}.flinks a{color:inherit;font-size:14px;opacity:.85}
 </style>
-<footer><div class="wrap"><div><h2>掲載を希望する団体・個人の方へ</h2><p>にゃんわん通信の公式LINEからご連絡ください。掲載中の子についてのお問い合わせは、各掲載元へ直接お願いします。</p></div><a class="btn" href="https://lin.ee/R9r74bQ" target="_blank" rel="noopener">公式LINEで連絡する</a><div class="fsns"><span>にゃんわん通信ポータルの新着情報をSNSでもお届けしています</span><a href="https://www.instagram.com/nyanwan.portal/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.facebook.com/profile.php?id=61597434794624" target="_blank" rel="noopener">Facebook ↗</a><a href="https://www.youtube.com/@nyanwan-portal" target="_blank" rel="noopener">YouTube ↗</a></div><div class="flinks"><a href="#sponsors">協賛企業のみなさま</a><a href="#ad">広告掲載のご案内</a><a href="#law">特定商取引法に基づく表記</a></div></div></footer>
+<footer><div class="wrap"><div><h2>掲載を希望する団体・個人の方へ</h2><p>にゃんわん通信の公式LINEからご連絡ください。掲載中の子についてのお問い合わせは、各掲載元へ直接お願いします。</p></div><a class="btn" href="https://lin.ee/R9r74bQ" target="_blank" rel="noopener">公式LINEで連絡する</a><div class="fsns"><span>にゃんわん通信ポータルの新着情報をSNSでもお届けしています</span><a href="https://www.instagram.com/nyanwan.portal/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.facebook.com/profile.php?id=61597434794624" target="_blank" rel="noopener">Facebook ↗</a><a href="https://www.youtube.com/@nyanwan-portal" target="_blank" rel="noopener">YouTube ↗</a></div><div class="flinks"><a href="#paper">冊子「にゃんわん通信」を読む</a><a href="#sponsors">協賛企業のみなさま</a><a href="#ad">広告掲載のご案内</a><a href="#law">特定商取引法に基づく表記</a></div></div></footer>
 <p class="credit">このページは <a href="#">にゃんわん通信ポータル</a> に掲載されています</p>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dn"><div class="box" id="box"></div></div>
 
@@ -419,9 +440,10 @@ function render(){
  $('srcnote').style.display=kind==='adopt'?'':'none'}
 function setView(v){
  org='';
- $('sponsor-view').style.display='none';$('detail-view').style.display='none';$('ad-view').style.display='none';$('law-view').style.display='none';
+ $('sponsor-view').style.display='none';$('paper-view').style.display='none';$('detail-view').style.display='none';$('ad-view').style.display='none';$('law-view').style.display='none';
  if(v==='ad'||v==='law'){view=v;theme();document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='sponsors'));['list-view','bar','org-head','edit-view','maigo-box'].forEach(id=>$(id).style.display='none');$(v+'-view').style.display='block';if(v==='ad')adRender();document.title=(v==='ad'?'広告掲載のご案内':'特定商取引法に基づく表記')+'｜にゃんわん通信ポータル';window.scrollTo(0,0);return}
  if((v||'').startsWith('a=')){detail(v);return}$('maigo-box').style.display='none';
+ if(v==='paper'){view='paper';theme();document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='paper'));['list-view','bar','org-head','edit-view'].forEach(id=>$(id).style.display='none');$('paper-view').style.display='block';ppLoad();document.title='冊子「にゃんわん通信」｜にゃんわん通信ポータル';window.scrollTo(0,0);return}
  if(v==='sponsors'){view='sponsors';theme();document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='sponsors'));['list-view','bar','org-head','edit-view'].forEach(id=>$(id).style.display='none');$('sponsor-view').style.display='block';spRender();window.scrollTo(0,0);return}
  if((v||'').startsWith('edit=')){view='edit';theme();document.querySelectorAll('.tabs a').forEach(a=>a.removeAttribute('aria-current'));$('import-view')&&($('import-view').style.display='none');$('list-view').style.display='none';$('bar').style.display='none';$('org-head').style.display='none';$('edit-view').style.display='block';edOpen(v);window.scrollTo(0,0);return}
  $('edit-view').style.display='none';
@@ -496,6 +518,16 @@ function adRender(){const go=d=>{$('adgrid').innerHTML=(d.sizeNote?`<p class="sz
 // 協賛企業
 let SP=[];
 const SPL={web:'ホームページ ↗',instagram:'Instagram ↗',map:'地図 ↗'};
+const PAPER_API='https://script.google.com/macros/s/AKfycbybC4EI5Au9X8TW86UVrrQ7rRnu27LI9B2Eal_pD6YTrn4PVnYimpTfEcAKTlC-fci9TQ/exec';let PP=null;
+const ppSafe=u=>/^https:\/\/drive\.google\.com\//.test(String(u||''))?u:'';
+async function ppLoad(){const b=$('pp-body');if(!PP){try{PP=await fetch(PAPER_API).then(x=>x.json())}catch(x){PP={issues:[],error:1}}}
+ const L=PP.latest,I=(PP.issues||[]).filter(x=>ppSafe(x.url));
+ if(!L||!ppSafe(L.url)){b.innerHTML=`<div class="empty"><h3>${PP.error?'冊子を読み込めませんでした':'冊子はまだありません'}</h3>${PP.error?'時間をおいて、もう一度開いてください。':'最新号が入ると、ここに表示されます。'}</div>`;return}
+ const cv=ppSafe(L.cover);
+ let h=`<div class="pplat"><a class="cv" href="${esc(L.url)}" target="_blank" rel="noopener">${cv?`<img src="${esc(cv)}" alt="${esc(L.title)}の表紙" onerror="this.replaceWith('表紙を表示できません')">`:'表紙'}</a><div class="tx"><small>最新号</small><h3>${esc(L.title)}</h3><p>${esc(L.summary||'')}</p><a class="ppbtn" href="${esc(L.url)}" target="_blank" rel="noopener">最新号を読む（PDF）</a></div></div>`;
+ const rest=I.filter(x=>!(x.year===L.year&&x.month===L.month)),ys=[...new Set(rest.map(x=>x.year))];
+ if(rest.length)h+='<h3 class="ppy" style="font-size:20px">バックナンバー</h3>'+ys.map(y=>`<h4 class="ppy">${esc(y)}年</h4><ul class="ppl">${rest.filter(x=>x.year===y).map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.month)}月号</a></li>`).join('')}</ul>`).join('');
+ b.innerHTML=h}
 function spRender(){$('spgrid').innerHTML=SP.map(s=>{const inner=`<img src="sponsors/${esc(s.img)}"${s.tall?' class="tall"':''} alt="${esc(s.name)}" loading="lazy"><div class="sb"><b>${esc(s.name)}</b>${s.url?`<span>${esc(SPL[s.kind]||'開く ↗')}</span>`:''}</div>`;return s.url?`<a class="spc" href="${esc(s.url)}" target="_blank" rel="noopener sponsored">${inner}</a>`:`<div class="spc">${inner}</div>`}).join('')}
 fetch('sponsors.json').then(r=>r.json()).then(d=>{SP=d;if(view==='sponsors')spRender()}).catch(()=>{});
 // 団体さん専用の修正ページ（#edit=<ページID>&k=<合言葉>）
