@@ -365,7 +365,7 @@ function counts(){for(const t of ['adopt','lost','events'])$('n-'+t).textContent
 const active=(n,t)=>all().filter(r=>r.org===n&&(!t||r.t===t)&&live(r)&&!isDone(r));
 function orgList(){
  $('count').innerHTML=`登録している団体 <strong>${orgs().length}</strong>`;
- $('grid').innerHTML=`<div class="ogrid" style="grid-column:1/-1">${orgs().map(n=>{const a=active(n),ph=a.filter(r=>r.img).slice(0,4);return `<a class="oc" href="#${slug(n)}">${META[n]&&META[n].img?`<span class="av" style="background:#fff center/cover no-repeat url('${esc(orgImg(META[n]))}');border:1px solid var(--line)"></span>`:`<span class="av" style="background:${col(n)}">${ini(n)}</span>`}<div><h3>${esc(n)}</h3><div class="meta">里親募集 ${active(n,'adopt').length}・迷子 ${active(n,'lost').length}・イベント ${active(n,'events').length}</div></div><div class="thumbs">${ph.map(r=>`<img src="img/${esc(r.img)}.jpg" alt="" loading="lazy">`).join('')}${'<i></i>'.repeat(4-ph.length)}</div></a>`}).join('')}</div>`}
+ $('grid').innerHTML=`<div class="ogrid" style="grid-column:1/-1">${orgs().map(n=>{const a=active(n);return `<a class="oc" href="#${slug(n)}">${META[n]&&META[n].img?`<span class="av" style="background:#fff center/cover no-repeat url('${esc(orgImg(META[n]))}');border:1px solid var(--line)"></span>`:`<span class="av" style="background:${col(n)}">${ini(n)}</span>`}<div><h3>${esc(n)}</h3><div class="meta">里親募集 ${active(n,'adopt').length}・迷子 ${active(n,'lost').length}・イベント ${active(n,'events').length}</div></div></a>`}).join('')}</div>`}
 const orgImg=m=>!m||!m.img?'':(/^https?:\/\//.test(m.img)||m.img.includes('/')?m.img:'orgimg/'+m.img);
 function orgHead(){
  const m=META[org]||{};
