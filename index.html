@@ -361,6 +361,9 @@ $('bar').before($('org-head'));
 const all=()=>base.concat(added);
 const endOf=r=>r.end&&r.end>r.date?r.end:'';
 const span=r=>r.date&&endOf(r)?`${r.date} 〜 ${r.end}`:r.date;
+const mapQ=r=>{let q=String(r.place||'').replace(/[（(]([^）)]*)[）)]/g,(m,x)=>/\d+[-－−]\d+|\d{3,}|丁目/.test(x)?` ${x} `:' ').replace(/(社務所)?\s*[0-9０-９]+階.*$/,'').replace(/屋外テラス|店頭出入口前|店舗様にて/g,' ').replace(/\s+/g,' ').trim();if(!q)return '';if(r.area&&!q.includes(r.area))q+=' '+r.area;return q.includes('高知県')?q:q+' 高知県'};
+const mapUrl=r=>{if(r.t!=='events')return '';if(/^https:\/\/(maps\.app\.goo\.gl|(www\.)?google\.(com|co\.jp)\/maps|maps\.google\.(com|co\.jp))\//.test(r.map||''))return r.map;const q=mapQ(r);return q?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q):''};
+const mapA=(r,k)=>{const u=k==='場所'?mapUrl(r):'';return u?`<br><a class="lnk" href="${esc(u)}" target="_blank" rel="noopener">📍 Googleマップで見る ↗</a>`:''};
 const live=r=>!r.hide&&!(r.t==='events'&&r.date&&(endOf(r)||r.date)<today);
 const isNew=r=>r.added&&(new Date(today)-new Date(r.added))/864e5<=7;
 const isDone=r=>/決定|決まり|卒業/.test(r.st||'');
@@ -435,7 +438,7 @@ function open(i){
  const r=all()[i];if(!r)return;
  const rows=[['種類',r.sp],['性別',r.sex],['年齢',r.age],['地域',r.area],['場所',r.place],['日付',span(r)]].filter(x=>x[1]);
  const ig=!!igCode(r.url)[2];
- $('box').innerHTML=`<div class="hd">${r.st?`<span class="tag">${esc(r.st)}</span>`:''}<h3 id="dn">${esc(r.name||'（名前なし）')}</h3><button class="x" id="x" aria-label="閉じる">×</button></div><div class="mph">${bigPhoto(r)}</div><div class="b">${r.org?`<a class="lnk" href="#${slug(r.org)}" data-close="1">${esc(r.org)}のページへ</a>`:''}${rows.map(x=>`<div><span class="meta">${esc(x[0])}</span>　${esc(x[1])}</div>`).join('')}${r.txt?`<p style="margin:4px 0">${esc(r.txt)}</p>`:''}<a class="lnk big" href="#a=${esc(rid(r))}${org?'&o=1':''}" data-close="1">詳しい情報を見る →</a>${ig?`<a class="lnk" href="${esc(r.url)}" target="_blank" rel="noopener">Instagramの投稿も見る →</a>`:''}<p class="meta" style="margin:0">お問い合わせは掲載元の団体・保護主さんへ直接どうぞ。</p></div>`;
+ $('box').innerHTML=`<div class="hd">${r.st?`<span class="tag">${esc(r.st)}</span>`:''}<h3 id="dn">${esc(r.name||'（名前なし）')}</h3><button class="x" id="x" aria-label="閉じる">×</button></div><div class="mph">${bigPhoto(r)}</div><div class="b">${r.org?`<a class="lnk" href="#${slug(r.org)}" data-close="1">${esc(r.org)}のページへ</a>`:''}${rows.map(x=>`<div><span class="meta">${esc(x[0])}</span>　${esc(x[1])}${mapA(r,x[0])}</div>`).join('')}${r.txt?`<p style="margin:4px 0">${esc(r.txt)}</p>`:''}<a class="lnk big" href="#a=${esc(rid(r))}${org?'&o=1':''}" data-close="1">詳しい情報を見る →</a>${ig?`<a class="lnk" href="${esc(r.url)}" target="_blank" rel="noopener">Instagramの投稿も見る →</a>`:''}<p class="meta" style="margin:0">お問い合わせは掲載元の団体・保護主さんへ直接どうぞ。</p></div>`;
  $('dlg').classList.add('on');document.documentElement.classList.add('lock');$('box').scrollTop=0;$('x').focus()}
 
 const hs=s=>{let x=0;for(const c of s)x=(x*31+c.codePointAt(0))>>>0;return x.toString(36)};
@@ -460,7 +463,7 @@ function detail(v){
  el.innerHTML=`<a class="back" href="${backHref}">${esc(backTxt)}</a>
  <div class="dlay"><div class="gal">${pics.length?`<img class="main" id="dmain" src="${esc(pics[0])}" alt="${esc(r.name)}の写真">${pics.length>1?`<div class="thumbs">${pics.map((p,i)=>`<button type="button" data-pic="${esc(p)}" aria-pressed="${i===0}" aria-label="${i+1}枚目の写真"><img src="${esc(p)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}`:`<div class="mpaw2">${PAW}</div>`}</div>
  <div>${r.st?`<span class="tag">${esc(r.st)}</span>`:''}<h1>${esc(r.name||'（名前なし）')}</h1>
- <dl class="dl2" style="margin-top:12px">${rows.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>
+ <dl class="dl2" style="margin-top:12px">${rows.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}${mapA(r,x[0])}</dd>`).join('')}</dl>
  ${r.looks?blk('外見の様子・性格',r.looks):blk(T.txt,r.txt)}${blk('健康状況',r.health)}${blk(T.other,r.other)}
  <div class="ctbox"><h2>お問い合わせ</h2>${contact?`<p style="margin:0;white-space:pre-wrap;overflow-wrap:anywhere">${lk(contact)}</p>`:''}${r.org?`<p style="margin:6px 0 0"><a href="#${slug(r.org)}">${esc(r.org)}のページ →</a></p>`:''}<p class="meta" style="margin:6px 0 0;font-size:13px">この子についてのお問い合わせは、掲載元の団体・保護主さんへ直接お願いします。</p></div>
  <div class="dbtns"><a class="line" target="_blank" rel="noopener" href="https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}">LINEで送る</a><button type="button" data-copyurl="${esc(url)}">リンクをコピー</button>${c?`<a href="${esc(r.url)}" target="_blank" rel="noopener">Instagramの投稿 ↗</a>`:''}</div>
@@ -595,7 +598,7 @@ document.addEventListener('submit',e=>{if(e.target.id==='ef'){e.preventDefault()
 const SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vShd6TtRh4Sxqxl-gr_LeXnzXpwwgz7ZROLRVVIdAzXyE6wsQZzgTtVi-yAMWozlZGbnUTrS_q8gq3B/pub?single=true&output=csv&gid=';
 function csv(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!=='\r')f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows}
 const KIND=[['里親','adopt'],['迷子','lost'],['イベント','events'],['譲渡会','events']];
-const FIELDS={'名前':'name','種類':'sp','性別':'sex','年齢':'age','地域':'area','場所':'place','日付':'date','終了日':'end','内容':'txt','投稿URL':'url','状態':'st','健康状況':'health','その他':'other','連絡先':'contact','外見':'looks','写真':'pics'};
+const FIELDS={'名前':'name','種類':'sp','性別':'sex','年齢':'age','地域':'area','場所':'place','日付':'date','終了日':'end','地図':'map','内容':'txt','投稿URL':'url','状態':'st','健康状況':'health','その他':'other','連絡先':'contact','外見':'looks','写真':'pics'};
 const CLR='__clear__';const okPic=u=>/^(https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]+(=w\d+)?|img\/[\w-]+\.jpg|thumbs\/[\w-]+\.jpg)$/.test(u);
 const OF={'紹介文':'intro','お問い合わせ':'contact','Instagram':'ig','Facebook':'fb','ホームページ':'hp','テーマ色':'color','画像':'img'};
 function orgInfo(text){
