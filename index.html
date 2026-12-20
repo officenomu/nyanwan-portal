@@ -96,6 +96,8 @@ main{padding-bottom:64px}
 .st{position:absolute;left:10px;top:10px;font-size:13px;font-weight:700;background:var(--gin);color:#fff;border-radius:99px;padding:2px 10px}
 .st.ok{background:var(--ok)}
 .card .b{padding:10px 12px 14px;display:grid;gap:4px}
+.card .dt{display:none}
+@media(max-width:700px){.card.ev{flex-direction:row;align-items:stretch}.card.ev .ph{display:none}.card.ev .dt{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:72px;padding:10px 6px;background:var(--pale);border-right:1px solid var(--line);line-height:1.1}.card.ev .dt span{font-size:13px}.card.ev .dt b{font-size:28px;margin:2px 0}.card.ev .dt .su{color:#c0392b}.card.ev .dt .sa{color:#2c5aa0}.card.ev .b{flex:1;min-width:0}.card.ev h3{font-size:17px}.card.ev .evd{display:none}}
 .card h3{margin:0;font-size:19px;line-height:1.25}
 .meta{font-size:14px;color:var(--mute)}
 .tags{display:flex;flex-wrap:wrap;gap:4px}
@@ -390,7 +392,10 @@ function match(r){
 const igCode=u=>((u||'').match(/instagram\.com\/(?:[\w.]+\/)?(p|reel)\/([\w-]+)/)||[]);
 function picsOf(r){if(Array.isArray(r.pics)&&r.pics.length)return r.pics.filter(okPic);const c=igCode(r.url)[2];return [r.img?`img/${r.img}.jpg`:(c&&/^[\w-]+$/.test(c)?`thumbs/${c}.jpg`:''),...(r.imgs||[]).map(x=>`img/${x}.jpg`)].filter(Boolean)}
 function photo(r){if(Array.isArray(r.pics)&&r.pics.length){const s=picsOf(r)[0];if(s)return `${PAW}<img class="thumb" src="${esc(s)}" alt="${esc(r.name)}の写真" loading="lazy" onerror="this.remove()">`}const c=igCode(r.url)[2];if(!r.img&&c&&/^[\w-]+$/.test(c))return `${PAW}<img class="thumb" src="thumbs/${c}.jpg" alt="${esc(r.name)}の写真" loading="lazy" onerror="this.remove()"><span class="igmark">Instagram</span>`;return r.img?`<img src="img/${esc(r.img)}.jpg" alt="${esc(r.name)}の写真" loading="lazy">`:PAW}
+function evDate(r){const m=String(r.date||'').match(/(\d{4})[-\/.年](\d{1,2})[-\/.月](\d{1,2})/);if(!m)return '<div class="dt"><b>未定</b></div>';const w='日月火水木金土'[new Date(+m[1],m[2]-1,+m[3]).getDay()];return `<div class="dt"><span>${+m[2]}月</span><b>${+m[3]}</b><span class="w${w==='日'?' su':w==='土'?' sa':''}">${w}</span></div>`}
 function card(r,i){
+ if(r.t==='events'){const m=r.place?`<span class="evd">${esc(r.date||'')}・</span>${esc(r.place)}`:esc(r.date||'')||'&nbsp;';
+  return `<button class="card ev" data-i="${i}">${evDate(r)}<div class="ph">${photo(r)}${r.st?`<span class="st${isDone(r)?' ok':''}">${esc(r.st)}</span>`:''}</div><div class="b"><h3>${esc(r.name||'（名前なし）')}</h3><div class="meta">${m}</div><div class="tags">${r.sp?`<span class="tag">${esc(r.sp)}</span>`:''}${r.area?`<span class="tag">${esc(r.area)}</span>`:''}${isNew(r)?'<span class="tag new">新着</span>':''}</div>${!org&&r.org?`<div class="otag">${esc(r.org)}</div>`:''}</div></button>`}
  const sub=r.t==='events'?[r.date,r.place].filter(Boolean).join('・'):r.t==='lost'?[r.place,r.date].filter(Boolean).join('・'):[r.sex,r.age].filter(Boolean).join('・');
  return `<button class="card" data-i="${i}"><div class="ph">${photo(r)}${r.st?`<span class="st${isDone(r)?' ok':''}">${esc(r.st)}</span>`:''}</div><div class="b"><h3>${esc(r.name||'（名前なし）')}</h3><div class="meta">${esc(sub)||'&nbsp;'}</div><div class="tags">${r.sp?`<span class="tag">${esc(r.sp)}</span>`:'<span class="tag none">種類 未設定</span>'}${r.area?`<span class="tag">${esc(r.area)}</span>`:'<span class="tag none">地域 未設定</span>'}${isNew(r)?'<span class="tag new">新着</span>':''}</div>${!org&&r.org?`<div class="otag">${esc(r.org)}</div>`:''}</div></button>`}
 function render(){
