@@ -109,7 +109,7 @@ def make_ending_slide():
     draw.text((W / 2, 275), "詳細はポータルサイトから", font=f_title, fill=TEXT_MAIN, anchor="mm")
 
     f_sub = load_font(FONT_SANS_CANDIDATES, 30)
-    draw.text((W / 2, 365), "気になる子がいましたら、各保護団体へお問い合わせください", font=f_sub, fill=TEXT_SUB, anchor="mm")
+    draw.text((W / 2, 365), "気になる子がいましたら、各団体へお問い合わせください", font=f_sub, fill=TEXT_SUB, anchor="mm")
 
     f_url = load_font(FONT_SANS_CANDIDATES, 32)
     draw_rounded_rect(draw, [260, 435, W - 260, 505], 18, fill=ACCENT_SOFT)
@@ -170,7 +170,7 @@ def make_animal_slide(r, photo_im, idx, total):
 
     org = r.get("org") or ""
     if org:
-        draw.text((rx, H - 152), "保護団体・掲載元", font=load_font(FONT_SANS_CANDIDATES, 20), fill=TEXT_SUB)
+        draw.text((rx, H - 152), "団体・掲載元", font=load_font(FONT_SANS_CANDIDATES, 20), fill=TEXT_SUB)
         draw.text((rx, H - 122), org, font=load_font(FONT_SANS_CANDIDATES, 24), fill=TEXT_MAIN)
 
     return img
