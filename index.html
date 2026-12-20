@@ -386,7 +386,7 @@ function match(r){
  if(org&&r.org!==org)return false;
  if(r.t!==(org?sub:view)||!live(r))return false;
  if(!f.done&&isDone(r))return false;
- if(f.sp&&r.sp!==f.sp)return false;
+ if(f.sp&&!(r.sp||'').includes(f.sp))return false;
  if(f.area==='-'?r.area:f.area&&r.area!==f.area)return false;
  if(f.sex&&r.sex!==f.sex)return false;
  if(f.kw){const h=[r.name,r.txt,r.area,r.place,r.org,r.age,r.sp,r.health,r.other,r.looks].join(' ');if(!f.kw.split(/\s+/).every(w=>h.includes(w)))return false}
@@ -625,7 +625,7 @@ function parse(text){
   for(const [jp,en] of Object.entries(FIELDS))if(o[jp])p[en]=o[jp].replace(/\\n/g,'\n');
   for(const k of ['health','other','contact','looks','end'])if(p[k]==='なし')p[k]=CLR;
   if(p.pics)p.pics=p.pics==='なし'?CLR:p.pics.split(/\s+/).filter(okPic);
-  if(p.sp)p.sp=/犬/.test(p.sp)?'犬':/猫/.test(p.sp)?'猫':'';
+  if(p.sp)p.sp=/犬/.test(p.sp)&&/猫/.test(p.sp)?'犬・猫':/犬/.test(p.sp)?'犬':/猫/.test(p.sp)?'猫':'';
   if(p.sex)p.sex=p.sex.replace('男の子','オス').replace('女の子','メス');
   if(p.date)p.date=(p.date.match(/\d{4}-\d{2}-\d{2}/)||[''])[0];
   if(p.end&&p.end!==CLR)p.end=(p.end.match(/\d{4}-\d{2}-\d{2}/)||[''])[0];
