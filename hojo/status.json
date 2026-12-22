@@ -5,21 +5,21 @@
    "file": "city.kochi.kochi.jp-491baa73.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "6dfb8e06e299865d",
+   "hash": "eccb72ce6833274c",
    "changed": "2026-12-23"
   },
   "https://www.city.kochi.kochi.jp/soshiki/36/kochisi-tiikineko.html": {
    "file": "city.kochi.kochi.jp-9bd467ca.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "bf236509c54d8791",
+   "hash": "709f9bd5ef33b70d",
    "changed": "2026-12-23"
   },
   "https://www.city.kochi.kochi.jp/soshiki/36/jyouto-jyosei.html": {
    "file": "city.kochi.kochi.jp-9b295949.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "28899004f0321ce7",
+   "hash": "d32f15df77dfa140",
    "changed": "2026-12-23"
   },
   "https://www.pref.kochi.lg.jp/doc/2026071500162/file_contents/file_2026715321184_1.pdf": {
@@ -33,21 +33,21 @@
    "file": "city.aki.kochi.jp-3b2aa3a5.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "67befb5e87142ac5",
+   "hash": "a0863cd425f26126",
    "changed": "2026-12-23"
   },
   "https://www.city.aki.kochi.jp/life/dtl.php?hdnKey=8454": {
    "file": "city.aki.kochi.jp-734f2dc8.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "ec3274900d734324",
+   "hash": "9146e6b0c3fe0729",
    "changed": "2026-12-23"
   },
   "https://www.city.nankoku.lg.jp/download/?t=KHN&id=286&fid=100064": {
    "file": "city.nankoku.lg.jp-8bc7e847.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "b67eebd374e0f9ff",
+   "hash": "d3dce5f59da2c8fd",
    "changed": "2026-12-23"
   },
   "https://www.city.nankoku.lg.jp/life/life_dtl.php?hdnKey=10250": {
@@ -75,21 +75,21 @@
    "file": "city.susaki.lg.jp-f4bfc11e.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "eeb2002525932002",
+   "hash": "727d4fd8379e64e3",
    "changed": "2026-12-23"
   },
   "https://www.city.tosashimizu.kochi.jp/kurashi/section/civil/TNR.html": {
    "file": "city.tosashimizu.kochi.jp-24b861ac.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "9e93aa25eed65713",
+   "hash": "666c318eb39ce382",
    "changed": "2026-12-23"
   },
   "https://www.city.shimanto.lg.jp/soshiki/8/15013.html": {
    "file": "city.shimanto.lg.jp-ed0a7b8f.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "020980d974c8c573",
+   "hash": "baff53c49f08a281",
    "changed": "2026-12-23"
   },
   "https://www.city.kochi-konan.lg.jp/soshikikarasagasu/kankyotaisakuka/pet_dobutsu/1/10179.html": {
@@ -103,14 +103,14 @@
    "file": "city.kami.lg.jp-75eb33ce.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "a29d778afabc7092",
+   "hash": "9199de2632f7f297",
    "changed": "2026-12-23"
   },
   "https://www.city.kami.lg.jp/soshiki/12/tiikinekokatudou.html": {
    "file": "city.kami.lg.jp-b8d728ae.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "032b869d0355de1e",
+   "hash": "15f751598fea34ad",
    "changed": "2026-12-23"
   },
   "https://tanocho.jp/download/?t=LD&id=681&fid=2499": {
@@ -131,7 +131,7 @@
    "file": "vill.umaji.lg.jp-ab4b82bc.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "f385b7df85502608",
+   "hash": "8926ec5d93631100",
    "changed": "2026-12-23"
   },
   "https://www.vill.geisei.kochi.jp/pages/m001428.php": {
@@ -145,7 +145,7 @@
    "file": "town.motoyama.kochi.jp-b6cc1615.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "a82d8a83bab8d4f6",
+   "hash": "b6b5f48441d110b5",
    "changed": "2026-12-23"
   },
   "https://www.town.otoyo.kochi.jp/life/detail.php?hdnKey=1014": {
@@ -187,7 +187,7 @@
    "file": "town.nakatosa.lg.jp-129176ff.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "6ea98abe2306a87f",
+   "hash": "0da644def2f47e1f",
    "changed": "2026-12-23"
   },
   "https://www.town.sakawa.lg.jp/life/dtl.php?hdnKey=3006": {
@@ -208,7 +208,7 @@
    "file": "town.ochi.kochi.jp-84746a5f.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "f221d2444f0987ee",
+   "hash": "6b71f992a9c18570",
    "changed": "2026-12-23"
   },
   "https://www.town.yusuhara.lg.jp/life/kurashi.php": {
@@ -222,7 +222,7 @@
    "file": "vill.hidaka.kochi.jp-a4295d2e.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "9b50bdbeceaf37a8",
+   "hash": "fcb199d680914b77",
    "changed": "2026-12-23"
   },
   "https://town.kochi-tsuno.lg.jp/section/post_205": {
@@ -236,14 +236,14 @@
    "file": "town.shimanto.lg.jp-3ed687a6.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "c44c36678c70f1c0",
+   "hash": "f47247a24d2f976b",
    "changed": "2026-12-23"
   },
   "https://www.town.otsuki.kochi.jp/life/dtl.php?hdnKey=2568": {
    "file": "town.otsuki.kochi.jp-91cf9ca3.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "d7b1f196b9639a01",
+   "hash": "c64b3872a9652911",
    "changed": "2026-12-23"
   },
   "https://www.vill.mihara.kochi.jp/life/detail.php?hdnKey=254": {
@@ -257,28 +257,28 @@
    "file": "town.kuroshio.lg.jp-667e8239.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "a351d8783ec34a38",
+   "hash": "55a293ceaf479298",
    "changed": "2026-12-23"
   },
   "https://www.pref.kochi.lg.jp/doc/2022041900031/": {
    "file": "pref.kochi.lg.jp-31514104.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "1c5d00a063aa53ed",
+   "hash": "b66796bb9b26b0c8",
    "changed": "2026-12-23"
   },
   "https://www.pref.kochi.lg.jp/doc/2026071500162/": {
    "file": "pref.kochi.lg.jp-ab1fe251.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "54f67d332b4de933",
+   "hash": "3722d154e34f38d6",
    "changed": "2026-12-23"
   },
   "https://www.pref.kochi.lg.jp/doc/2026022700467/": {
    "file": "pref.kochi.lg.jp-7454d694.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "b9af1275350c057f",
+   "hash": "fc24c5c9bd56e622",
    "changed": "2026-12-23"
   }
  }
