@@ -1,0 +1,234 @@
+[
+ {
+  "name": "ニャンとかなるワンの会",
+  "use": "寄付金は、野良猫の避妊去勢手術の助成に使われます。",
+  "site": [
+   [
+    "Facebook",
+    "https://www.facebook.com/Nyantokanaruwan"
+   ],
+   [
+    "会計報告（note）",
+    "https://note.com/nyantokanaruwan"
+   ]
+  ],
+  "links": [
+   {
+    "k": "other",
+    "label": "0円募金（ブログのアフィリエイト）",
+    "url": "http://kochianimallove.blog.fc2.com/"
+   }
+  ],
+  "banks": [
+   {
+    "bank": "高知信用金庫",
+    "branch": "野市支店",
+    "no": "0084762",
+    "holder": "高知ニャンとかなるワンの会"
+   },
+   {
+    "bank": "高知銀行",
+    "branch": "赤岡支店",
+    "no": "3012717",
+    "holder": "高知ニャンとかなるワンの会 代表 野村政弘"
+   },
+   {
+    "bank": "四国銀行",
+    "branch": "赤岡支店",
+    "no": "5108681",
+    "holder": "高知ニャンとかなるワンの会 代表 野村政弘"
+   },
+   {
+    "bank": "ゆうちょ銀行",
+    "kigo": "16430",
+    "ban": "03816181",
+    "no": "0381618",
+    "holder": "高知ニャンとかなるワンの会"
+   }
+  ]
+ },
+ {
+  "id": "everslink",
+  "name": "一般社団法人 EVERS LINK（アニマルレスキュー高知）",
+  "use": "活動資金として使われます。",
+  "links": [
+   {
+    "k": "give",
+    "label": "クレジットカードで寄付（Syncable）",
+    "url": "https://syncable.biz/associate/el/"
+   },
+   {
+    "k": "goods",
+    "label": "Amazonほしい物リスト",
+    "url": "https://www.amazon.co.jp/hz/wishlist/ls/SYQIGBSP9S9D?ref_=wl_share"
+   },
+   {
+    "k": "give",
+    "label": "寄付・支援窓口",
+    "url": "https://lit.link/everslink"
+   }
+  ],
+  "banks": [
+   {
+    "bank": "ゆうちょ銀行",
+    "kigo": "16460",
+    "ban": "15451901",
+    "no": "1545190",
+    "holder": "シヤ）エヴァーズリンク"
+   }
+  ]
+ },
+ {
+  "id": "anisapo",
+  "name": "NPO法人アニマルサポート高知家",
+  "use": "活動資金と、保護動物の医療費に使われます。",
+  "links": [
+   {
+    "k": "give",
+    "label": "カードで1回だけ寄付（コングラント）",
+    "url": "https://congrant.com/project/anisupokochike/2732"
+   },
+   {
+    "k": "give",
+    "label": "カードで毎月寄付（コングラント）",
+    "url": "https://congrant.com/project/anisupokochike/2733"
+   },
+   {
+    "k": "give",
+    "label": "ご支援・ご寄付のお願い",
+    "url": "https://anisupo.jimdofree.com/%E3%81%94%E6%94%AF%E6%8F%B4-%E3%81%94%E5%AF%84%E4%BB%98%E3%81%AE%E3%81%8A%E9%A1%98%E3%81%84/"
+   },
+   {
+    "k": "give",
+    "label": "アニマル・ドネーション（税控除あり）",
+    "url": "https://www.animaldonation.org/group/60100/"
+   },
+   {
+    "k": "goods",
+    "label": "楽天市場「アシスト南国保護猫支援品」",
+    "url": "https://item.rakuten.co.jp/net-assist/c/0000000412/"
+   }
+  ],
+  "banks": [
+   {
+    "bank": "四国銀行",
+    "branch": "福井支店",
+    "no": "5139501",
+    "holder": "特定非営利活動法人 アニマルサポート高知家 理事吉本由美"
+   },
+   {
+    "bank": "ゆうちょ銀行",
+    "kigo": "16480",
+    "ban": "13376851",
+    "no": "1337685",
+    "holder": "特定非営利活動法人 アニマルサポート高知家 理事吉本由美"
+   }
+  ]
+ },
+ {
+  "id": "muroto-chiikineko",
+  "name": "むろと地域猫の会",
+  "use": "TNR活動の医療費に使われます。",
+  "links": [
+   {
+    "k": "goods",
+    "label": "Amazonほしい物リスト",
+    "url": "https://www.amazon.co.jp/hz/wishlist/ls/29OMX9083DGAM?ref_=wl_dp_view_your_list"
+   }
+  ],
+  "banks": [
+   {
+    "bank": "高知信用金庫",
+    "branch": "室戸支店",
+    "no": "0239340",
+    "holder": "むろと地域猫の会"
+   }
+  ]
+ },
+ {
+  "id": "neko-shiawase",
+  "name": "猫の幸せさがし",
+  "use": "保護猫の医療費と、野良猫の不妊手術代に使われます。",
+  "links": [],
+  "banks": [
+   {
+    "bank": "ゆうちょ銀行",
+    "kigo": "16410",
+    "ban": "04847831",
+    "no": "0484783",
+    "holder": "ナカムラ ヤエ"
+   }
+  ]
+ },
+ {
+  "name": "保護猫カフェ にゃんこメリー",
+  "use": "振込先は、多頭飼育崩壊への対応専用の口座です。",
+  "site": [
+   [
+    "ホームページ",
+    "https://nyanko-merry.jp/"
+   ]
+  ],
+  "links": [
+   {
+    "k": "goods",
+    "label": "Amazonほしい物リスト",
+    "url": "https://www.amazon.co.jp/hz/wishlist/ls/2VS111FJBRE3F?ref_=wl_share"
+   },
+   {
+    "k": "other",
+    "label": "日高村のふるさと納税で応援",
+    "url": "https://www.furusato-tax.jp/product/detail/39410/5020020"
+   }
+  ],
+  "banks": [
+   {
+    "bank": "高知信用金庫",
+    "branch": "瀬戸支店",
+    "no": "0372509",
+    "holder": "保護猫カフェ にゃんこメリー 田中幸絵"
+   }
+  ]
+ },
+ {
+  "id": "shimantoneko",
+  "name": "NPO法人しまんとねこ",
+  "links": [
+   {
+    "k": "goods",
+    "label": "Amazonほしい物リスト",
+    "url": "https://www.amazon.co.jp/hz/wishlist/ls/1RZ8QEO44VY35?ref_=wl_share"
+   },
+   {
+    "k": "other",
+    "label": "応援ショップ（STORES）",
+    "url": "https://shimantoneko.stores.jp/?all_items=true"
+   }
+  ],
+  "banks": []
+ },
+ {
+  "id": "nekonekoclub",
+  "name": "ねこねこくらぶ",
+  "links": [
+   {
+    "k": "goods",
+    "label": "Amazonほしい物リスト",
+    "url": "https://www.amazon.co.jp/hz/wishlist/ls/2I9YUY70AN20Q/?ref_=lol_ov_le"
+   }
+  ],
+  "banks": []
+ },
+ {
+  "id": "kochi-hogoneko",
+  "name": "こうち保護猫倶楽部",
+  "links": [
+   {
+    "k": "goods",
+    "label": "Amazonほしい物リスト",
+    "url": "https://www.amazon.co.jp/hz/wishlist/ls/3F09Q23Y0J0R1"
+   }
+  ],
+  "banks": []
+ }
+]

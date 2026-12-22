@@ -67,6 +67,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
    <a href="#lost" data-v="lost">迷子情報 <b id="n-lost">0</b></a>
    <a href="#events" data-v="events">イベント <b id="n-events">0</b></a>
    <a href="#orgs" data-v="orgs">団体 <b id="n-orgs">0</b></a>
+   <a href="#support" data-v="support">応援する</a>
    <a href="hojo.html">避妊去勢の補助</a>
    <a href="#paper" data-v="paper">冊子</a>
    <a href="#sponsors" data-v="sponsors">協賛企業</a>
@@ -301,7 +302,7 @@ a.spc:hover{transform:translateY(-3px)}
 .ppl a:hover{border-color:var(--gin);color:var(--ginD)}
 </style>
 <style>
-.sup{margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.sup{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .sup h3{margin:0 0 10px;font-size:17px}
 .supl{display:flex;flex-wrap:wrap;gap:8px}
 .supl a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--gin);color:#fff!important;font-weight:700;text-decoration:none}
@@ -312,6 +313,37 @@ a.spc:hover{transform:translateY(-3px)}
  <p class="lead">高知県内各所で毎月配布しているフリーペーパー（A4・全16ページ）を、ここでも読めます。押すとPDFが開きます。</p>
  <div id="pp-body"><p class="meta">読み込んでいます…</p></div>
 </section>
+<section class="spv wrap" id="support-view">
+ <h2>保護団体を応援する</h2>
+ <p class="lead">高知で犬や猫のために活動している団体を、いろいろな形で応援できます。応援のしかたを選んでください。</p>
+ <div class="supk" id="sup-kind" role="group" aria-label="応援のしかた"></div>
+ <div class="supcs" id="sup-list" aria-live="polite"></div>
+ <p class="note">ご支援は、各団体の窓口へ直接届きます。にゃんわん通信が受け取ることはありません。領収書や使いみちについては、各団体へお問い合わせください。</p>
+</section>
+<style>
+.spv{display:none;padding-block:24px 64px}
+.spv h2{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0 0 6px}
+.spv .lead{color:var(--mute);margin:0 0 16px;max-width:60ch}
+.supk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.supk button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px 10px;cursor:pointer;display:grid;gap:2px;text-align:center;align-content:center}
+.supk b{font:700 18px/1.25 "Zen Maru Gothic",sans-serif}.supk small{font-size:13px;color:var(--mute)}.supk i{font-style:normal;font-size:13px;font-weight:700;color:var(--ginD)}
+.supk button[aria-pressed=true]{background:var(--gin);border-color:var(--gin);color:#fff}.supk button[aria-pressed=true] :is(small,i){color:#fff}
+@media(max-width:700px){.supk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.supcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:16px;margin-top:18px;align-items:start}
+.supc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.suph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.suph .av{width:56px;height:56px;font-size:22px}.suph h3{margin:0;font-size:19px;line-height:1.3}.suph .lnk{display:inline-flex;align-items:center;min-height:32px;margin-right:14px;font-size:14px;text-decoration:none}
+.use{margin:10px 0 0!important;font-size:15px!important;color:var(--ink)!important}
+.supg{margin-top:14px}.supg h4{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.supc .supl a{font-size:15px;line-height:1.35}
+.bk{margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--pale);color:var(--ink)}
+.bk summary{cursor:pointer;font-weight:700;min-height:48px;padding:12px 14px}
+.bk ul{list-style:none;margin:0;padding:0 14px 6px}.bk li{border-top:1px solid var(--line);padding:12px 0}
+.bn{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:4px}.bn small{flex-basis:100%;font-size:13px;color:var(--mute)}
+.bn strong{font-size:20px;letter-spacing:.04em;font-variant-numeric:tabular-nums;user-select:all;-webkit-user-select:all}
+.bh{margin-top:4px;font-size:14px}
+.cp{border:1px solid var(--gin);background:var(--card);color:var(--ginD);font-size:14px;font-weight:700;border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer}
+</style>
 <section class="sp wrap" id="sponsor-view">
  <h2>協賛企業のみなさま</h2>
  <p class="lead">にゃんわん通信は、こちらのみなさまのご協賛に支えられて発行しています。広告を押すと、各社のホームページやInstagramが開きます。</p>
@@ -382,7 +414,7 @@ footer a.btn{background:var(--gin);color:#fff;text-decoration:none;font-weight:7
 .fsns{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.fsns span{font-size:14px;opacity:.9;flex-basis:100%}.fsns a{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;font-weight:700;font-size:15px}
 .flinks{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px}.flinks a{color:inherit;font-size:14px;opacity:.85}
 </style>
-<footer><div class="wrap"><div><h2>掲載を希望する団体・個人の方へ</h2><p>にゃんわん通信の公式LINEからご連絡ください。掲載中の子についてのお問い合わせは、各掲載元へ直接お願いします。</p></div><a class="btn" href="https://lin.ee/R9r74bQ" target="_blank" rel="noopener">公式LINEで連絡する</a><div class="fsns"><span>にゃんわん通信ポータルの新着情報をSNSでもお届けしています</span><a href="https://www.instagram.com/nyanwan.portal/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.facebook.com/profile.php?id=61597434794624" target="_blank" rel="noopener">Facebook ↗</a><a href="https://www.youtube.com/@nyanwan-portal" target="_blank" rel="noopener">YouTube ↗</a></div><div class="flinks"><a href="hojo.html">避妊去勢手術の補助金一覧</a><a href="#paper">冊子「にゃんわん通信」を読む</a><a href="#sponsors">協賛企業のみなさま</a><a href="#ad">広告掲載のご案内</a><a href="#law">特定商取引法に基づく表記</a></div></div></footer>
+<footer><div class="wrap"><div><h2>掲載を希望する団体・個人の方へ</h2><p>にゃんわん通信の公式LINEからご連絡ください。掲載中の子についてのお問い合わせは、各掲載元へ直接お願いします。</p></div><a class="btn" href="https://lin.ee/R9r74bQ" target="_blank" rel="noopener">公式LINEで連絡する</a><div class="fsns"><span>にゃんわん通信ポータルの新着情報をSNSでもお届けしています</span><a href="https://www.instagram.com/nyanwan.portal/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.facebook.com/profile.php?id=61597434794624" target="_blank" rel="noopener">Facebook ↗</a><a href="https://www.youtube.com/@nyanwan-portal" target="_blank" rel="noopener">YouTube ↗</a></div><div class="flinks"><a href="#support">保護団体を応援する</a><a href="hojo.html">避妊去勢手術の補助金一覧</a><a href="#paper">冊子「にゃんわん通信」を読む</a><a href="#sponsors">協賛企業のみなさま</a><a href="#ad">広告掲載のご案内</a><a href="#law">特定商取引法に基づく表記</a></div></div></footer>
 <p class="credit">このページは <a href="#">にゃんわん通信ポータル</a> に掲載されています</p>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dn"><div class="box" id="box"></div></div>
 
@@ -418,12 +450,24 @@ function orgList(){
  $('count').innerHTML=`登録している団体 <strong>${orgs().length}</strong>`;
  $('grid').innerHTML=`<div class="ogrid" style="grid-column:1/-1">${orgs().map(n=>{const a=active(n);return `<a class="oc" href="#${slug(n)}">${META[n]&&META[n].img?`<span class="av" style="background:#fff center/cover no-repeat url('${esc(orgImg(META[n]))}');border:1px solid var(--line)"></span>`:`<span class="av" style="background:${col(n)}">${ini(n)}</span>`}<div><h3>${esc(n)}</h3><div class="meta">里親募集 ${active(n,'adopt').length}・迷子 ${active(n,'lost').length}・イベント ${active(n,'events').length}</div></div></a>`}).join('')}</div>`}
 const orgImg=m=>!m||!m.img?'':(/^https?:\/\//.test(m.img)||m.img.includes('/')?m.img:'orgimg/'+m.img);
-const SUPPORT={"anisapo": [{"label": "ご支援・ご寄付のお願い", "url": "https://anisupo.jimdofree.com/%E3%81%94%E6%94%AF%E6%8F%B4-%E3%81%94%E5%AF%84%E4%BB%98%E3%81%AE%E3%81%8A%E9%A1%98%E3%81%84/"}, {"label": "アニマル・ドネーション（税控除あり）", "url": "https://www.animaldonation.org/group/60100/"}], "muroto-chiikineko": [{"label": "Amazonほしい物リスト", "url": "https://www.amazon.co.jp/hz/wishlist/ls/29OMX9083DGAM?ref_=wl_dp_view_your_list"}], "shimantoneko": [{"label": "Amazonほしい物リスト", "url": "https://www.amazon.co.jp/hz/wishlist/ls/1RZ8QEO44VY35?ref_=wl_share"}, {"label": "応援ショップ（STORES）", "url": "https://shimantoneko.stores.jp/?all_items=true"}], "everslink": [{"label": "Amazonほしい物リスト", "url": "https://www.amazon.co.jp/hz/wishlist/ls/SYQIGBSP9S9D?ref_=wl_share"}, {"label": "寄付・支援窓口", "url": "https://lit.link/everslink"}], "nekonekoclub": [{"label": "Amazonほしい物リスト", "url": "https://www.amazon.co.jp/hz/wishlist/ls/2I9YUY70AN20Q/?ref_=lol_ov_le"}], "kochi-hogoneko": [{"label": "Amazonほしい物リスト", "url": "https://www.amazon.co.jp/hz/wishlist/ls/3F09Q23Y0J0R1"}]};
-function supBox(m){const L=SUPPORT[m.id]||[];if(!L.length)return '';return `<div class="sup"><h3>この団体を応援する</h3><div class="supl">${L.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div><p>ご支援は${esc(org)}の窓口へ直接届きます。にゃんわん通信が受け取ることはありません。</p></div>`}
+// 応援のしかた（support.json の1か所で管理。団体ページと「応援する」ページの両方に出る）
+let SUPPORT=[],supK='';
+const SUPKIND=[['give','寄付する','振込・カード'],['goods','物を送る','ほしい物リスト'],['other','そのほかの応援','ふるさと納税・お買い物など']];
+const supHas=(e,k)=>!k||(k==='give'&&(e.banks||[]).length>0)||(e.links||[]).some(l=>l.k===k);
+const cpBtn=(v,l)=>`<button type="button" class="cp" data-copy="${esc(v)}" aria-label="${esc(l)}をコピー">コピー</button>`;
+const bankRow=x=>`<li><b>${esc(x.bank)}${x.branch?' '+esc(x.branch):''}</b>${x.kigo?`<div class="bn"><span>記号 <strong>${esc(x.kigo)}</strong></span><span>番号 <strong>${esc(x.ban)}</strong></span>${cpBtn(x.ban,'番号')}</div><div class="bn"><small>ほかの銀行から振り込むとき</small><span>六四八（ロクヨンハチ）店・店番 648</span><span>普通 <strong>${esc(x.no)}</strong></span>${cpBtn(x.no,'口座番号')}</div>`:`<div class="bn"><span>普通 <strong>${esc(x.no)}</strong></span>${cpBtn(x.no,'口座番号')}</div>`}${x.holder?`<div class="bh">口座名義：${esc(x.holder)}</div>`:''}</li>`;
+function supItems(e,k){return SUPKIND.filter(x=>(!k||x[0]===k)&&supHas(e,x[0])).map(([kk,t])=>{const L=(e.links||[]).filter(l=>l.k===kk),B=kk==='give'?e.banks||[]:[];return `<div class="supg"><h4>${t}</h4>${L.length?`<div class="supl">${L.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>`:''}${B.length?`<details class="bk"><summary>銀行振込の口座を見る（${B.length}件）</summary><ul>${B.map(bankRow).join('')}</ul></details>`:''}</div>`}).join('')}
+function supBox(m){const e=SUPPORT.find(x=>x.id&&x.id===m.id);if(!e)return '';return `<div class="sup"><h3>この団体を応援する</h3>${e.use?`<p class="use">${esc(e.use)}</p>`:''}${supItems(e)}<p>ご支援は${esc(org)}の窓口へ直接届きます。にゃんわん通信が受け取ることはありません。</p></div>`}
+function supRender(){
+ $('sup-kind').innerHTML=[['','すべて','団体ごとに見る'],...SUPKIND].map(([k,t,d])=>`<button type="button" data-supk="${k}" aria-pressed="${k===supK}"><b>${t}</b><small>${d}</small><i>${SUPPORT.filter(e=>supHas(e,k)).length}団体</i></button>`).join('');
+ $('sup-list').innerHTML=SUPPORT.filter(e=>supHas(e,supK)).map(e=>{const n=Object.keys(META).find(x=>e.id&&META[x].id===e.id),im=n?orgImg(META[n]):'';return `<article class="supc"><div class="suph">${im?`<span class="av" style="background:#fff center/cover no-repeat url('${esc(im)}');border:1px solid var(--line)"></span>`:`<span class="av" style="background:var(--gin)">${ini(e.name.replace(/^保護猫カフェ /,''))}</span>`}<div><h3>${esc(e.name)}</h3>${n?`<a class="lnk" href="#${slug(n)}">団体のページを見る →</a>`:(e.site||[]).map(x=>`<a class="lnk" href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>`).join('')}</div></div>${e.use&&supK!=='goods'?`<p class="use">${esc(e.use)}</p>`:''}${supItems(e,supK)}</article>`}).join('')}
+document.addEventListener('click',async e=>{const k=e.target.closest('[data-supk]');if(k){supK=k.dataset.supk;supRender();return}
+ const c=e.target.closest('[data-copy]');if(c){try{await navigator.clipboard.writeText(c.dataset.copy);c.textContent='コピーしました'}catch(x){c.textContent='長押しでコピーしてください'}setTimeout(()=>{c.textContent='コピー'},2000)}});
+fetch('support.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{SUPPORT=d;if(view==='support')supRender();else if(org&&view==='org')orgHead()}).catch(()=>{$('sup-list').innerHTML='<p>読み込めませんでした。時間をおいて、もう一度開いてください。</p>'});
 function orgHead(){
  const m=META[org]||{};
  const img=orgImg(m);
- $('org-inner').innerHTML=`${img?`<div class="hero"><img src="${esc(img)}" alt="${esc(org)}" onerror="this.parentNode.remove()"></div>`:''}<div class="oinfo">${img?'':`<span class="av" style="background:var(--gin)">${ini(org)}</span>`}<div><h2>${esc(org)}</h2>${m.intro?`<p>${esc(m.intro)}</p>`:''}${m.contact?`<p class="ct">お問い合わせ：${esc(m.contact)}</p>`:''}<div class="links">${(m.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>${supBox(m)}</div></div><div class="sub" role="group" aria-label="表示する情報">${[['adopt','里親募集'],['lost','迷子情報'],['events','イベント']].map(([k,l])=>`<button data-s="${k}" aria-pressed="${k===sub}">${l} ${active(org,k).length}</button>`).join('')}</div>`}
+ $('org-inner').innerHTML=`${img?`<div class="hero"><img src="${esc(img)}" alt="${esc(org)}" onerror="this.parentNode.remove()"></div>`:''}<div class="oinfo">${img?'':`<span class="av" style="background:var(--gin)">${ini(org)}</span>`}<div><h2>${esc(org)}</h2>${m.intro?`<p>${esc(m.intro)}</p>`:''}${m.contact?`<p class="ct">お問い合わせ：${esc(m.contact)}</p>`:''}<div class="links">${(m.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div></div></div>${supBox(m)}<div class="sub" role="group" aria-label="表示する情報">${[['adopt','里親募集'],['lost','迷子情報'],['events','イベント']].map(([k,l])=>`<button data-s="${k}" aria-pressed="${k===sub}">${l} ${active(org,k).length}</button>`).join('')}</div>`}
 function theme(){
  const m=org?META[org]||{}:{};const c=/^#[0-9a-fA-F]{6}$/.test(m.color||'')?m.color:'';
  document.documentElement.classList.toggle('orgmode',!!org);
@@ -465,10 +509,11 @@ function render(){
  $('srcnote').style.display=kind==='adopt'?'':'none'}
 function setView(v){
  org='';
- $('sponsor-view').style.display='none';$('paper-view').style.display='none';$('detail-view').style.display='none';$('ad-view').style.display='none';$('law-view').style.display='none';
+ $('support-view').style.display='none';$('sponsor-view').style.display='none';$('paper-view').style.display='none';$('detail-view').style.display='none';$('ad-view').style.display='none';$('law-view').style.display='none';
  if(v==='ad'||v==='law'){view=v;theme();document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='sponsors'));['list-view','bar','org-head','edit-view','maigo-box'].forEach(id=>$(id).style.display='none');$(v+'-view').style.display='block';if(v==='ad')adRender();document.title=(v==='ad'?'広告掲載のご案内':'特定商取引法に基づく表記')+'｜にゃんわん通信ポータル';window.scrollTo(0,0);return}
  if((v||'').startsWith('a=')){detail(v);return}$('maigo-box').style.display='none';
  if(v==='paper'){view='paper';theme();document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='paper'));['list-view','bar','org-head','edit-view'].forEach(id=>$(id).style.display='none');$('paper-view').style.display='block';ppLoad();document.title='冊子「にゃんわん通信」｜にゃんわん通信ポータル';window.scrollTo(0,0);return}
+ if(v==='support'){view='support';theme();document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='support'));['list-view','bar','org-head','edit-view'].forEach(id=>$(id).style.display='none');$('support-view').style.display='block';counts();supRender();{const t=document.querySelector('.tabs a[data-v=support]');t.parentNode.scrollLeft=t.offsetLeft-t.parentNode.offsetLeft-40}document.title='保護団体を応援する｜にゃんわん通信ポータル';window.scrollTo(0,0);return}
  if(v==='sponsors'){view='sponsors';theme();document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='sponsors'));['list-view','bar','org-head','edit-view'].forEach(id=>$(id).style.display='none');$('sponsor-view').style.display='block';spRender();window.scrollTo(0,0);return}
  if((v||'').startsWith('edit=')){view='edit';theme();document.querySelectorAll('.tabs a').forEach(a=>a.removeAttribute('aria-current'));$('import-view')&&($('import-view').style.display='none');$('list-view').style.display='none';$('bar').style.display='none';$('org-head').style.display='none';$('edit-view').style.display='block';edOpen(v);window.scrollTo(0,0);return}
  $('edit-view').style.display='none';
