@@ -1,0 +1,27 @@
+name: 避妊去勢補助の公式ページを見張る
+on:
+  schedule:
+    - cron: '47 20 * * *' # 毎朝5:47（日本時間）
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['hojo/data.json', 'scripts/watch_hojo.py']
+permissions:
+  contents: write
+concurrency: hojo-watch
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 pypdf
+      - run: python scripts/watch_hojo.py
+      - name: 結果をコミット
+        run: |
+          git add hojo/pages hojo/status.json
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git -c user.name="hojo-bot" -c user.email="actions@github.com" commit -m "補助金の公式ページを確認"
+          git pull --rebase && git push
