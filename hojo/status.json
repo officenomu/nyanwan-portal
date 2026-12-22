@@ -37,7 +37,7 @@
    "file": "city.aki.kochi.jp-3b2aa3a5.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "a0863cd425f26126",
+   "hash": "ce9b95490f231c70",
    "changed": "2026-12-23",
    "reviewed": "a0863cd425f26126"
   },
@@ -45,7 +45,7 @@
    "file": "city.aki.kochi.jp-734f2dc8.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "9146e6b0c3fe0729",
+   "hash": "c189bd0a0a158f9f",
    "changed": "2026-12-23",
    "reviewed": "9146e6b0c3fe0729"
   },
@@ -237,7 +237,7 @@
    "file": "town.ochi.kochi.jp-84746a5f.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "6b71f992a9c18570",
+   "hash": "c0c6c02f646a910b",
    "changed": "2026-12-23",
    "reviewed": "6b71f992a9c18570"
   },
@@ -269,7 +269,7 @@
    "file": "town.shimanto.lg.jp-3ed687a6.txt",
    "fails": 0,
    "ok": "2026-12-23",
-   "hash": "f47247a24d2f976b",
+   "hash": "afa744244757d86b",
    "changed": "2026-12-23",
    "reviewed": "f47247a24d2f976b"
   },
