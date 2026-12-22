@@ -144,12 +144,14 @@ function draw(){
  $('grid').innerHTML=list.map(t=>card(t,!!name)).join('');
  const label={stray:'飼い主のいない猫',cat:'飼い猫',dog:'飼い犬',group:'地域猫活動の団体'}[key];
  $('count').innerHTML=name?`${esc(name)}の補助金 <button id="all">すべての市町村を見る</button>`:key?`${label}に補助がある市町村：${list.length}`:`${list.length}市町村を表示しています`;
- if(name)$('all').onclick=()=>{location.hash='';};
+ if(name)$('all').onclick=()=>{$('town').value='';$('town').onchange({target:$('town')})};
  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',!name&&b.dataset.k===key));
 }
+// 切り替えたら一覧の先頭に戻す（まだ下へ送っていないときは動かさない）
+function toList(){const y=$('count').getBoundingClientRect().top+scrollY-document.querySelector('.find').offsetHeight-12;if(scrollY>y)scrollTo(0,y)}
 function fromHash(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}if(h==='kenjoto')return;$('town').value=D.towns.some(t=>t.name===h)?h:'';draw()}
-$('town').onchange=e=>{key='';history.replaceState(null,'',e.target.value?'#'+encodeURIComponent(e.target.value):location.pathname+location.search);draw()};
-$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;key=b.dataset.k;$('town').value='';history.replaceState(null,'',location.pathname+location.search);draw()};
+$('town').onchange=e=>{key='';history.replaceState(null,'',e.target.value?'#'+encodeURIComponent(e.target.value):location.pathname+location.search);draw();toList()};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;key=b.dataset.k;$('town').value='';history.replaceState(null,'',location.pathname+location.search);draw();toList()};
 addEventListener('hashchange',()=>{key='';fromHash()});
 const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
 Promise.all([get('hojo/data.json'),get('hojo/status.json').catch(()=>null)]).then(([d,s])=>{
