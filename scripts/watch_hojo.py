@@ -18,7 +18,9 @@ UA = "Mozilla/5.0 (compatible; subsidy-page-check/1.0)"
 # 本文と関係なく毎回変わりやすい行
 NOISE = re.compile(r"アクセス(数|カウンタ|ランキング)|閲覧数|^\d{5,}$|現在の時刻|広報.{0,8}月号|Copyright|©", re.I)
 # ここから後ろはお知らせ一覧やサイトの案内なので、連絡先の数行だけ残して切る
-END = re.compile(r"(このページ|この記事|このページに記載).*(お問い?合わ?せ|問い合わせ)|^お問い?合わ?せ先?$|^申請・証明書$|他の.*記事$")
+END = re.compile(r"(このページ|この記事|このページに記載).*(お問い?合わ?せ|問い合わせ)|^お問い?合わ?せ先?$")
+# 連絡先のあとに来る、ほかのお知らせ一覧の見出し
+LIST = re.compile(r"^申請・証明書$|他の.*記事$|過去広報紙")
 
 
 def slug(url):
@@ -42,8 +44,10 @@ def to_text(res):
     lines = [x for x in lines if x and not NOISE.search(x)]
     size = 0
     for i, x in enumerate(lines):
-        if size > 300 and END.search(x):
-            lines = lines[: i + 8]
+        if size > 300 and (END.search(x) or LIST.search(x)):
+            tail = lines[i : i + 8]
+            stop = next((n for n, y in enumerate(tail) if LIST.search(y)), len(tail))
+            lines = lines[:i] + tail[:stop]
             break
         size += len(x)
     return "\n".join(lines) + "\n"
