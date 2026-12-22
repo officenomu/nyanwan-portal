@@ -85,3 +85,8 @@
 - 写真: スペース区切りで並べる（左が一覧の写真）。使えるのは `img/…jpg`、`thumbs/…jpg`、`https://lh3.googleusercontent.com/d/…` だけ。
 - 団体さんの修正ページから写真を追加すると、Apps Script（`orgphoto`）が「掲載データ」シートの団体名・合言葉を確認して、ドライブ「ポータル 掲載写真」に保存する（1団体1時間60枚まで）。
 - 各掲載の詳細ページは `#a=<画像ID または k+ハッシュ>`。団体ページから開くと `&o=1` が付き、団体の色で表示する。
+
+## 避妊去勢手術の補助金ページ（hojo.html）
+
+- 高知県34市町村の補助金一覧。内容は `hojo/data.json`、毎朝の公式ページ確認は `.github/workflows/hojo-watch.yml`。
+- 仕組みと直し方は `hojo/README.md`。

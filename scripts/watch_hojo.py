@@ -16,7 +16,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent / "hojo"
 PAGES = ROOT / "pages"
 UA = "Mozilla/5.0 (compatible; subsidy-page-check/1.0)"
 # 本文と関係なく毎回変わりやすい行
-NOISE = re.compile(r"アクセス(数|カウンタ|ランキング)|閲覧数|^\d+$|現在の時刻|Copyright|©", re.I)
+NOISE = re.compile(r"アクセス(数|カウンタ|ランキング)|閲覧数|^\d{5,}$|現在の時刻|広報.{0,8}月号|Copyright|©", re.I)
+# ここから後ろはお知らせ一覧やサイトの案内なので、連絡先の数行だけ残して切る
+END = re.compile(r"(このページ|この記事|このページに記載).*(お問い?合わ?せ|問い合わせ)|^お問い?合わ?せ先?$|^申請・証明書$|他の.*記事$")
 
 
 def slug(url):
@@ -37,7 +39,14 @@ def to_text(res):
         text = body.get_text("\n")
     text = unicodedata.normalize("NFKC", text)
     lines = [re.sub(r"\s+", " ", x).strip() for x in text.splitlines()]
-    return "\n".join(x for x in lines if x and not NOISE.search(x)) + "\n"
+    lines = [x for x in lines if x and not NOISE.search(x)]
+    size = 0
+    for i, x in enumerate(lines):
+        if size > 300 and END.search(x):
+            lines = lines[: i + 8]
+            break
+        size += len(x)
+    return "\n".join(lines) + "\n"
 
 
 def get(url):
