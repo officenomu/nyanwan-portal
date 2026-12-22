@@ -39,7 +39,7 @@
    "ok": "2026-12-23",
    "hash": "ce9b95490f231c70",
    "changed": "2026-12-23",
-   "reviewed": "a0863cd425f26126"
+   "reviewed": "ce9b95490f231c70"
   },
   "https://www.city.aki.kochi.jp/life/dtl.php?hdnKey=8454": {
    "file": "city.aki.kochi.jp-734f2dc8.txt",
@@ -47,7 +47,7 @@
    "ok": "2026-12-23",
    "hash": "c189bd0a0a158f9f",
    "changed": "2026-12-23",
-   "reviewed": "9146e6b0c3fe0729"
+   "reviewed": "c189bd0a0a158f9f"
   },
   "https://www.city.nankoku.lg.jp/download/?t=KHN&id=286&fid=100064": {
    "file": "city.nankoku.lg.jp-8bc7e847.txt",
@@ -239,7 +239,7 @@
    "ok": "2026-12-23",
    "hash": "c0c6c02f646a910b",
    "changed": "2026-12-23",
-   "reviewed": "6b71f992a9c18570"
+   "reviewed": "c0c6c02f646a910b"
   },
   "https://www.town.yusuhara.lg.jp/life/kurashi.php": {
    "file": "town.yusuhara.lg.jp-f9556b9e.txt",
@@ -271,7 +271,7 @@
    "ok": "2026-12-23",
    "hash": "afa744244757d86b",
    "changed": "2026-12-23",
-   "reviewed": "f47247a24d2f976b"
+   "reviewed": "afa744244757d86b"
   },
   "https://www.town.otsuki.kochi.jp/life/dtl.php?hdnKey=2568": {
    "file": "town.otsuki.kochi.jp-91cf9ca3.txt",
