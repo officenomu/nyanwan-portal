@@ -534,6 +534,7 @@ function open(i){
  $('dlg').classList.add('on');document.documentElement.classList.add('lock');$('box').scrollTop=0;$('x').focus()}
 
 const hs=s=>{let x=0;for(const c of s)x=(x*31+c.codePointAt(0))>>>0;return x.toString(36)};
+let SHARE=new Set();fetch('s/list.json',{cache:'no-store'}).then(r=>r.json()).then(a=>{SHARE=new Set(a)}).catch(()=>{});
 const rid=r=>r.img||('k'+hs([r.t,r.name,r.org||'',r.date||''].join('|')));
 const lk=s=>esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/(0\d{1,4}[-－‐ ]?\d{1,4}[-－‐ ]?\d{3,4})/g,m=>`<a href="tel:${m.replace(/[^\d]/g,'')}">${m}</a>`).replace(/[＠@]([A-Za-z0-9_.]{2,30})/g,(m,u)=>`<a href="https://www.instagram.com/${u}/" target="_blank" rel="noopener">${m}</a>`);
 function detail(v){
@@ -550,7 +551,7 @@ function detail(v){
  const T=r.t==='lost'?{txt:'特徴・性格',other:'その他・状況'}:{txt:'性格・特徴',other:'その他（募集経緯・譲渡条件など）'};
  const blk=(t,s)=>s?`<div class="blk"><h2>${t}</h2><p>${lk(s)}</p></div>`:'';
  const m=META[r.org]||{};const contact=r.contact||(r.org==='にゃんわん通信'?'':m.contact)||'';
- const url=location.href.split('#')[0]+'#a='+encodeURIComponent(id);
+ const page=location.href.split('#')[0];const url=SHARE.has(id)?page.replace(/[^/]*$/,'')+'s/'+id+'.html':page+'#a='+encodeURIComponent(id);
  document.title=(r.name||'詳細')+'｜'+(org||'にゃんわん通信ポータル');
  el.innerHTML=`<a class="back" href="${backHref}">${esc(backTxt)}</a>
  <div class="dlay"><div class="gal">${pics.length?`<img class="main" id="dmain" src="${esc(pics[0])}" alt="${esc(r.name)}の写真">${pics.length>1?`<div class="thumbs">${pics.map((p,i)=>`<button type="button" data-pic="${esc(p)}" aria-pressed="${i===0}" aria-label="${i+1}枚目の写真"><img src="${esc(p)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}`:`<div class="mpaw2">${PAW}</div>`}</div>
@@ -760,7 +761,7 @@ const sheet=g=>fetch(SHEET+g+'&t='+Date.now()).then(r=>r.ok?r.text():'').then(cs
 Promise.all([fetch('data.json').then(r=>r.json()),fetch('orgs.json').then(r=>r.json()).catch(()=>[]),sheet(0),sheet(1)]).then(([d,o,posts,groups])=>{
  META={};o.forEach(x=>META[x.name]=x);
  groups.slice(1).forEach(g=>{const [name,id,intro,ig,fb,other,contact,img,color]=g.map(s=>(s||'').trim());if(!name)return;const links=[['Instagram',ig],['Facebook',fb],['ホームページ',other]].filter(x=>/^https?:\/\//.test(x[1])).map(x=>({label:x[0],url:x[1]}));META[name]=Object.assign({},META[name],{name,id:/^[\w-]+$/.test(id)?id:(META[name]&&META[name].id),intro:intro||(META[name]&&META[name].intro)||'',links:links.length?links:((META[name]&&META[name].links)||[]),contact:contact||'',img:/^[\w.-]+\.(jpe?g|png|webp)$/i.test(img)||/^https:\/\//.test(img)?img:'',color})});
- base=d.slice();posts.slice(1).filter(p=>p[1]&&p[2]).map((p,i)=>[(p[0]||'').trim(),i,p]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]).forEach(([day,,p])=>{const org=p[1].trim();parse(p[2]).forEach(x=>apply(base,x,org,day));orgInfo(p[2]).forEach(x=>applyOrg(org,x))});areas();setView(location.hash.slice(1))}).catch(()=>{$('grid').innerHTML='<div class="empty">データを読み込めませんでした。</div>'});
+ base=d.slice();posts.slice(1).filter(p=>p[1]&&p[2]).map((p,i)=>[(p[0]||'').trim(),i,p]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]).forEach(([day,,p])=>{const org=p[1].trim();parse(p[2]).forEach(x=>apply(base,x,org,day));orgInfo(p[2]).forEach(x=>applyOrg(org,x))});areas();setView(location.hash.slice(1));if(location.hash==='#__export'){const o=document.createElement('pre');o.id='__export';o.textContent=JSON.stringify(all().filter(live).map(r=>({id:rid(r),t:r.t,name:r.name,sp:r.sp,sex:r.sex,age:r.age,area:r.area,org:r.org,st:r.st,date:r.date,pic:picsOf(r)[0]||''})));document.body.append(o)}}).catch(()=>{$('grid').innerHTML='<div class="empty">データを読み込めませんでした。</div>'});
 }
 </script>
 <button class="totop" id="totop" type="button" aria-label="ページの一番上へ"><div><span>↑</span><br>上へ</div></button>
