@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>迷子さがしマップ｜にゃんわん通信ポータル</title>
+<meta name="description" content="高知で迷子になった犬・猫を、みんなで地図に情報を寄せて探すページです。逃げた場所や目撃情報をピンで共有できます。">
+<meta property="og:title" content="迷子さがしマップ｜にゃんわん通信ポータル">
+<meta property="og:description" content="高知で迷子になった犬・猫を、みんなで地図に情報を寄せて探すページです。逃げた場所や目撃情報をピンで共有できます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://officenomu.github.io/nyanwan-portal/maigo.html">
+<meta property="og:site_name" content="にゃんわん通信ポータル">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://officenomu.github.io/nyanwan-portal/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="迷子さがしマップ｜にゃんわん通信ポータル">
+<meta name="twitter:description" content="高知で迷子になった犬・猫を、みんなで地図に情報を寄せて探すページです。逃げた場所や目撃情報をピンで共有できます。">
+<meta name="twitter:image" content="https://officenomu.github.io/nyanwan-portal/ogp.png">
 <meta name="claude:search" content="高知県内で迷子になった犬や猫を探すための地図ページです。逃げた場所・目撃・痕跡・捕獲器・発見の5種類のピンを地図に立て、掲示板で情報を集められます。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
@@ -168,7 +182,8 @@ function draw(){
  $('days').value=String(S.filter.days);
  initMap();paintPins();paintPosts();bind();
 }
-function pubUrl(){return location.origin+location.pathname+'#'+S.case.id}
+let SHARE=new Set();fetch('s/maigo.json',{cache:'no-store'}).then(r=>r.json()).then(a=>{SHARE=new Set(a)}).catch(()=>{});
+function pubUrl(){const id=S.case.id;return SHARE.has(id)?location.origin+location.pathname.replace(/[^/]*$/,'')+'s/m-'+id+'.html':location.origin+location.pathname+'#'+id}
 function helperUrl(){return pubUrl()+'&h='+S.case.helperKey}
 function ownerUrl(){return pubUrl()+'&k='+S.p.k}
 function ownerHtml(){const c=S.case;return `<section id="t-owner" ${S.tab!=='owner'?'hidden':''}>

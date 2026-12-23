@@ -17,11 +17,14 @@ import shutil
 import subprocess
 import sys
 import threading
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 's'
 BASE = 'https://officenomu.github.io/nyanwan-portal/'
+MAIGO_API = ('https://script.google.com/macros/s/AKfycbzV5nPeCrHRcWLlks0cAV_XnG7DNLd4CL2pl0ybnSPE0lmbyU9lFhUa25oGpfcrkaA'
+             '/exec?a=list')
 KIND = {'adopt': '里親募集', 'lost': '迷子情報', 'events': 'イベント'}
 SAFE_ID = re.compile(r'^[\w-]{1,80}$')
 OK_PIC = re.compile(r'^(https://lh3\.googleusercontent\.com/d/[\w-]+(=w\d+)?|img/[\w-]+\.jpg|thumbs/[\w-]+\.jpg)$')
@@ -65,6 +68,32 @@ def image_of(item):
     return BASE + pic, False
 
 
+def maigo_cases():
+    req = urllib.request.Request(MAIGO_API, headers={'User-Agent': 'nyanwan-portal share pages'})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        data = json.loads(r.read().decode('utf8'))
+    if not data.get('ok'):
+        raise RuntimeError(data.get('error') or '迷子マップの読み込みに失敗')
+    return data.get('cases') or []
+
+
+def maigo_page(c):
+    name = c.get('name') or '名前不明'
+    kind = c.get('kind') or ''
+    title = f'【迷子】{name}' + (f'（{kind}）' if kind else '') + '｜迷子さがしマップ'
+    facts = [c.get('status'), c.get('area'), ('いなくなった日：' + c['lost']) if c.get('lost') else '']
+    desc = '｜'.join(f for f in facts if f)
+    if c.get('feature'):
+        desc += '。' + str(c['feature'])[:80]
+    desc += '。見かけた方は地図で情報をお寄せください。'
+    photo = str(c.get('photo') or '')
+    if OK_PIC.match(photo) and photo.startswith('https://'):
+        img, generic = re.sub(r'=w\d+$', '', photo) + '=w1200', False
+    else:
+        img, generic = BASE + 'ogp.png', True
+    return render(f"m-{c['id']}", title, desc, img, generic, name, '../maigo.html#' + c['id'], 'の情報と地図を見る')
+
+
 def page(item):
     rid = item['id']
     kind = KIND.get(item.get('t'), '掲載')
@@ -78,7 +107,10 @@ def page(item):
     desc = '｜'.join(x for x in (status, facts, item.get('org')) if x)
     desc = (desc + '。' if desc else '') + '高知の保護犬・保護猫の情報をまとめた「にゃんわん通信ポータル」に掲載中です。'
     img, generic = image_of(item)
-    target = '../#a=' + rid
+    return render(rid, title, desc, img, generic, name, '../#a=' + rid, 'の詳しい情報を見る')
+
+
+def render(pid, title, desc, img, generic, name, target, more):
     e = lambda s: html.escape(s, quote=True)
     size = '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">' if generic else ''
     return f'''<!DOCTYPE html>
@@ -92,7 +124,7 @@ def page(item):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="article">
-<meta property="og:url" content="{BASE}s/{rid}.html">
+<meta property="og:url" content="{BASE}s/{pid}.html">
 <meta property="og:site_name" content="にゃんわん通信ポータル">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="{e(img)}">{size}
@@ -104,7 +136,7 @@ def page(item):
 <script>location.replace({json.dumps(target)})</script>
 </head>
 <body style="font-family:sans-serif;padding:24px">
-<p><a href="{e(target)}">{e(name)}の詳しい情報を見る</a></p>
+<p><a href="{e(target)}">{e(name)}{e(more)}</a></p>
 </body>
 </html>
 '''
@@ -124,11 +156,27 @@ def main():
         text = page(item)
         if not dest.exists() or dest.read_text(encoding='utf8') != text:
             dest.write_text(text, encoding='utf8')
+    maigo = None
+    try:
+        maigo = [c for c in maigo_cases() if SAFE_ID.match(str(c.get('id', '')))]
+    except Exception as err:
+        print('迷子マップ:', err, '（前回のページをそのまま残します）')
+    if maigo is not None:
+        for c in maigo:
+            dest = OUT / f"m-{c['id']}.html"
+            text = maigo_page(c)
+            if not dest.exists() or dest.read_text(encoding='utf8') != text:
+                dest.write_text(text, encoding='utf8')
+        (OUT / 'maigo.json').write_text(json.dumps(sorted(c['id'] for c in maigo)), encoding='utf8')
+    mkeep = {'m-' + c['id'] for c in maigo} if maigo is not None else None
     for old in OUT.glob('*.html'):
-        if old.stem not in keep:
+        if old.stem.startswith('m-'):
+            if mkeep is not None and old.stem not in mkeep:
+                old.unlink()
+        elif old.stem not in keep:
             old.unlink()
     (OUT / 'list.json').write_text(json.dumps(sorted(keep)), encoding='utf8')
-    print(f'{len(keep)}件のシェア用ページ')
+    print(f'{len(keep)}件のシェア用ページ、迷子マップ {len(maigo) if maigo is not None else "取得失敗"}件')
 
 
 if __name__ == '__main__':

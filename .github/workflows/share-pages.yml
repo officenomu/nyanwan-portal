@@ -1,12 +1,13 @@
 name: シェア用ページを作る
 on:
   schedule:
-    - cron: '41 * * * *'
+    - cron: '11,31,51 * * * *'
   push:
     branches: [main]
     paths:
       - data.json
       - index.html
+      - maigo.html
       - scripts/make_share_pages.py
   workflow_dispatch:
 permissions:
