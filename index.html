@@ -91,6 +91,27 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .count{font-size:14px;color:var(--mute);margin:16px 0 0}
 .count strong{color:var(--ink);font-size:20px}
 </style>
+<section class="nb" id="news-box" aria-labelledby="nb-h" style="display:none"><div class="wrap">
+ <div class="nbh"><h2 id="nb-h">お知らせ</h2><a class="lnk" href="#news" id="nb-all">すべて見る →</a></div>
+ <ul id="nb-list"></ul>
+</div></section>
+<style>
+.nb{background:var(--pale);border-bottom:1px solid var(--line)}
+.nb .wrap{padding-block:12px 14px}
+.nbh{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nbh h2{margin:0;font-size:18px}
+.nbh a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-decoration:none}
+.nb ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.nb li+li{border-top:1px solid var(--line)}
+.nb li a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;min-height:48px;padding:10px 14px;color:var(--ink);text-decoration:none}
+.nb li a:hover b{color:var(--ginD)}
+.nb li b{font-weight:700;line-height:1.45}
+.nk{justify-self:start;font-size:13px;font-weight:700;border-radius:99px;padding:1px 10px;background:var(--pale);color:var(--ginD);border:1px solid var(--line);white-space:nowrap}
+.nk.lost{background:#c0392b;border-color:#c0392b;color:#fff}
+.nd{font-size:14px;color:var(--mute);white-space:nowrap}
+.nd.soon{color:light-dark(#b3261e,#ff9a8f);font-weight:700}
+@media(max-width:700px){.nb li a{grid-template-columns:auto minmax(0,1fr)}.nb li b{grid-column:1/-1;grid-row:2}.nb .nd{justify-self:end}}
+</style>
 <div class="bar" id="bar">
  <div class="wrap">
   <label class="q"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="kw" type="search" placeholder="名前・毛色・性格などで探す" aria-label="キーワード"></label>
@@ -313,6 +334,26 @@ a.spc:hover{transform:translateY(-3px)}
  <p class="lead">高知県内各所で毎月配布しているフリーペーパー（A4・全16ページ）を、ここでも読めます。押すとPDFが開きます。</p>
  <div id="pp-body"><p class="meta">読み込んでいます…</p></div>
 </section>
+<section class="nv wrap" id="news-view" style="display:none">
+ <h2>お知らせ</h2>
+ <p class="lead">寄付や補助金の受付、急ぎの迷子など、期間のあるお知らせをまとめています。</p>
+ <div class="nvs" id="nv-list"></div>
+ <div id="nv-old"></div>
+</section>
+<style>
+.nv{padding-block:24px 64px}
+.nv h2{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0 0 6px}
+.nv .lead{color:var(--mute);margin:0 0 18px;max-width:60ch}
+.nvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:16px}
+.nvc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;scroll-margin-top:16px}
+.nvc.on{border-color:var(--gin);box-shadow:0 0 0 2px var(--gin)}
+.nvc h3{margin:0;font-size:20px;line-height:1.35}
+.nvc p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.nvt{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.nvc .go{margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--gin);color:#fff;font-weight:700;text-decoration:none}
+.nvo{margin:28px 0 0}.nvo h3{margin:0 0 6px;font-size:17px}
+.nvo ul{margin:0;padding-left:1.2em;color:var(--mute);font-size:15px}
+</style>
 <section class="spv wrap" id="support-view">
  <h2>保護団体を応援する</h2>
  <p class="lead">高知で犬や猫のために活動している団体を、いろいろな形で応援できます。応援のしかたを選んでください。</p>
@@ -414,7 +455,7 @@ footer a.btn{background:var(--gin);color:#fff;text-decoration:none;font-weight:7
 .fsns{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.fsns span{font-size:14px;opacity:.9;flex-basis:100%}.fsns a{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;font-weight:700;font-size:15px}
 .flinks{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px}.flinks a{color:inherit;font-size:14px;opacity:.85}
 </style>
-<footer><div class="wrap"><div><h2>掲載を希望する団体・個人の方へ</h2><p>にゃんわん通信の公式LINEからご連絡ください。掲載中の子についてのお問い合わせは、各掲載元へ直接お願いします。</p></div><a class="btn" href="https://lin.ee/R9r74bQ" target="_blank" rel="noopener">公式LINEで連絡する</a><div class="fsns"><span>にゃんわん通信ポータルの新着情報をSNSでもお届けしています</span><a href="https://www.instagram.com/nyanwan.portal/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.facebook.com/profile.php?id=61597434794624" target="_blank" rel="noopener">Facebook ↗</a><a href="https://www.youtube.com/@nyanwan-portal" target="_blank" rel="noopener">YouTube ↗</a></div><div class="flinks"><a href="#support">保護団体を応援する</a><a href="hojo.html">避妊去勢手術の補助金一覧</a><a href="#paper">冊子「にゃんわん通信」を読む</a><a href="#sponsors">協賛企業のみなさま</a><a href="#ad">広告掲載のご案内</a><a href="#law">特定商取引法に基づく表記</a></div></div></footer>
+<footer><div class="wrap"><div><h2>掲載を希望する団体・個人の方へ</h2><p>にゃんわん通信の公式LINEからご連絡ください。掲載中の子についてのお問い合わせは、各掲載元へ直接お願いします。</p></div><a class="btn" href="https://lin.ee/R9r74bQ" target="_blank" rel="noopener">公式LINEで連絡する</a><div class="fsns"><span>にゃんわん通信ポータルの新着情報をSNSでもお届けしています</span><a href="https://www.instagram.com/nyanwan.portal/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.facebook.com/profile.php?id=61597434794624" target="_blank" rel="noopener">Facebook ↗</a><a href="https://www.youtube.com/@nyanwan-portal" target="_blank" rel="noopener">YouTube ↗</a></div><div class="flinks"><a href="#news">お知らせ一覧</a><a href="#support">保護団体を応援する</a><a href="hojo.html">避妊去勢手術の補助金一覧</a><a href="#paper">冊子「にゃんわん通信」を読む</a><a href="#sponsors">協賛企業のみなさま</a><a href="#ad">広告掲載のご案内</a><a href="#law">特定商取引法に基づく表記</a></div></div></footer>
 <p class="credit">このページは <a href="#">にゃんわん通信ポータル</a> に掲載されています</p>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dn"><div class="box" id="box"></div></div>
 
@@ -509,10 +550,12 @@ function render(){
  $('srcnote').style.display=kind==='adopt'?'':'none'}
 function setView(v){
  org='';
+ $('news-box').style.display='none';$('news-view').style.display='none';
  $('support-view').style.display='none';$('sponsor-view').style.display='none';$('paper-view').style.display='none';$('detail-view').style.display='none';$('ad-view').style.display='none';$('law-view').style.display='none';
  if(v==='ad'||v==='law'){view=v;theme();document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='sponsors'));['list-view','bar','org-head','edit-view','maigo-box'].forEach(id=>$(id).style.display='none');$(v+'-view').style.display='block';if(v==='ad')adRender();document.title=(v==='ad'?'広告掲載のご案内':'特定商取引法に基づく表記')+'｜にゃんわん通信ポータル';window.scrollTo(0,0);return}
  if((v||'').startsWith('a=')){detail(v);return}$('maigo-box').style.display='none';
  if(v==='paper'){view='paper';theme();document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='paper'));['list-view','bar','org-head','edit-view'].forEach(id=>$(id).style.display='none');$('paper-view').style.display='block';ppLoad();document.title='冊子「にゃんわん通信」｜にゃんわん通信ポータル';window.scrollTo(0,0);return}
+ if(v==='news'||/^news-/.test(v||'')){view='news';theme();document.querySelectorAll('.tabs a').forEach(a=>a.removeAttribute('aria-current'));['list-view','bar','org-head','edit-view'].forEach(id=>$(id).style.display='none');$('news-view').style.display='block';counts();document.title='お知らせ｜にゃんわん通信ポータル';window.scrollTo(0,0);newsList(v.slice(5));return}
  if(v==='support'){view='support';theme();document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='support'));['list-view','bar','org-head','edit-view'].forEach(id=>$(id).style.display='none');$('support-view').style.display='block';counts();supRender();{const t=document.querySelector('.tabs a[data-v=support]');t.parentNode.scrollLeft=t.offsetLeft-t.parentNode.offsetLeft-40}document.title='保護団体を応援する｜にゃんわん通信ポータル';window.scrollTo(0,0);return}
  if(v==='sponsors'){view='sponsors';theme();document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='sponsors'));['list-view','bar','org-head','edit-view'].forEach(id=>$(id).style.display='none');$('sponsor-view').style.display='block';spRender();window.scrollTo(0,0);return}
  if((v||'').startsWith('edit=')){view='edit';theme();document.querySelectorAll('.tabs a').forEach(a=>a.removeAttribute('aria-current'));$('import-view')&&($('import-view').style.display='none');$('list-view').style.display='none';$('bar').style.display='none';$('org-head').style.display='none';$('edit-view').style.display='block';edOpen(v);window.scrollTo(0,0);return}
@@ -524,6 +567,7 @@ function setView(v){
  document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===tab));
  const imp=false;$('list-view').style.display=imp?'none':'';$('bar').style.display=(imp||view==='orgs')?'none':'';$('org-head').style.display=org?'':'none';theme();
  $('maigo-box').style.display=view==='lost'?'':'none';if(view==='lost')mgLoad();
+ if(view==='adopt')newsBox();
  if(!imp)render();window.scrollTo(0,0)}
 function bigPhoto(r){if(Array.isArray(r.pics)&&r.pics.length){const s=picsOf(r)[0];if(s)return `<img src="${esc(s)}" alt="${esc(r.name)}の写真">`}const c=igCode(r.url)[2];const src=r.img?`img/${esc(r.img)}.jpg`:(c&&/^[\w-]+$/.test(c)?`thumbs/${c}.jpg`:'');const paw=`<div class="mpaw"${src?' hidden':''}>${PAW}</div>`;return src?`<img src="${src}" alt="${esc(r.name)}の写真" onerror="this.hidden=true;this.nextElementSibling.hidden=false">${paw}`:paw}
 function open(i){
@@ -582,6 +626,37 @@ window.addEventListener('hashchange',()=>{close();setView(location.hash.slice(1)
 // 迷子さがしマップ
 const MAIGO_API='https://script.google.com/macros/s/AKfycbzV5nPeCrHRcWLlks0cAV_XnG7DNLd4CL2pl0ybnSPE0lmbyU9lFhUa25oGpfcrkaA/exec';let MG=null;
 function mgLoad(){if(MG||!/^https:/.test(MAIGO_API))return;MG=[];fetch(MAIGO_API+'?a=list',{cache:'no-store'}).then(r=>r.json()).then(j=>{MG=j.cases||[];$('mglist').innerHTML=MG.map(c=>`<a class="mgc" href="maigo.html#${encodeURIComponent(c.id)}">${c.photo?`<img src="${esc(c.photo)}" alt="" loading="lazy">`:`<div class="ph">${c.kind==='犬'?'🐶':'🐱'}</div>`}<div><b>${esc(c.name)}<em class="${c.status==='見つかりました'?'f':''}">${esc(c.status)}</em></b><span>${esc([c.kind,c.area].filter(Boolean).join('・'))}${c.pins?` ／ ピン${c.pins}件`:''}</span></div></a>`).join('')}).catch(()=>{MG=null})}
+// お知らせ（スプレッドシート「掲載データ」の「お知らせ」シートで「公開」にチェックした行だけが届く）
+// 締切日を過ぎると自動で外れる。締切日がないものは、記入日から NEWS_DAYS 日でトップから外れ、一覧には残る
+const NEWS_TOP=3,NEWS_DAYS=30;let NEWS=[],NEWSERR=false;
+const isYmd=s=>/^\d{4}-\d{2}-\d{2}$/.test(s);
+const dayGap=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+function newsParse(rows){
+ NEWSERR=!rows.length;
+ NEWS=rows.slice(1).map(r=>r.map(c=>(c||'').trim())).filter(r=>r[1]).map(([kind,title,txt,area,url,end,day])=>({kind:kind||'お知らせ',title,txt:txt||'',area:area||'',url:/^https?:\/\//.test(url||'')?url:'',end:isYmd(end||'')?end:'',day:isYmd(day||'')?day:'',id:hs(title+'|'+(day||''))}))}
+const isLost=n=>n.kind.includes('迷子');
+const newsLeft=n=>n.end?dayGap(today,n.end):null;
+const newsOpen=n=>!n.end||n.end>=today;
+const newsOnTop=n=>newsOpen(n)&&(!!n.end||!n.day||dayGap(n.day,today)<=NEWS_DAYS);
+// 並び順: 迷子 → 締切まで7日以内（近い順）→ 新しい順
+const newsRank=n=>isLost(n)?0:n.end&&newsLeft(n)<=7?1:2;
+const newsSort=(a,b)=>newsRank(a)-newsRank(b)||(newsRank(a)===1?a.end.localeCompare(b.end):b.day.localeCompare(a.day));
+const newsKind=n=>`<span class="nk${isLost(n)?' lost':''}">${esc(n.kind)}</span>`;
+function newsEnd(n){if(!n.end)return '';const d=newsLeft(n),[y,m,dd]=n.end.split('-').map(Number);return `<span class="nd${d<=7?' soon':''}">${d<0?'':d===0?'今日まで':d<=7?`あと${d}日（${m}/${dd}まで）`:`${y===+today.slice(0,4)?'':y+'年'}${m}月${dd}日まで`}</span>`}
+function newsBox(){
+ const L=NEWS.filter(newsOnTop).sort(newsSort);if(!L.length)return;
+ $('nb-all').textContent=`すべて見る（${NEWS.filter(newsOpen).length}件）→`;
+ $('nb-list').innerHTML=L.slice(0,NEWS_TOP).map(n=>`<li><a href="#news-${n.id}">${newsKind(n)}<b>${esc(n.title)}</b>${newsEnd(n)}</a></li>`).join('');
+ $('news-box').style.display=''}
+function newsLink(n){
+ const own='https://officenomu.github.io/nyanwan-portal/',u=n.url||(isLost(n)?'#lost':'');if(!u)return '';
+ const local=u[0]==='#'||u.startsWith(own);
+ return `<a class="go" href="${esc(u.startsWith(own)?u.slice(own.length)||'#adopt':u)}"${local?'':' target="_blank" rel="noopener"'}>${isLost(n)?'迷子の情報を見る':local?'くわしく見る':'公式ページを見る'}${local?' →':' ↗'}</a>`}
+function newsList(id){
+ const L=NEWS.filter(newsOpen).sort(newsSort),old=NEWS.filter(n=>!newsOpen(n)&&!isLost(n)&&newsLeft(n)>=-NEWS_DAYS).sort((a,b)=>b.end.localeCompare(a.end));
+ $('nv-list').innerHTML=L.map(n=>`<article class="nvc${n.id===id?' on':''}" id="nv-${n.id}"><div class="nvt">${newsKind(n)}${n.area?`<span class="meta">${esc(n.area)}</span>`:''}${newsEnd(n)}</div><h3>${esc(n.title)}</h3>${n.txt?`<p>${esc(n.txt)}</p>`:''}${newsLink(n)}</article>`).join('')||`<div class="empty" style="grid-column:1/-1;margin:0"><h3>${NEWSERR?'お知らせを読み込めませんでした':'今出ているお知らせはありません'}</h3>${NEWSERR?'時間をおいて、もう一度開いてください。':'新しいお知らせが入ると、ここに並びます。'}</div>`;
+ $('nv-old').innerHTML=old.length?`<div class="nvo"><h3>受付が終わったお知らせ</h3><ul>${old.map(n=>{const [,m,d]=n.end.split('-').map(Number);return `<li>${esc(n.title)}（${m}月${d}日に終了）</li>`}).join('')}</ul></div>`:'';
+ const el=id&&$('nv-'+id);if(el)el.scrollIntoView({block:'center'})}
 // 広告掲載
 let ADS=null;
 function adRender(){const go=d=>{$('adgrid').innerHTML=(d.sizeNote?`<p class="sz" style="grid-column:1/-1;margin:0">※${esc(d.sizeNote)}</p>`:'')+d.sizes.map(s=>`<div class="adc"><h3>${esc(s.name)}</h3><p class="sz">${esc(s.desc||'サイズ・入稿方法はお問い合わせください')}</p>${s.plans.map(p=>`<div class="adp"><div><b>${p.months===12?'1年':'半年'}（${p.months}回）</b><small>${p.price.toLocaleString()}円（税込）・1回あたり約${Math.floor(p.price/p.months).toLocaleString()}円</small></div>${d.cardEnabled&&/^https:\/\/(square\.link|checkout\.square\.site|squareup\.com)\//.test(p.url||'')?`<a href="${esc(p.url)}" target="_blank" rel="noopener">カードで申し込む</a>`:`<a class="sub" href="https://lin.ee/R9r74bQ" target="_blank" rel="noopener">LINEで申し込む</a>`}</div>`).join('')}</div>`).join('')};
@@ -758,7 +833,8 @@ function apply(list,p,org,day){
  if(p.hide||!probe.name&&probe.t!=='events')return;
  list.push(finalize(p,org,day))}
 const sheet=g=>fetch(SHEET+g+'&t='+Date.now()).then(r=>r.ok?r.text():'').then(csv).catch(()=>[]);
-Promise.all([fetch('data.json').then(r=>r.json()),fetch('orgs.json').then(r=>r.json()).catch(()=>[]),sheet(0),sheet(1)]).then(([d,o,posts,groups])=>{
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('orgs.json').then(r=>r.json()).catch(()=>[]),sheet(0),sheet(1),sheet(2)]).then(([d,o,posts,groups,news])=>{
+ newsParse(news);
  META={};o.forEach(x=>META[x.name]=x);
  groups.slice(1).forEach(g=>{const [name,id,intro,ig,fb,other,contact,img,color]=g.map(s=>(s||'').trim());if(!name)return;const links=[['Instagram',ig],['Facebook',fb],['ホームページ',other]].filter(x=>/^https?:\/\//.test(x[1])).map(x=>({label:x[0],url:x[1]}));META[name]=Object.assign({},META[name],{name,id:/^[\w-]+$/.test(id)?id:(META[name]&&META[name].id),intro:intro||(META[name]&&META[name].intro)||'',links:links.length?links:((META[name]&&META[name].links)||[]),contact:contact||'',img:/^[\w.-]+\.(jpe?g|png|webp)$/i.test(img)||/^https:\/\//.test(img)?img:'',color})});
  base=d.slice();posts.slice(1).filter(p=>p[1]&&p[2]).map((p,i)=>[(p[0]||'').trim(),i,p]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]).forEach(([day,,p])=>{const org=p[1].trim();parse(p[2]).forEach(x=>apply(base,x,org,day));orgInfo(p[2]).forEach(x=>applyOrg(org,x))});areas();setView(location.hash.slice(1));if(location.hash==='#__export'){const o=document.createElement('pre');o.id='__export';o.textContent=JSON.stringify(all().filter(live).map(r=>({id:rid(r),t:r.t,name:r.name,sp:r.sp,sex:r.sex,age:r.age,area:r.area,org:r.org,st:r.st,date:r.date,pic:picsOf(r)[0]||''})));document.body.append(o)}}).catch(()=>{$('grid').innerHTML='<div class="empty">データを読み込めませんでした。</div>'});
