@@ -69,6 +69,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
    <a href="#lost" data-v="lost">迷子情報 <b id="n-lost">0</b></a>
    <a href="#events" data-v="events">イベント <b id="n-events">0</b></a>
    <a href="#orgs" data-v="orgs">団体 <b id="n-orgs">0</b></a>
+   <a href="#guide" data-v="guide">お役立ちガイド</a>
    <a href="#support" data-v="support">応援する</a>
    <a href="hojo.html">避妊去勢の補助</a>
    <a href="#paper" data-v="paper">冊子</a>
@@ -191,6 +192,7 @@ html.orgmode .credit{display:block}
 .otag{font-size:13px;color:var(--ginD);font-weight:700}
 </style>
 <section class="oh" id="org-head" style="display:none"><div class="wrap" id="org-inner"></div></section>
+<div class="wrap gl" id="guide-link" style="display:none"></div>
 <section class="wrap mg" id="maigo-box" style="display:none">
  <div class="mgh"><div><h2>迷子さがしマップ</h2><p>いなくなった子の目撃情報を地図に集めて、みんなで探すためのページです。高知県内なら、どなたでも作れます。</p></div><a class="mgbtn" href="maigo.html#new">＋ マップを作る</a></div>
  <div class="mglist" id="mglist"></div>
@@ -337,6 +339,239 @@ a.spc:hover{transform:translateY(-3px)}
  <p class="lead">高知県内各所で毎月配布しているフリーペーパー（A4・全16ページ）を、ここでも読めます。押すとPDFが開きます。</p>
  <div id="pp-body"><p class="meta">読み込んでいます…</p></div>
 </section>
+<section class="gd" id="guide-view" style="display:none">
+ <div class="wrap gp" data-g="guide">
+  <h2>お役立ちガイド</h2>
+  <p class="lead">里親になりたい方、迷子で困っている方、猫が苦手な方へ。知っておいてほしいことをまとめました。</p>
+  <div class="gcs">
+   <a class="gc" href="#guide-adopt"><img src="guide/guide-adopt-800.webp" width="800" height="380" alt="" loading="lazy"><div><h3>初めて里親を考えている方へ</h3><p>お迎えの流れ、費用、譲渡条件、里親の探し方</p></div></a>
+   <a class="gc" href="#guide-lost"><img src="guide/guide-lost-800.webp" width="800" height="380" alt="" loading="lazy"><div><h3>迷子になったとき・保護したとき</h3><p>連絡するところ、チラシの作り方、探し方のコツ</p></div></a>
+   <a class="gc" href="#guide-cat"><img src="guide/guide-cat-800.webp" width="800" height="380" alt="" loading="lazy"><div><h3>猫が苦手な方へ　猫対策</h3><p>小屋・畑・庭に猫を寄せつけない工夫</p></div></a>
+  </div>
+ </div>
+
+ <article class="gp" data-g="guide-adopt">
+  <img class="gban" src="guide/guide-adopt.webp" srcset="guide/guide-adopt-800.webp 800w,guide/guide-adopt.webp 1600w" sizes="100vw" width="1600" height="761" alt="リビングで犬と猫を囲んで笑う家族のイラスト" style="object-position:50% 70%" loading="lazy">
+  <div class="gtx">
+   <h2>初めて里親を考えている方へ</h2>
+   <nav class="gtoc" aria-label="このページの内容"></nav>
+
+   <h3>里親募集の子を迎える流れ</h3>
+   <ol>
+    <li>気になる子を見つけたら、掲載元の団体・保護主さんへ直接お問い合わせください（各掲載ページに連絡先・投稿リンクがあります）。</li>
+    <li>譲渡会やお見合いで実際に会って、性格や相性を確かめます。</li>
+    <li>多くの団体では、数日から2週間程度の「トライアル（お試し）期間」を設けています。先住の犬・猫との相性や、生活リズムに合うかを見てください。</li>
+    <li>トライアル後に問題がなければ、正式譲渡となります。譲渡契約書への署名をお願いされることがあります。</li>
+   </ol>
+
+   <h3>お迎え前に考えてほしいこと</h3>
+   <p class="gbox">犬・猫の寿命は15年前後です。最後まで家族として暮らせるか、家族全員で話し合ってください。</p>
+   <ul>
+    <li>毎日のごはん、トイレ、散歩、遊びの時間が必要です。留守番の時間も含めて考えてください。</li>
+    <li>医療費がかかります。ワクチン、健康診断、病気やケガの治療、不妊去勢手術など、年間で数万円以上かかることがあります。</li>
+    <li>賃貸住宅の方は、ペット可かどうかを必ず確認してください。</li>
+    <li>アレルギーのあるご家族がいないかも確認してください。</li>
+   </ul>
+
+   <h3>費用について</h3>
+   <ul>
+    <li>譲渡の際に、ワクチン代・不妊去勢手術代・マイクロチップ代などの実費負担をお願いする団体があります。金額や内訳は団体ごとに違いますので、事前にご確認ください。</li>
+    <li>迎えたあとの飼育費（フード、トイレ用品、医療費など）は里親さんの負担です。</li>
+   </ul>
+
+   <h3>譲渡条件について</h3>
+   <ul>
+    <li>完全室内飼育（猫）、脱走防止対策、定期的な近況報告などを条件とする団体が多くあります。</li>
+    <li>条件は団体・保護主さんごとに違います。「厳しい」と感じる条件も、その子を守るためのものです。まずは率直に相談してみてください。</li>
+   </ul>
+
+   <h3>迎えたあとのこと</h3>
+   <ul>
+    <li>最初の数日は、静かな場所でゆっくり慣らしてください。無理に触ったり、大きな音を立てたりしないことが大切です。</li>
+    <li>食欲やトイレの様子をよく見て、気になることがあれば早めに動物病院へ。</li>
+   </ul>
+   <p class="gbox">迷子防止のため、首輪と迷子札、マイクロチップの登録情報の変更をお忘れなく。迷子札は、見つけた方がすぐに連絡できる一番の手がかりです。</p>
+
+   <h3>犬・猫を保護して里親を探す方へ</h3>
+   <p class="gbox">「保護したので引き取ってほしい」というご相談をいただくことがありますが、保護団体・ボランティアさんの保護には限界があり、多くの方が限界を超えて保護しています。できればご自身で保護しながら里親を探してみてください。</p>
+   <p>方法は主に5つあります。</p>
+   <ol>
+    <li><b>チラシを作って貼る</b>
+     <ul>
+      <li>タイトルで里親募集と分かるように。急ぐ場合は「緊急」と明記を。</li>
+      <li>写真はたくさん撮って、一番かわいく写ったものを。見た目が地味な子でも、以前飼っていた子にそっくり、といった理由で決まることがあります。あきらめずに載せてください。</li>
+      <li>性別・年齢・健康状態（エイズ／白血病検査、ワクチン、不妊去勢手術の有無）・性格・特徴をできるだけ詳しく。</li>
+      <li>募集に至った経緯は正直に。熱意と愛情が伝わる文章は、里親さんがぐっと見つかりやすくなります。</li>
+     </ul></li>
+    <li><b>身近な人に声をかける</b>
+     <p>知り合いや、その知り合いがちょうど探していた、ということがよくあります。ダメ元でどんどん声をかけてください。</p></li>
+    <li><b>SNSで呼びかける</b>
+     <p>最も手軽で効果が期待できる方法です。シェア・拡散で一気に広がります。自分がSNSをしていない場合は、得意な家族や友人に代理投稿をお願いするのも手です。「人にお願いするのは気が引ける」と思うかもしれませんが、頼むのは自分のためではなく、保護した子の幸せのためです。自信を持って頼ってください。</p></li>
+    <li><b>里親募集サイトに掲載する</b>
+     <p>家族に迎えたい方が検索してたどり着くのが里親募集サイトです。譲渡会に参加しにくい方にもおすすめです（例：いつでも里親募集中、ペットのおうち、ネコジルシ、ジモティーなど）。</p></li>
+    <li><b>譲渡会に参加する</b>
+     <p>相手としっかり話してから渡せる、近い方に譲渡できるなど、安心感があります。高知県内でも各団体が譲渡会を開催しています（このポータルの<a href="#events">イベント情報</a>もご覧ください）。一般の方が参加できる譲渡会もありますが、事前の隔離保護・検査・ワクチンなどの条件がある場合が多いので、主催団体へ事前にご相談ください。</p></li>
+   </ol>
+   <div class="gbox"><p>このポータルへの掲載をご希望の場合は、にゃんわん通信公式LINEからご連絡ください。</p><a class="gline" href="https://lin.ee/R9r74bQ" target="_blank" rel="noopener">公式LINEで連絡する</a></div>
+   <div class="gnext"><a href="#adopt">里親募集の子を見る</a><a href="#events">譲渡会の予定を見る</a><a href="#guide-lost">迷子になったとき・保護したとき</a><a href="#guide-cat">猫が苦手な方へ　猫対策</a></div>
+  </div>
+ </article>
+
+ <article class="gp" data-g="guide-lost">
+  <img class="gban" src="guide/guide-lost.webp" srcset="guide/guide-lost-800.webp 800w,guide/guide-lost.webp 1600w" sizes="100vw" width="1600" height="761" alt="夕暮れの住宅街で、植え込みに隠れた猫を懐中電灯で探す人のイラスト" style="object-position:50% 92%" loading="lazy">
+  <div class="gtx">
+   <h2>迷子になったとき・<wbr>保護したとき</h2>
+   <p>迷子にさせないこと、そして迷子になった子が無事に帰ることはとても大切です。飼い方・体格によって探し方が大きく変わります。</p>
+   <nav class="gtoc" aria-label="このページの内容"></nav>
+
+   <h3>まず連絡するところ</h3>
+   <p>保護した方は、どこへ連絡すればよいか分からず、役場・警察・保健所など様々なところへ連絡します。窓口が統一されていないため、次のすべてへ連絡してください。</p>
+   <ol>
+    <li>お住まいの市町村役場</li>
+    <li>最寄りの警察署</li>
+    <li>地域の保健所</li>
+    <li><a href="https://kochi-apc.com/" target="_blank" rel="noopener">小動物管理センター（中央・中村）↗</a></li>
+    <li>近くの動物病院（事故で負傷して運ばれている場合があります。飼い主さんが集まる場所なので情報も集まりやすく、チラシの掲示もお願いしましょう）</li>
+   </ol>
+   <p class="gbox">つらいことですが、事故で亡くなってしまった場合の記録を持つ道路管理者（国道は土佐国道事務所、幡多方面は中村河川国道事務所、県道と一部の国道は各土木事務所、市町村道は各市町村）への確認もお忘れなく。</p>
+
+   <h3>チラシの作り方・配り方</h3>
+   <p>自分たちだけの力で見つけるのはとても困難です。チラシで多くの方の目に頼るのが効果的です。</p>
+   <ul>
+    <li>「探しています」と一目で分かるタイトルに</li>
+    <li>特徴が分かる写真をできるだけ大きく</li>
+    <li>連絡先の電話番号は大きく</li>
+    <li>犬（中型・大型）：移動が速いので、逃げた方向が分かればその方向を中心に、分からなければ逃げた地点を中心に半径300mほどの円を描くように電柱などへ貼っていきます。ポスターは最低200枚ほど用意を。目撃情報が入ったら範囲を広げます。</li>
+    <li>猫・小型犬：電柱への掲示とポスティングを並行して。ポスターはA4、ポスティング用はA5で十分です。初回は半径100m以内から。</li>
+   </ul>
+   <p class="gbox warn">掲示の際は、場所の管理者・所有者の許可や地域のルールをご確認ください。高知市では、電柱・街路樹・ガードレールなどは条例で原則として掲示できない場所とされています。</p>
+
+   <h3>チラシ・投稿に入れる情報</h3>
+   <ul>
+    <li>写真（顔と体がはっきり写っているもの）</li>
+    <li>いなくなった日時と場所（市町村・町名まで）</li>
+    <li>種類・毛色・大きさ・性別・年齢</li>
+    <li>首輪の色や特徴（耳カット、しっぽの形など）</li>
+    <li>連絡先（電話番号など）</li>
+   </ul>
+   <p class="gbox warn">自宅の詳しい住所は載せないでください。</p>
+
+   <h3>室内飼いの猫が脱走したら</h3>
+   <ul>
+    <li><b>意外と近くにいます。</b>猫は環境の変化が苦手で、外に出ても不安から物陰でじっと隠れていることがほとんどです（フリーズ状態）。長い子では1週間〜10日ほど続きます。いなくなって1週間程度は、自宅の敷地内や隣のお家を中心に徹底的に探してください。</li>
+    <li><b>かくれんぼの天才です。</b>想像もできないような狭い場所にも入ります。固定観念にとらわれず、側溝・軒下・植木の中など丁寧に探してください。</li>
+    <li><b>雨上がりは帰宅のチャンス。</b>雨でにおいが流されると、においに敏感な猫が動き出します。雨が上がったら、脱走したドアや窓を少し開けて待つのも方法です。</li>
+    <li><b>トイレの砂をまいてみましょう。</b>いつも使っているトイレの砂を少量ずつ家の周辺にまくと、自分のにおいで安心して姿を現すことがあります。</li>
+    <li>夜や早朝の静かな時間に、落ち着いた声で名前を呼ぶのも効果的です。</li>
+   </ul>
+
+   <h3>外に出る猫が帰ってこない場合</h3>
+   <p>「帰りたくても帰れない」（事故・ケガ、倉庫などに閉じ込められた、他の猫の縄張りに入って動けない）か、「帰りたくない」（発情、同居猫との不仲）理由があることが多いです。</p>
+   <ul>
+    <li>まず警察・役場・小動物管理センター・動物病院へ収容や搬送がないか確認を。</li>
+    <li>倉庫などに閉じ込められている場合は、呼びかけに反応して鳴くことがあります。呼びかけた後、耳を澄ませてください。</li>
+    <li>トイレの砂をまく、雨上がりに待つ、も有効です。</li>
+    <li>探す範囲が広くなるので、チラシ・ポスティング・インターネットの迷い猫掲示板や、このポータルの<a href="#lost">迷子情報</a>も活用してください。</li>
+   </ul>
+
+   <h3>犬が迷子になったら</h3>
+   <p class="gbox warn"><b>一刻も早く探すことが一番大切です。</b>犬はどんどん移動し、市町村をまたぐことも珍しくありません。時間が経つほど捜索範囲が広がります。</p>
+   <ul>
+    <li>小型犬：猫の捜索に近く、それほど移動しないことが多いです。ただし連れ去りの可能性もあるため、聞き込みを入念に。</li>
+    <li>中型・大型犬：移動が速く長距離を動きます。ポスターをどんどん貼って、目撃情報を集めてください。</li>
+    <li>日頃から、ドアの閉め忘れ、リードの劣化、散歩中のリード離しにご注意を。雷や花火の大きな音で驚いて逃げることもあります。</li>
+   </ul>
+
+   <h3>犬・猫を保護したら</h3>
+   <ol>
+    <li>まず安全を確保し、無理に追いかけないでください。犬の場合は、リードをつけて落ち着かせます。</li>
+    <li>首輪や迷子札、マイクロチップの有無を確認してください。マイクロチップは動物病院や小動物管理センターで読み取れます。</li>
+    <li>警察と小動物管理センターへ「保護しています」と連絡してください。飼い主さんが探している可能性があります。</li>
+    <li>ごはんと水を用意し、体調が悪そうなら動物病院へ連れて行ってください。</li>
+    <li>飼い主さんが見つからない場合は、このポータルの迷子情報への掲載や、保護団体への相談もご検討ください。</li>
+   </ol>
+
+   <h3>お願い</h3>
+   <div class="gbox">
+    <ul>
+     <li>犬・猫の引き取りや飼育のご相談は、にゃんわん通信では受け付けておりません。お住まいの市町村、または<a href="https://kochi-apc.com/" target="_blank" rel="noopener">小動物管理センター（中央・中村）↗</a>へご相談ください。</li>
+     <li>掲載中の子については、各掲載元の団体・保護主さんへ直接ご連絡ください。</li>
+     <li>迷子情報の掲載をご希望の場合は、にゃんわん通信公式LINEへご連絡ください。</li>
+    </ul>
+    <a class="gline" href="https://lin.ee/R9r74bQ" target="_blank" rel="noopener">公式LINEで連絡する</a>
+   </div>
+   <div class="gnext"><a href="#lost">迷子情報を見る</a><a href="maigo.html#new">迷子さがしマップを作る</a><a href="#guide-adopt">初めて里親を考えている方へ</a><a href="#guide-cat">猫が苦手な方へ　猫対策</a></div>
+  </div>
+ </article>
+
+ <article class="gp" data-g="guide-cat">
+  <img class="gban" src="guide/guide-cat.webp" srcset="guide/guide-cat-800.webp 800w,guide/guide-cat.webp 1600w" sizes="100vw" width="1600" height="761" alt="和風の庭から外の道へ歩いていく猫のイラスト" style="object-position:50% 85%" loading="lazy">
+  <div class="gtx">
+   <h2>猫が苦手な方へ　猫対策</h2>
+   <p>猫が苦手な方に「猫が近寄ってこない対策」を知っていただくことは、猫問題を平和的に解決するうえでとても大切です。犬猫が好きな方も、猫で困っている方へぜひ教えてあげてください。</p>
+   <nav class="gtoc" aria-label="このページの内容"></nav>
+
+   <h3>猫が集まるのには理由があります</h3>
+   <p>猫が小屋で子猫を産んで住みつく、畑を荒らす、糞尿被害がある——実は、猫が苦手な方ほど、知らず知らずのうちに「猫が好む環境」を作ってしまっていることがあります。</p>
+   <ul>
+    <li>人がめったに入らない小屋や物置（隙間から出入り自由）</li>
+    <li>ネットや布が無造作に置かれ、ふかふかの寝床になっている</li>
+    <li>耕したばかりのふかふかの畑（猫にとっては掃除したてのトイレのようなもの）</li>
+   </ul>
+   <p class="gbox">猫が嫌がる環境を作ることが、平和的な解決への近道です。</p>
+
+   <h3>猫の弱点は「におい」と「肉球」</h3>
+   <p>猫は視力こそあまり良くありませんが、嗅覚と聴覚が優れています。強いにおいが苦手です。また、肉球はとても柔らかいので、チクチクするものが苦手です。</p>
+
+   <h3>具体的な対策</h3>
+   <h4>小屋・物置に入らせない</h4>
+   <p>隙間をふさぎ、寝床になりそうなネットや布は片付けてください。竹酢液や木酢液など、猫が嫌がるにおいのものを散布するのも有効です。人がこまめに出入りして落ち着かない環境にするのも効果があります。</p>
+   <p class="gbox warn">子猫がいる場合は、親猫が子猫を連れて移動できるよう配慮し、子猫だけが取り残されないようご注意ください。心配な場合は地域の保護団体や市町村へご相談ください。</p>
+   <h4>畑を糞尿から守る</h4>
+   <p>竹の枝などを畑に敷く、100円ショップなどで売っているトゲトゲしたプラスチックの敷物（猫よけマット）を置くなど、チクチクするもので守りましょう。作物を守る程度で十分です。</p>
+   <h4>庭に入らせない</h4>
+   <p>猫よけマット、においの忌避剤、超音波式の猫よけグッズなど、色々試してみてください。効果には個体差があるので、組み合わせるのがおすすめです。</p>
+   <h4>えさを与えない・置きっぱなしにしない</h4>
+   <p>えさがある場所には猫が集まります。飼い猫のえさは室内で、食べ残しは片付けてください。</p>
+
+   <h3>それでも困ったら</h3>
+   <p class="gbox warn">猫を傷つける行為は、動物愛護管理法で禁止されています。追い払うのではなく、寄り付かない環境づくりで解決しましょう。</p>
+   <p>子猫が生まれて困っている、数が増えて困っている場合は、お住まいの市町村や<a href="https://kochi-apc.com/" target="_blank" rel="noopener">小動物管理センター（中央・中村）↗</a>、地域の保護団体へご相談ください。不妊去勢手術（TNR）でこれ以上増やさない取り組みもあります。</p>
+   <div class="gnext"><a href="hojo.html">避妊去勢手術の補助金一覧</a><a href="#orgs">保護団体の一覧</a><a href="#guide-adopt">初めて里親を考えている方へ</a><a href="#guide-lost">迷子になったとき・保護したとき</a></div>
+  </div>
+ </article>
+</section>
+<style>
+.gp{display:none}.gp.on{display:block}
+.gp.wrap{padding-block:24px 64px}
+.gp h2{font-size:clamp(25px,4.4vw,36px);line-height:1.25;margin:0 0 10px;word-break:keep-all;overflow-wrap:anywhere}
+.gp .lead{color:var(--mute);margin:0 0 18px;max-width:60ch}
+.gban{display:block;width:100%;height:auto;max-height:460px;object-fit:cover;background:var(--pale)}
+.gtx{max-width:800px;margin:0 auto;padding:24px max(4vw,16px) 64px;line-height:1.85}
+.gtx p{margin:0 0 14px}
+.gtx h3{margin:40px 0 12px;padding-left:12px;border-left:6px solid var(--gin);font-size:clamp(20px,3vw,24px);line-height:1.4;scroll-margin-top:16px}
+.gtx h4{margin:24px 0 4px;font-size:18px;color:var(--ginD)}
+.gtx ul,.gtx ol{margin:0 0 14px;padding-left:1.5em}
+.gtx li{margin-bottom:8px}.gtx li::marker{color:var(--ginD);font-weight:700}
+.gtx li>p{margin:2px 0 0}.gtx li>ul{margin:4px 0 0}
+.gtx a:not(.gline){color:var(--ginD);font-weight:700}
+.gbox{background:var(--pale);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 16px!important}
+.gbox.warn{background:light-dark(#fff3c9,#3a3013);border-color:light-dark(#ecd27c,#6b5a22)}
+.gbox p:last-child,.gbox ul:last-child{margin-bottom:0}
+.gline{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border-radius:999px;background:#06c755;color:#fff;font-weight:700;text-decoration:none}
+.gtoc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.gtoc button{border:1px solid var(--line);background:var(--card);color:var(--ginD);font-size:14px;font-weight:700;border-radius:999px;min-height:44px;padding:6px 14px;cursor:pointer;text-align:left}
+.gnext{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+.gnext a{display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none}
+.gcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
+.gc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .15s}
+.gc:hover{transform:translateY(-3px)}
+.gc img{display:block;width:100%;height:auto}.gc div{padding:12px 16px 16px}
+.gc h3{margin:0 0 4px;font-size:19px;line-height:1.35}.gc p{margin:0;font-size:14px;color:var(--mute)}
+.gl{padding-top:14px}
+.gl a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 16px;border-radius:12px;background:var(--pale);border:1px solid var(--line);color:var(--ink);text-decoration:none;line-height:1.4}
+.gl b{color:var(--ginD)}.gl small{display:block;font-size:13px;color:var(--mute)}
+</style>
 <section class="nv wrap" id="news-view" style="display:none">
  <h2>お知らせ</h2>
  <p class="lead">寄付や補助金の受付、急ぎの迷子など、期間のあるお知らせをまとめています。</p>
@@ -458,7 +693,7 @@ footer a.btn{background:var(--gin);color:#fff;text-decoration:none;font-weight:7
 .fsns{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.fsns span{font-size:14px;opacity:.9;flex-basis:100%}.fsns a{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;font-weight:700;font-size:15px}
 .flinks{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px}.flinks a{color:inherit;font-size:14px;opacity:.85}
 </style>
-<footer><div class="wrap"><div><h2>掲載を希望する団体・個人の方へ</h2><p>にゃんわん通信の公式LINEからご連絡ください。掲載中の子についてのお問い合わせは、各掲載元へ直接お願いします。</p></div><a class="btn" href="https://lin.ee/R9r74bQ" target="_blank" rel="noopener">公式LINEで連絡する</a><div class="fsns"><span>にゃんわん通信ポータルの新着情報をSNSでもお届けしています</span><a href="https://www.instagram.com/nyanwan.portal/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.facebook.com/profile.php?id=61597434794624" target="_blank" rel="noopener">Facebook ↗</a><a href="https://www.youtube.com/@nyanwan-portal" target="_blank" rel="noopener">YouTube ↗</a></div><div class="flinks"><a href="#news">お知らせ一覧</a><a href="#support">保護団体を応援する</a><a href="hojo.html">避妊去勢手術の補助金一覧</a><a href="#paper">冊子「にゃんわん通信」を読む</a><a href="#sponsors">協賛企業のみなさま</a><a href="#ad">広告掲載のご案内</a><a href="#law">特定商取引法に基づく表記</a></div></div></footer>
+<footer><div class="wrap"><div><h2>掲載を希望する団体・個人の方へ</h2><p>にゃんわん通信の公式LINEからご連絡ください。掲載中の子についてのお問い合わせは、各掲載元へ直接お願いします。</p></div><a class="btn" href="https://lin.ee/R9r74bQ" target="_blank" rel="noopener">公式LINEで連絡する</a><div class="fsns"><span>にゃんわん通信ポータルの新着情報をSNSでもお届けしています</span><a href="https://www.instagram.com/nyanwan.portal/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.facebook.com/profile.php?id=61597434794624" target="_blank" rel="noopener">Facebook ↗</a><a href="https://www.youtube.com/@nyanwan-portal" target="_blank" rel="noopener">YouTube ↗</a></div><div class="flinks"><a href="#news">お知らせ一覧</a><a href="#guide-adopt">初めて里親を考えている方へ</a><a href="#guide-lost">迷子になったとき・保護したとき</a><a href="#guide-cat">猫が苦手な方へ 猫対策</a><a href="#support">保護団体を応援する</a><a href="hojo.html">避妊去勢手術の補助金一覧</a><a href="#paper">冊子「にゃんわん通信」を読む</a><a href="#sponsors">協賛企業のみなさま</a><a href="#ad">広告掲載のご案内</a><a href="#law">特定商取引法に基づく表記</a></div></div></footer>
 <p class="credit">このページは <a href="#">にゃんわん通信ポータル</a> に掲載されています</p>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dn"><div class="box" id="box"></div></div>
 
@@ -559,14 +794,29 @@ function render(){
  $('grid').innerHTML=hits.map(([r,i])=>card(r,i)).join('');
  if(!hits.length)$('grid').innerHTML=`<div class="empty" style="grid-column:1/-1"><h3>${kind==='events'&&!list.some(r=>r.t==='events'&&(!org||r.org===org))?'イベントはまだありません':'条件に合う情報がありません'}</h3>${kind==='events'?'譲渡会などの予定が入ると、ここに並びます。終わったイベントは自動で消えます。':'条件をゆるめるか、キーワードを変えてみてください。'}</div>`;
  $('srcnote').style.display=kind==='adopt'?'':'none'}
+// お役立ちガイド（#guide が一覧、#guide-adopt などが各ページ。文章は #guide-view の中に直接書いてある）
+const GUIDES={guide:'お役立ちガイド','guide-adopt':'初めて里親を考えている方へ','guide-lost':'迷子になったとき・保護したとき','guide-cat':'猫が苦手な方へ 猫対策'};
+const GLINK={adopt:'<a href="#guide-adopt"><span><b>初めて里親を考えている方へ</b><small>お迎えの流れ・費用・準備</small></span><span aria-hidden="true">→</span></a>',lost:'<a href="#guide-lost"><span><b>迷子になったとき・保護したとき</b><small>まず連絡するところ・探し方・チラシの作り方</small></span><span aria-hidden="true">→</span></a>'};
+function guide(v){
+ view='guide';theme();counts();
+ document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='guide'));
+ ['list-view','bar','org-head','edit-view'].forEach(id=>$(id).style.display='none');
+ $('guide-view').style.display='block';
+ document.querySelectorAll('.gp').forEach(p=>p.classList.toggle('on',p.dataset.g===v));
+ const t=document.querySelector('.tabs a[data-v=guide]');t.parentNode.scrollLeft=t.offsetLeft-t.parentNode.offsetLeft-40;
+ document.title=GUIDES[v]+'｜にゃんわん通信ポータル';window.scrollTo(0,0)}
+// 目次。# は画面の切り替えに使っているので、リンクではなくボタンで移動する
+document.querySelectorAll('.gtoc').forEach(n=>n.closest('.gp').querySelectorAll('h3').forEach(h=>{const b=document.createElement('button');b.type='button';b.textContent=h.textContent;b.onclick=()=>{h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};n.append(b)}));
 function setView(v){
  org='';
+ $('guide-view').style.display='none';$('guide-link').style.display='none';
  $('news-box').style.display='none';$('news-view').style.display='none';
  $('support-view').style.display='none';$('sponsor-view').style.display='none';$('paper-view').style.display='none';$('detail-view').style.display='none';$('ad-view').style.display='none';$('law-view').style.display='none';
  if(v==='ad'||v==='law'){view=v;theme();document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='sponsors'));['list-view','bar','org-head','edit-view','maigo-box'].forEach(id=>$(id).style.display='none');$(v+'-view').style.display='block';if(v==='ad')adRender();document.title=(v==='ad'?'広告掲載のご案内':'特定商取引法に基づく表記')+'｜にゃんわん通信ポータル';window.scrollTo(0,0);return}
  if((v||'').startsWith('a=')){detail(v);return}$('maigo-box').style.display='none';
  if(v==='paper'){view='paper';theme();document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='paper'));['list-view','bar','org-head','edit-view'].forEach(id=>$(id).style.display='none');$('paper-view').style.display='block';ppLoad();document.title='冊子「にゃんわん通信」｜にゃんわん通信ポータル';window.scrollTo(0,0);return}
  if(v==='news'||/^news-/.test(v||'')){view='news';theme();document.querySelectorAll('.tabs a').forEach(a=>a.removeAttribute('aria-current'));['list-view','bar','org-head','edit-view'].forEach(id=>$(id).style.display='none');$('news-view').style.display='block';counts();document.title='お知らせ｜にゃんわん通信ポータル';window.scrollTo(0,0);newsList(v.slice(5));return}
+ if(GUIDES[v]){guide(v);return}
  if(v==='support'){view='support';theme();document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='support'));['list-view','bar','org-head','edit-view'].forEach(id=>$(id).style.display='none');$('support-view').style.display='block';counts();supRender();{const t=document.querySelector('.tabs a[data-v=support]');t.parentNode.scrollLeft=t.offsetLeft-t.parentNode.offsetLeft-40}document.title='保護団体を応援する｜にゃんわん通信ポータル';window.scrollTo(0,0);return}
  if(v==='sponsors'){view='sponsors';theme();document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='sponsors'));['list-view','bar','org-head','edit-view'].forEach(id=>$(id).style.display='none');$('sponsor-view').style.display='block';spRender();window.scrollTo(0,0);return}
  if((v||'').startsWith('edit=')){view='edit';theme();document.querySelectorAll('.tabs a').forEach(a=>a.removeAttribute('aria-current'));$('import-view')&&($('import-view').style.display='none');$('list-view').style.display='none';$('bar').style.display='none';$('org-head').style.display='none';$('edit-view').style.display='block';edOpen(v);window.scrollTo(0,0);return}
@@ -576,8 +826,10 @@ function setView(v){
  if(org)view='org';
  const tab=org?'orgs':view;
  document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===tab));
+ {const t=document.querySelector(`.tabs a[data-v=${tab}]`);t.parentNode.scrollLeft=t.offsetLeft-t.parentNode.offsetLeft-40}
  const imp=false;$('list-view').style.display=imp?'none':'';$('bar').style.display=(imp||view==='orgs')?'none':'';$('org-head').style.display=org?'':'none';theme();
  $('maigo-box').style.display=view==='lost'?'':'none';if(view==='lost')mgLoad();
+ if(GLINK[view]){$('guide-link').innerHTML=GLINK[view];$('guide-link').style.display=''}
  if(view==='adopt')newsBox();
  if(!imp)render();window.scrollTo(0,0)}
 function bigPhoto(r){if(Array.isArray(r.pics)&&r.pics.length){const s=picsOf(r)[0];if(s)return `<img src="${esc(s)}" alt="${esc(r.name)}の写真">`}const c=igCode(r.url)[2];const src=r.img?`img/${esc(r.img)}.jpg`:(c&&/^[\w-]+$/.test(c)?`thumbs/${c}.jpg`:'');const paw=`<div class="mpaw"${src?' hidden':''}>${PAW}</div>`;return src?`<img src="${src}" alt="${esc(r.name)}の写真" onerror="this.hidden=true;this.nextElementSibling.hidden=false">${paw}`:paw}
@@ -844,11 +1096,12 @@ function apply(list,p,org,day){
  if(p.hide||!probe.name&&probe.t!=='events')return;
  list.push(finalize(p,org,day))}
 const sheet=g=>fetch(SHEET+g+'&t='+Date.now()).then(r=>r.ok?r.text():'').then(csv).catch(()=>[]);
+if(GUIDES[location.hash.slice(1)])setView(location.hash.slice(1)); // ガイドは掲載データを待たずに出す
 Promise.all([fetch('data.json').then(r=>r.json()),fetch('orgs.json').then(r=>r.json()).catch(()=>[]),sheet(0),sheet(1),sheet(2)]).then(([d,o,posts,groups,news])=>{
  newsParse(news);
  META={};o.forEach(x=>META[x.name]=x);
  groups.slice(1).forEach(g=>{const [name,id,intro,ig,fb,other,contact,img,color]=g.map(s=>(s||'').trim());if(!name)return;const links=[['Instagram',ig],['Facebook',fb],['ホームページ',other]].filter(x=>/^https?:\/\//.test(x[1])).map(x=>({label:x[0],url:x[1]}));META[name]=Object.assign({},META[name],{name,id:/^[\w-]+$/.test(id)?id:(META[name]&&META[name].id),intro:intro||(META[name]&&META[name].intro)||'',links:links.length?links:((META[name]&&META[name].links)||[]),contact:contact||'',img:/^[\w.-]+\.(jpe?g|png|webp)$/i.test(img)||/^https:\/\//.test(img)?img:'',color})});
- base=d.slice();posts.slice(1).filter(p=>p[1]&&p[2]).map((p,i)=>[(p[0]||'').trim(),i,p]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]).forEach(([day,,p])=>{const org=p[1].trim();parse(p[2]).forEach(x=>apply(base,x,org,day));orgInfo(p[2]).forEach(x=>applyOrg(org,x))});areas();setView(location.hash.slice(1));if(location.hash==='#__export'){const o=document.createElement('pre');o.id='__export';o.textContent=JSON.stringify(all().filter(live).map(r=>({id:rid(r),t:r.t,name:r.name,sp:r.sp,sex:r.sex,age:r.age,area:r.area,org:r.org,st:r.st,date:r.date,pic:picsOf(r)[0]||''})));document.body.append(o)}}).catch(()=>{$('grid').innerHTML='<div class="empty">データを読み込めませんでした。</div>'});
+ base=d.slice();posts.slice(1).filter(p=>p[1]&&p[2]).map((p,i)=>[(p[0]||'').trim(),i,p]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]).forEach(([day,,p])=>{const org=p[1].trim();parse(p[2]).forEach(x=>apply(base,x,org,day));orgInfo(p[2]).forEach(x=>applyOrg(org,x))});areas();view==='guide'?counts():setView(location.hash.slice(1));if(location.hash==='#__export'){const o=document.createElement('pre');o.id='__export';o.textContent=JSON.stringify(all().filter(live).map(r=>({id:rid(r),t:r.t,name:r.name,sp:r.sp,sex:r.sex,age:r.age,area:r.area,org:r.org,st:r.st,date:r.date,pic:picsOf(r)[0]||''})));document.body.append(o)}}).catch(()=>{$('grid').innerHTML='<div class="empty">データを読み込めませんでした。</div>'});
 }
 </script>
 <button class="totop" id="totop" type="button" aria-label="ページの一番上へ"><div><span>↑</span><br>上へ</div></button>
