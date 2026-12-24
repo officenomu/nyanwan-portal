@@ -16,7 +16,7 @@
   const file = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
   const firstTitle = document.title;
   const VIEWS = {
-    adopt: '里親募集', lost: '迷子情報', events: '譲渡会・イベント', orgs: '保護団体一覧', support: '応援する',
+    adopt: '里親募集', lost: '迷子情報', events: '譲渡会・イベント', orgs: '団体一覧', support: '応援する',
     guide: 'お役立ちガイド', 'guide-adopt': '初めて里親を考えている方へ', 'guide-lost': '迷子になったとき・保護したとき', 'guide-cat': '猫が苦手な方へ 猫対策',
     paper: '冊子にゃんわん通信', sponsors: '協賛企業', ad: '広告掲載のご案内', law: '特定商取引法に基づく表記',
   };
