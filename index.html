@@ -144,6 +144,22 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 @media(max-width:600px){.hn .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 .hnall{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:18px;border-radius:999px;background:var(--gin);color:#fff;font-weight:700;text-decoration:none}
 </style>
+<section class="hl wrap" id="home-lost" aria-labelledby="hl-h" style="display:none">
+ <div class="hnh"><h2 id="hl-h">迷子の子をさがしています</h2><a class="lnk" href="#lost">迷子情報へ →</a></div>
+ <div class="hll" id="hl-list"></div>
+</section>
+<style>
+.hl{padding-block:4px 18px}
+.hl h2{color:light-dark(#b3261e,#ff9a8f)}
+.hll{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:10px;margin-top:4px}
+.hlc{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:2px solid #c0392b;border-radius:14px;overflow:hidden;color:var(--ink);text-decoration:none}
+.hlc .ph{height:100%;min-height:104px;aspect-ratio:auto;overflow:hidden}
+.hlc .ph img{position:absolute;inset:0}
+.hlc .tx{padding:10px 12px 10px 0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.hlc b{display:block;font:700 19px/1.3 "Zen Maru Gothic","Noto Sans JP",sans-serif}
+.hlc .tx span{display:block}
+.hlc .tx .nk{display:inline-block}
+</style>
 <section class="nb" id="news-box" aria-labelledby="nb-h" style="display:none"><div class="wrap">
  <div class="nbh"><h2 id="nb-h">お知らせ</h2><a class="lnk" href="#news" id="nb-all">すべて見る →</a></div>
  <ul id="nb-list"></ul>
@@ -166,7 +182,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 @media(max-width:700px){.nb li a{grid-template-columns:auto minmax(0,1fr)}.nb li b{grid-column:1/-1;grid-row:2}.nb .nd{justify-self:end}}
 </style>
 <section class="hn wrap" id="home-new" aria-labelledby="hn-h" style="display:none">
- <div class="hnh"><h2 id="hn-h">新しく載った子</h2><a class="lnk" href="#adopt">すべて見る →</a></div>
+ <div class="hnh"><h2 id="hn-h">里親募集の新しい子</h2><a class="lnk" href="#adopt">すべて見る →</a></div>
  <p class="note stale" hidden>最新の情報を確認できなかったため、少し前の内容を表示しています。 <button class="btn sub" type="button" data-reload="1">もう一度読み込む</button></p>
  <div class="grid" id="home-grid"></div>
  <a class="hnall" href="#adopt">里親募集の子をすべて見る</a>
@@ -845,6 +861,17 @@ function card(r,i){
 const waitBox=()=>DATA==='fail'?'<div class="empty" style="grid-column:1/-1"><h3>掲載情報を読み込めませんでした</h3><p>電波のよいところで、もう一度お試しください。</p><button class="btn" type="button" data-reload="1">もう一度読み込む</button></div>':'<div class="empty" style="grid-column:1/-1">掲載情報を読み込んでいます…</div>';
 // 里親募集・迷子の並び順（決まった子は後ろ、新しく載った順）。[掲載, 番号] の組を比べる
 const byNew=(a,b)=>(isDone(a[0])-isDone(b[0]))||String(b[0].added||'').localeCompare(String(a[0].added||''))||(a[0].added?b[1]-a[1]:a[1]-b[1]);
+// トップの迷子の欄。迷子情報と迷子さがしマップの両方から、まだ解決していない子を新しい順に全部出す。いなければ欄ごと隠す
+// 両方に載っている子（名前・種類・地域が同じ）は、迷子情報のほうだけ出す
+const slashDay=s=>dayOf(s)?ymd(dayOf(s)):String(s||'');
+function homeLost(){
+ const open=st=>!/解決|見つか|終了/.test(st||''),same=(a,b)=>a.name===b.name&&a.sp===b.sp&&a.area===b.area;
+ const L=all().filter(r=>r.t==='lost'&&live(r)&&!isDone(r)&&open(r.st)).map(r=>({name:r.name,sp:r.sp,area:r.area,where:[r.area,r.place],day:r.date,st:r.st,pic:picsOf(r)[0],at:dayOf(r.added),put:addedTxt(r),href:'#a='+encodeURIComponent(rid(r))}));
+ const M=(MG||[]).filter(c=>open(c.status)).map(c=>({name:c.name,sp:c.kind,area:c.area,where:[c.area],day:c.lost,st:c.status,pic:c.photo,at:dayOf(c.created),put:slashDay(c.created),href:'maigo.html#'+encodeURIComponent(c.id)})).filter(c=>!L.some(r=>same(r,c)));
+ const A=L.concat(M).sort((a,b)=>b.at.localeCompare(a.at)),kept=x=>/保護/.test(x.st||'');
+ $('home-lost').style.display=A.length&&view==='top'?'':'none';
+ $('hl-h').textContent=A.length&&A.every(kept)?'飼い主さんをさがしています':'迷子の子をさがしています';
+ $('hl-list').innerHTML=A.map(x=>`<a class="hlc" href="${esc(x.href)}"><div class="ph">${PAW}${x.pic?`<img src="${esc(x.pic)}" alt="${esc(x.name)}の写真" loading="lazy" onerror="this.remove()">`:''}</div><div class="tx"><span class="nk lost">${esc(x.st||'探しています')}</span><b>${esc(x.name||'（名前なし）')}${x.sp?`（${esc(x.sp)}）`:''}</b>${x.where.some(Boolean)?`<span>${kept(x)?'保護した':'いなくなった'}場所：${esc([...new Set(x.where.filter(Boolean))].join(' '))}</span>`:''}${x.day?`<span>${kept(x)?'保護した':'いなくなった'}日：${esc(slashDay(x.day))}</span>`:x.put?`<span>掲載日：${esc(x.put)}</span>`:''}</div></a>`).join('')}
 // トップページ（#top、または # なし）
 const HOME_NEW=6,isHome=v=>!v||v==='top';
 function home(){
@@ -852,7 +879,7 @@ function home(){
  document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='top'));
  document.querySelector('.tabs').scrollLeft=0;
  ['list-view','bar','org-head','edit-view'].forEach(id=>$(id).style.display='none');
- ['maigo-top','home-nav','home-new'].forEach(id=>$(id).style.display='');newsBox();
+ ['maigo-top','home-nav','home-new'].forEach(id=>$(id).style.display='');newsBox();homeLost();mgLoad();
  $('home-grid').innerHTML=DATA==='wait'||DATA==='fail'?waitBox():all().map((r,i)=>[r,i]).filter(([r])=>r.t==='adopt'&&live(r)&&!isDone(r)).sort(byNew).slice(0,HOME_NEW).map(([r,i])=>card(r,i)).join('');
  window.scrollTo(0,0)}
 function render(){
@@ -886,7 +913,7 @@ document.querySelectorAll('.gtoc').forEach(n=>n.closest('.gp').querySelectorAll(
 function setView(v){
  org='';
  $('guide-view').style.display='none';$('guide-link').style.display='none';
- ['maigo-top','home-nav','home-new'].forEach(id=>$(id).style.display='none');$('news-box').style.display='none';$('news-view').style.display='none';
+ ['maigo-top','home-nav','home-lost','home-new'].forEach(id=>$(id).style.display='none');$('news-box').style.display='none';$('news-view').style.display='none';
  $('support-view').style.display='none';$('sponsor-view').style.display='none';$('paper-view').style.display='none';$('detail-view').style.display='none';$('ad-view').style.display='none';$('law-view').style.display='none';
  if(v==='ad'||v==='law'){view=v;theme();document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='sponsors'));['list-view','bar','org-head','edit-view','maigo-box'].forEach(id=>$(id).style.display='none');$(v+'-view').style.display='block';if(v==='ad')adRender();document.title=(v==='ad'?'広告掲載のご案内':'特定商取引法に基づく表記')+'｜にゃんわん通信ポータル';window.scrollTo(0,0);return}
  if((v||'').startsWith('a=')){detail(v);return}$('maigo-box').style.display='none';
@@ -966,7 +993,7 @@ window.addEventListener('hashchange',()=>{close();setView(location.hash.slice(1)
 
 // 迷子さがしマップ
 const MAIGO_API='https://script.google.com/macros/s/AKfycbzV5nPeCrHRcWLlks0cAV_XnG7DNLd4CL2pl0ybnSPE0lmbyU9lFhUa25oGpfcrkaA/exec';let MG=null;
-function mgLoad(){if(MG||!/^https:/.test(MAIGO_API))return;MG=[];fetch(MAIGO_API+'?a=list',{cache:'no-store'}).then(r=>r.json()).then(j=>{MG=j.cases||[];$('mglist').innerHTML=MG.map(c=>`<a class="mgc" href="maigo.html#${encodeURIComponent(c.id)}">${c.photo?`<img src="${esc(c.photo)}" alt="" loading="lazy">`:`<div class="ph">${c.kind==='犬'?'🐶':'🐱'}</div>`}<div><b>${esc(c.name)}<em class="${c.status==='見つかりました'?'f':''}">${esc(c.status)}</em></b><span>${esc([c.kind,c.area].filter(Boolean).join('・'))}${c.pins?` ／ ピン${c.pins}件`:''}</span></div></a>`).join('')}).catch(()=>{MG=null})}
+function mgLoad(){if(MG||!/^https:/.test(MAIGO_API))return;MG=[];fetch(MAIGO_API+'?a=list',{cache:'no-store'}).then(r=>r.json()).then(j=>{MG=j.cases||[];$('mglist').innerHTML=MG.map(c=>`<a class="mgc" href="maigo.html#${encodeURIComponent(c.id)}">${c.photo?`<img src="${esc(c.photo)}" alt="" loading="lazy">`:`<div class="ph">${c.kind==='犬'?'🐶':'🐱'}</div>`}<div><b>${esc(c.name)}<em class="${c.status==='見つかりました'?'f':''}">${esc(c.status)}</em></b><span>${esc([c.kind,c.area].filter(Boolean).join('・'))}${c.pins?` ／ ピン${c.pins}件`:''}</span></div></a>`).join('');homeLost()}).catch(()=>{MG=null})}
 // お知らせ（スプレッドシート「掲載データ」の「お知らせ」シートで「公開」にチェックした行だけが届く）
 // 締切日を過ぎると自動で外れる。締切日がないものは、記入日から NEWS_DAYS 日でトップから外れ、一覧には残る
 const NEWS_TOP=3,NEWS_DAYS=30;let NEWS=[],NEWSERR=false;
