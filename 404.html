@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>ページが見つかりません｜にゃんわん通信ポータル</title>
+<script>
+// 2026-12-23〜24 に作られた迷子マップの飼い主・協力者リンク（s/m-<ID>.html&k=…）は、
+// 住所の形が間違っていて開けなかった。正しいリンクへ案内する。鍵が入るので計測は置かない
+(()=>{const m=location.pathname.match(/\/s\/m-([\w-]{1,40})\.html&([kh])=([a-z0-9]{1,40})$/);
+if(m)location.replace('/nyanwan-portal/maigo.html#'+m[1]+'&'+m[2]+'='+m[3])})();
+</script>
+<style>body{font:16px/1.7 system-ui,sans-serif;max-width:32em;margin:15vh auto;padding:0 20px;color-scheme:light dark}a{color:#d9661f}</style>
+</head>
+<body><h1>ページが見つかりません</h1><p>リンクが古いか、途中で切れているようです。</p><p><a href="/nyanwan-portal/">にゃんわん通信ポータルへ</a></p></body>
+</html>
