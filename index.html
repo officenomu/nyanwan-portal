@@ -66,10 +66,10 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
    <div><h1>にゃんわん通信ポータル</h1><p>高知の保護犬・保護猫の情報をひとつに</p></div>
   </a>
   <nav class="tabs" aria-label="ページ">
-   <a href="#adopt" data-v="adopt">里親募集 <b id="n-adopt">0</b></a>
-   <a href="#lost" data-v="lost">迷子情報 <b id="n-lost">0</b></a>
-   <a href="#events" data-v="events">イベント <b id="n-events">0</b></a>
-   <a href="#orgs" data-v="orgs">団体 <b id="n-orgs">0</b></a>
+   <a href="#adopt" data-v="adopt">里親募集 <b id="n-adopt">…</b></a>
+   <a href="#lost" data-v="lost">迷子情報 <b id="n-lost">…</b></a>
+   <a href="#events" data-v="events">イベント <b id="n-events">…</b></a>
+   <a href="#orgs" data-v="orgs">団体 <b id="n-orgs">…</b></a>
    <a href="#guide" data-v="guide">お役立ちガイド</a>
    <a href="#support" data-v="support">応援する</a>
    <a href="hojo.html">避妊去勢の補助</a>
@@ -122,7 +122,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
   <div class="seg" role="group" aria-label="種類" id="sp">
    <button data-v="" aria-pressed="true">すべて</button><button data-v="猫" aria-pressed="false">猫</button><button data-v="犬" aria-pressed="false">犬</button>
   </div>
-  <select class="sel" id="area" aria-label="地域"></select>
+  <select class="sel" id="area" aria-label="地域"><option value="">地域すべて</option></select>
   <select class="sel" id="sex" aria-label="性別"><option value="">性別すべて</option><option>オス</option><option>メス</option></select>
   <label class="chk"><input type="checkbox" id="done"> 決まった子も表示</label>
  </div>
@@ -245,7 +245,8 @@ html.orgmode .credit{display:block}
 </style>
 <main class="wrap" id="list-view">
  <p class="count" id="count"></p>
- <div class="grid" id="grid"></div>
+ <p class="note" id="stale" hidden>最新の情報を確認できなかったため、少し前の内容を表示しています。 <button class="btn sub" type="button" data-reload="1">もう一度読み込む</button></p>
+ <div class="grid" id="grid"><div class="empty" style="grid-column:1/-1">掲載情報を読み込んでいます…</div></div>
  <p class="note" id="srcnote">「種類・地域 未設定」の子は、各団体さんが情報を足すと表示されます。</p>
 </main>
 
@@ -709,6 +710,8 @@ const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMont
 let base=[],added=[],view='adopt',org='',sub='adopt',f={kw:'',sp:'',area:'',sex:'',done:false},draft=[];
 const COLS=['#d9661f','#2f7d8c','#8a5a9c','#3f7d3a','#b8434b','#9a6b1f','#3d5a9e'];
 let META={};
+// 掲載データの読み込み状況。wait＝まだ何もない、snap＝控え（snapshot.json）を表示中、live＝最新、fail＝読み込めなかった
+let DATA='wait';
 const orgs=()=>{const a=Object.keys(META);for(const r of all())if(r.org&&!a.includes(r.org))a.push(r.org);return a};
 const slug=n=>'g-'+((META[n]&&META[n].id)||(orgs().indexOf(n)+1));
 const col=n=>COLS[orgs().indexOf(n)%COLS.length];
@@ -733,7 +736,7 @@ const dayLine=r=>updTxt(r)?'更新 '+updTxt(r):addedTxt(r)?'掲載 '+addedTxt(r)
 const dayRows=r=>[['掲載日',addedTxt(r)],['更新日',updTxt(r)]];
 const isDone=r=>/決定|決まり|卒業/.test(r.st||'');
 
-function counts(){for(const t of ['adopt','lost','events'])$('n-'+t).textContent=all().filter(r=>r.t===t&&live(r)&&!isDone(r)).length;$('n-orgs').textContent=orgs().length}
+function counts(){if(DATA==='wait'||DATA==='fail')return;for(const t of ['adopt','lost','events'])$('n-'+t).textContent=all().filter(r=>r.t===t&&live(r)&&!isDone(r)).length;$('n-orgs').textContent=orgs().length}
 const active=(n,t)=>all().filter(r=>r.org===n&&(!t||r.t===t)&&live(r)&&!isDone(r));
 function orgList(){
  $('count').innerHTML=`登録している団体 <strong>${orgs().length}</strong>`;
@@ -782,7 +785,9 @@ function card(r,i){
   return `<button class="card ev" data-i="${i}">${evDate(r)}<div class="ph">${photo(r)}${r.st?`<span class="st${isDone(r)?' ok':''}">${esc(r.st)}</span>`:''}</div><div class="b"><h3>${esc(r.name||'（名前なし）')}</h3><div class="meta">${m}</div><div class="tags">${r.sp?`<span class="tag">${esc(r.sp)}</span>`:''}${r.area?`<span class="tag">${esc(r.area)}</span>`:''}${isNew(r)?'<span class="tag new">新着</span>':''}</div>${!org&&r.org?`<div class="otag">${esc(r.org)}</div>`:''}</div></button>`}
  const sub=r.t==='events'?[r.date,r.place].filter(Boolean).join('・'):r.t==='lost'?[r.place,r.date].filter(Boolean).join('・'):[r.sex,r.age].filter(Boolean).join('・');
  return `<button class="card" data-i="${i}"><div class="ph">${photo(r)}${r.st?`<span class="st${isDone(r)?' ok':''}">${esc(r.st)}</span>`:''}</div><div class="b"><h3>${esc(r.name||'（名前なし）')}</h3><div class="meta">${esc(sub)||'&nbsp;'}</div><div class="tags">${r.sp?`<span class="tag">${esc(r.sp)}</span>`:'<span class="tag none">種類 未設定</span>'}${r.area?`<span class="tag">${esc(r.area)}</span>`:'<span class="tag none">地域 未設定</span>'}${isNew(r)?'<span class="tag new">新着</span>':''}</div>${!org&&r.org?`<div class="otag">${esc(r.org)}</div>`:''}${dayLine(r)?`<div class="day">${dayLine(r)}</div>`:''}</div></button>`}
+const waitBox=()=>DATA==='fail'?'<div class="empty" style="grid-column:1/-1"><h3>掲載情報を読み込めませんでした</h3><p>電波のよいところで、もう一度お試しください。</p><button class="btn" type="button" data-reload="1">もう一度読み込む</button></div>':'<div class="empty" style="grid-column:1/-1">掲載情報を読み込んでいます…</div>';
 function render(){
+ if(DATA==='wait'||DATA==='fail'){$('count').textContent='';$('grid').innerHTML=waitBox();return}
  counts();
  if(view==='orgs'){orgList();$('srcnote').style.display='';return}
  if(org)orgHead();
@@ -852,6 +857,7 @@ function detail(v){
  document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',!org&&r&&a.dataset.v===r.t));
  ['list-view','bar','org-head','edit-view','maigo-box'].forEach(x=>$(x).style.display='none');
  const el=$('detail-view');el.style.display='block';window.scrollTo(0,0);
+ if(!r&&DATA!=='live'&&!LOADED){el.innerHTML=waitBox();return}
  if(!r){el.innerHTML='<p>この子の情報は見つかりませんでした。掲載が終わったのかもしれません。</p><p><a class="back" href="#adopt">← 一覧へ</a></p>';return}
  const backHref=org?'#'+slug(org):'#'+r.t;const backTxt=org?`← ${org}のページへ`:`← ${({adopt:'里親募集',lost:'迷子情報',events:'イベント'})[r.t]||'一覧'}へ`;
  const c=igCode(r.url)[2];
@@ -1097,13 +1103,51 @@ function apply(list,p,org,day){
  if(hit){const was=JSON.stringify(hit);for(const [k,v] of Object.entries(p))if(!['id','lostKind'].includes(k)&&v!==undefined&&v!==''){hit[k]=v===CLR?(k==='pics'?[]:''):v;if(k==='pics'){hit.img='';hit.imgs=[]}}if(p.area&&!TOWNS.includes(hit.area)){const t=TOWNS.find(w=>hit.area.includes(w));if(t)hit.area=t}if(JSON.stringify(hit)!==was)hit.upd=dayOf(day)||hit.upd;return}
  if(p.hide||!probe.name&&probe.t!=='events')return;
  list.push(finalize(p,org,day))}
-const sheet=g=>fetch(SHEET+g+'&t='+Date.now()).then(r=>r.ok?r.text():'').then(csv).catch(()=>[]);
-if(GUIDES[location.hash.slice(1)])setView(location.hash.slice(1)); // ガイドは掲載データを待たずに出す
-Promise.all([fetch('data.json').then(r=>r.json()),fetch('orgs.json').then(r=>r.json()).catch(()=>[]),sheet(0),sheet(1),sheet(2)]).then(([d,o,posts,groups,news])=>{
- newsParse(news);
+// 掲載データの読み込み。Googleの表は返事が遅い・来ないことがあるので、
+// まず同じサイトに置いた控え（snapshot.json。scripts/make_share_pages.py が20分ごとに作る）を出し、最新が届いたら差し替える
+const EXPORT=location.hash==='#__export';let LOADED=false,LOADING=false,SHOWN='';
+const grab=(u,ms,o)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{...o,signal:c.signal}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).finally(()=>clearTimeout(t))};
+const twice=f=>f().catch(f);
+// 表には必ず見出し行がある。空やHTML（Google側のエラー画面）が返ったら失敗として扱う
+const sheet=g=>twice(()=>grab(SHEET+g+'&t='+Date.now(),20000).then(t=>{if(!t.trim()||/^\s*</.test(t))throw new Error('sheet '+g);return csv(t)}));
+const json=(u,o)=>twice(()=>grab(u,15000,o).then(JSON.parse));
+let NEWSROWS=[];
+// 控えに入れるのは、いま公開中のものだけ。団体の順番はページのURL（g-番号）に使うので保つ
+const pack=()=>({base:all().filter(live),meta:Object.fromEntries(orgs().map(n=>[n,META[n]||{name:n,links:[]}])),news:NEWSROWS});
+function build(d,o,posts,groups,news){
+ NEWSROWS=news;newsParse(news);
  META={};o.forEach(x=>META[x.name]=x);
  groups.slice(1).forEach(g=>{const [name,id,intro,ig,fb,other,contact,img,color]=g.map(s=>(s||'').trim());if(!name)return;const links=[['Instagram',ig],['Facebook',fb],['ホームページ',other]].filter(x=>/^https?:\/\//.test(x[1])).map(x=>({label:x[0],url:x[1]}));META[name]=Object.assign({},META[name],{name,id:/^[\w-]+$/.test(id)?id:(META[name]&&META[name].id),intro:intro||(META[name]&&META[name].intro)||'',links:links.length?links:((META[name]&&META[name].links)||[]),contact:contact||'',img:/^[\w.-]+\.(jpe?g|png|webp)$/i.test(img)||/^https:\/\//.test(img)?img:'',color})});
- base=d.slice();posts.slice(1).filter(p=>p[1]&&p[2]).map((p,i)=>[(p[0]||'').trim(),i,p]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]).forEach(([day,,p])=>{const org=p[1].trim();parse(p[2]).forEach(x=>apply(base,x,org,day));orgInfo(p[2]).forEach(x=>applyOrg(org,x))});areas();view==='guide'?counts():setView(location.hash.slice(1));if(location.hash==='#__export'){const o=document.createElement('pre');o.id='__export';o.textContent=JSON.stringify(all().filter(live).map(r=>({id:rid(r),t:r.t,name:r.name,sp:r.sp,sex:r.sex,age:r.age,area:r.area,org:r.org,st:r.st,date:r.date,pic:picsOf(r)[0]||''})));document.body.append(o)}}).catch(()=>{$('grid').innerHTML='<div class="empty">データを読み込めませんでした。</div>'});
+ base=d.slice();posts.slice(1).filter(p=>p[1]&&p[2]).map((p,i)=>[(p[0]||'').trim(),i,p]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]).forEach(([day,,p])=>{const org=p[1].trim();parse(p[2]).forEach(x=>apply(base,x,org,day));orgInfo(p[2]).forEach(x=>applyOrg(org,x))});}
+// 画面に反映する。2回目以降は、中身が変わったときだけ、見ている位置を保って描き直す
+function show(state){
+ const first=DATA==='wait'||DATA==='fail',now=JSON.stringify(pack());DATA=state;
+ if(!first&&now===SHOWN&&view!=='detail')return;
+ SHOWN=now;areas();
+ if(first){view==='guide'?counts():setView(location.hash.slice(1));return}
+ if(view==='edit'&&ED&&ED.org){edList();return}
+ if(['guide','paper','ad','law','sponsors','support'].includes(view)){counts();if(view==='support')supRender();return}
+ const y=scrollY;setView(location.hash.slice(1));window.scrollTo(0,y)}
+async function load(){
+ if(LOADING)return;LOADING=true;LOADED=false;$('stale').hidden=true;
+ if(DATA==='fail'){DATA='wait';setView(location.hash.slice(1))}
+ // 団体さんの修正ページは古い内容を直してしまわないよう、最新が取れなかったときだけ控えを使う
+ const edit=location.hash.startsWith('#edit=');
+ const useSnap=s=>{if(DATA!=='wait'||!s||!s.base.length)return;base=s.base;META=s.meta;NEWSROWS=s.news;newsParse(s.news);show('snap')};
+ const snap=EXPORT?Promise.resolve(null):json('snapshot.json',{cache:'no-cache'}).catch(()=>null);
+ if(!edit)snap.then(useSnap);
+ const got=await Promise.allSettled([json('data.json'),json('orgs.json'),sheet(0),sheet(1),sheet(2)]);
+ const [d,o,posts,groups,news]=got.map(x=>x.status==='fulfilled'?x.value:null);
+ const s=d&&posts&&groups&&news?null:await snap;LOADED=true;LOADING=false;
+ if(d&&posts&&groups){build(d,o||[],posts,groups,news||(s?s.news:[]));show('live')}
+ else if(!EXPORT){useSnap(s);if(DATA==='wait'){DATA='fail';setView(location.hash.slice(1))}else{$('stale').hidden=false;if(view==='detail')setView(location.hash.slice(1))}}
+ if(EXPORT&&d&&o&&posts&&groups&&news)for(const [id,v] of [['__export',all().filter(live).map(r=>({id:rid(r),t:r.t,name:r.name,sp:r.sp,sex:r.sex,age:r.age,area:r.area,org:r.org,st:r.st,date:r.date,pic:picsOf(r)[0]||''}))],['__snapshot',pack()]]){const el=document.createElement('pre');el.id=id;el.textContent=JSON.stringify(v);document.body.append(el)}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-reload]'))load()});
+// 読み込み途中で別のアプリに移ると通信が切られることがあるので、戻ってきたとき・電波が戻ったときに取り直す
+const again=()=>{if(LOADED&&DATA!=='live'&&document.visibilityState==='visible')load()};
+document.addEventListener('visibilitychange',again);addEventListener('online',again);
+if(GUIDES[location.hash.slice(1)])setView(location.hash.slice(1)); // ガイドは掲載データを待たずに出す
+load();
 }
 </script>
 <button class="totop" id="totop" type="button" aria-label="ページの一番上へ"><div><span>↑</span><br>上へ</div></button>

@@ -7,6 +7,9 @@ OGPタグだけを書いたページを1匹ずつ用意し、開いた人は本�
 
 掲載データは、ポータル本体（index.html#__export）をヘッドレスChromeで開いて取り出す。
 本体と同じ読み込み・反映の仕組みをそのまま使うので、表示内容とずれない。
+
+あわせて、掲載データの控え snapshot.json も作る。ポータル本体は開いた直後にこれを表示し、
+Googleの表から最新が届いたら差し替える（表の返事が遅くても空のページにならない）。
 """
 import functools
 import html
@@ -17,6 +20,7 @@ import shutil
 import subprocess
 import sys
 import threading
+import time
 import urllib.request
 from pathlib import Path
 
@@ -47,16 +51,22 @@ def export_items():
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
         url = f'http://127.0.0.1:{server.server_port}/index.html#__export'
-        dom = subprocess.run(
-            [chrome(), '--headless=new', '--no-sandbox', '--disable-gpu', '--virtual-time-budget=30000',
-             '--dump-dom', url],
-            capture_output=True, text=True, timeout=180).stdout
+        for attempt in range(3):
+            if attempt:
+                time.sleep(20)
+            dom = subprocess.run(
+                [chrome(), '--headless=new', '--no-sandbox', '--disable-gpu', '--virtual-time-budget=60000',
+                 '--dump-dom', url],
+                capture_output=True, text=True, timeout=180).stdout
+            found = [re.search(rf'<pre id="{i}">(.*?)</pre>', dom, re.S) for i in ('__export', '__snapshot')]
+            if all(found):
+                break
+            print(f'{attempt + 1}回目: 掲載データがそろいませんでした')
     finally:
         server.shutdown()
-    m = re.search(r'<pre id="__export">(.*?)</pre>', dom, re.S)
-    if not m:
+    if not all(found):
         sys.exit('掲載データを取り出せませんでした')
-    return json.loads(html.unescape(m.group(1)))
+    return [json.loads(html.unescape(m.group(1))) for m in found]
 
 
 def image_of(item):
@@ -143,10 +153,13 @@ def render(pid, title, desc, img, generic, name, target, more):
 
 
 def main():
-    items = [x for x in export_items() if SAFE_ID.match(str(x.get('id', '')))]
+    exported, snapshot = export_items()
+    items = [x for x in exported if SAFE_ID.match(str(x.get('id', '')))]
     if not items:
         sys.exit('掲載中の子が0件でした。読み込み失敗の可能性があるので何もしません')
     OUT.mkdir(exist_ok=True)
+    (ROOT / 'snapshot.json').write_text(
+        json.dumps(snapshot, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
     keep = set()
     for item in items:
         if item['id'] in keep:

@@ -26,7 +26,7 @@ jobs:
       - run: python scripts/make_share_pages.py
       - name: 変更があればコミット
         run: |
-          git add -A s
+          git add -A s snapshot.json
           if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
           git -c user.name="share-bot" -c user.email="actions@github.com" commit -m "シェア用ページを更新"
           for i in 1 2 3; do
