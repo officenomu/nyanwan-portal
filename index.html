@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>にゃんわん通信ポータル</title>
+<title>高知の保護犬・保護猫 里親募集・迷子・譲渡会｜にゃんわん通信ポータル</title>
+<link rel="canonical" href="https://officenomu.github.io/nyanwan-portal/">
 <meta name="description" content="高知の保護犬・保護猫の里親募集、迷子情報、譲渡会イベントをまとめてお届け。フリーペーパー「にゃんわん通信」のポータルサイトです。">
 <meta property="og:title" content="にゃんわん通信ポータル｜高知の保護犬・保護猫 里親募集・迷子・譲渡会">
 <meta property="og:description" content="高知の保護犬・保護猫の里親募集、迷子情報、譲渡会イベントをまとめてお届け。フリーペーパー「にゃんわん通信」のポータルサイトです。">
@@ -20,6 +21,7 @@
 <meta name="twitter:description" content="高知の保護犬・保護猫の里親募集、迷子情報、譲渡会イベントをまとめてお届け。フリーペーパー「にゃんわん通信」のポータルサイトです。">
 <meta name="twitter:image" content="https://officenomu.github.io/nyanwan-portal/ogp.png">
 <meta name="claude:search" content="高知の保護犬・保護猫の里親募集、迷子情報、譲渡会イベントをまとめたポータルサイトの試作です。種類・地域・キーワードで絞り込んで探せ、団体ごとの専用ページでその団体の情報だけを見られます。写真カードが並ぶ掲示板のような見た目です。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://officenomu.github.io/nyanwan-portal/#website", "url": "https://officenomu.github.io/nyanwan-portal/", "name": "にゃんわん通信ポータル", "alternateName": "にゃんわん通信", "inLanguage": "ja", "description": "高知の保護犬・保護猫の里親募集、迷子情報、譲渡会イベントをまとめたポータルサイト", "publisher": {"@id": "https://officenomu.github.io/nyanwan-portal/#org"}}, {"@type": "Organization", "@id": "https://officenomu.github.io/nyanwan-portal/#org", "name": "にゃんわん通信", "legalName": "合同会社オフィス野村", "url": "https://officenomu.github.io/nyanwan-portal/", "areaServed": "高知県", "sameAs": ["https://www.instagram.com/nyanwan.portal/", "https://www.facebook.com/profile.php?id=61597434794624", "https://www.youtube.com/@nyanwan-portal"]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <style>
@@ -523,7 +525,7 @@ function theme(){
  document.documentElement.classList.toggle('orgmode',!!org);
  document.documentElement.style.setProperty('--gin',c||'');document.documentElement.style.setProperty('--ginD',c||'');
  if(!c){document.documentElement.style.removeProperty('--gin');document.documentElement.style.removeProperty('--ginD')}
- document.title=org?org:'にゃんわん通信ポータル'}
+ document.title=org?org+'｜にゃんわん通信ポータル':'高知の保護犬・保護猫 里親募集・迷子・譲渡会｜にゃんわん通信ポータル'}
 function areas(){const s=new Set(all().map(r=>r.area).filter(Boolean));const cur=$('area').value;$('area').innerHTML='<option value="">地域すべて</option>'+TOWNS.filter(t=>s.has(t)).map(t=>`<option>${esc(t)}</option>`).join('')+'<option value="-">地域 未設定</option>';$('area').value=cur}
 function match(r){
  if(org&&r.org!==org)return false;
@@ -853,5 +855,6 @@ Promise.all([fetch('data.json').then(r=>r.json()),fetch('orgs.json').then(r=>r.j
 <script>
 (()=>{const b=document.getElementById('totop');const f=()=>b.classList.toggle('on',scrollY>500);addEventListener('scroll',f,{passive:true});f();b.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.querySelector('.brand').addEventListener('click',e=>{if(location.hash==='#adopt'||!location.hash){e.preventDefault();scrollTo({top:0,behavior:'smooth'})}})})();
 </script>
+<script src="analytics.js"></script>
 </body>
 </html>

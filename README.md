@@ -101,3 +101,17 @@
 - 締切日がないものは、記入日から30日でトップから外れ、一覧ページには残る。外すときはチェックを外す
 - トップは3件まで。並び順は、迷子 → 締切まで7日以内 → 新しい順
 - 「お知らせ」シートのチェック欄に FALSE をまとめて入れない（行の追加が一番下へずれるため。空欄のままにする）
+
+## アクセス計測（analytics.js）
+
+- Googleアナリティクス4。測定IDは `analytics.js` の `ID`。空にすると計測が止まり、「アクセス解析について」（`privacy.html`）へのリンクも消える
+- 画面は `#` で切り替わるので、画面ごとに `/adopt`、`/item/<ID>`、`/org/<ページID>` のような仮のページ名にして送る
+- **`#` の後ろには団体の合言葉（`#edit=…&k=…`）や迷子マップの編集キー（`&k=` `&h=`）が入る。`location.href` をそのまま送らないこと。** 修正ページは計測しない。Googleアナリティクス側の「拡張計測機能」もオフにしておく（オンだと二重に数える）
+- 押されたリンクは、card_open（カード）、sponsor_click（協賛企業）、ad_apply_click（広告申込）、line_click、tel_click、share_line、share_copy、paper_open（冊子）、outbound_click（そのほかの外部リンク）として数える
+- LINE・Instagram・Facebookのアプリ内で開いた人は自動で見分ける。チラシなどは `?utm_source=flyer&utm_medium=qr` のような目印を `#` の前に付けたURLをQRコードにする
+- 自分の端末を数えないようにするには、`?nocount=1` を付けて一度開く（`?nocount=0` で戻る）
+
+## 検索対策
+
+- `sitemap.xml` に載せるのは index・hojo・maigo の3ページ（`#` 付きの画面は、検索では別ページとして扱われない）。ページを増やしたら足す
+- `robots.txt` は `https://officenomu.github.io/robots.txt` の位置でないと効かないので、このリポジトリには置いていない（なくても検索には載る）
