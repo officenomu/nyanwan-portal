@@ -662,7 +662,7 @@ a.spc:hover{transform:translateY(-3px)}
 .erow .th svg{width:50%;fill:var(--line)}
 .erow b{display:block;font-size:17px}
 .btn{border:0;background:var(--gin);color:#fff;font-weight:700;border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer;white-space:nowrap}
-.btn.sub{background:var(--pale);color:var(--ink)}
+.btn.sub{background:var(--pale);color:var(--ink);align-items:center;justify-content:center}
 .btn.warn{background:transparent;color:#b3261e;border:2px solid #e6b8b4}
 .adds{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 .ef{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card);margin-top:14px;display:grid;gap:12px}
@@ -671,6 +671,9 @@ a.spc:hover{transform:translateY(-3px)}
 .ef textarea{min-height:110px}
 .ef .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .ef .acts{display:flex;flex-wrap:wrap;gap:8px}
+.dup{border:2px solid #b3261e;border-radius:12px;padding:14px;display:grid;gap:10px;color:var(--ink)}
+.dup>b{font-size:17px;color:#b3261e}.dup p{margin:0;font-size:15px}.dup .erow{border:0;padding:0}.dup .btn{white-space:normal}
+@media(max-width:600px){.dup .erow{grid-template-columns:64px minmax(0,1fr)}.dup .erow .btn{grid-column:1/-1}}
 .emsg{font-weight:700;color:var(--ok)}
 .emsg.err{color:#b3261e}
 @media(max-width:600px){.ef .two{grid-template-columns:minmax(0,1fr)}}
@@ -863,7 +866,7 @@ function open(i){
 
 const hs=s=>{let x=0;for(const c of s)x=(x*31+c.codePointAt(0))>>>0;return x.toString(36)};
 let SHARE=new Set();fetch('s/list.json',{cache:'no-store'}).then(r=>r.json()).then(a=>{SHARE=new Set(a)}).catch(()=>{});
-const rid=r=>r.img||('k'+hs([r.t,r.name,r.org||'',r.date||''].join('|')));
+const rid=r=>r.img||('k'+hs([r.t,r.name,r.org||'',r.date||''].concat(r.sep||[]).join('|')));
 const lk=s=>esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/(0\d{1,4}[-－‐ ]?\d{1,4}[-－‐ ]?\d{3,4})/g,m=>`<a href="tel:${m.replace(/[^\d]/g,'')}">${m}</a>`).replace(/[＠@]([A-Za-z0-9_.]{2,30})/g,(m,u)=>`<a href="https://www.instagram.com/${u}/" target="_blank" rel="noopener">${m}</a>`);
 function detail(v){
  const q=new URLSearchParams(v);const id=q.get('a');const r=all().find(x=>rid(x)===id);
@@ -972,7 +975,7 @@ function edList(){
 function smallImg(r){if(Array.isArray(r.pics)&&r.pics.length){const s=picsOf(r)[0];if(s)return `<img src="${esc(s)}" alt="" loading="lazy" onerror="this.remove()">`}const c=igCode(r.url)[2];const s=r.img?`img/${esc(r.img)}.jpg`:(c&&/^[\w-]+$/.test(c)?`thumbs/${c}.jpg`:'');return s?`<img src="${s}" alt="" loading="lazy" onerror="this.remove()">`:''}
 function edForm(r,t){
  const isNew=!r;r=r||{t,name:'',sp:'',sex:'',age:'',area:'',place:'',date:'',txt:'',url:'',st:STS[t][0]};t=r.t;
- ED.cur={orig:isNew?null:Object.assign({},r),t,id:isNew?'':keyOf(r)};ED.pics=isNew?[]:picsOf(r);ED.pics0=ED.pics.join(' ');ED.newFiles=[];
+ ED.cur={orig:isNew?null:Object.assign({},r),t,id:isNew?'':keyOf(r),tok:Date.now().toString(36)};ED.pics=isNew?[]:picsOf(r);ED.pics0=ED.pics.join(' ');ED.newFiles=[];
  const opt=(arr,v)=>arr.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
  $('ed-form').innerHTML=`<form class="ef" id="ef"><b>${isNew?esc(TLAB[t])+'を追加':esc(r.name)+' を修正'}</b>
  <label>名前<input id="f-name" value="${esc(r.name)}" ${isNew?'':'readonly'} placeholder="${t==='events'?'例：保護猫譲渡会（会場名）':'例：むぎ'}"></label>
@@ -984,30 +987,62 @@ function edForm(r,t){
  <div class="phs"><b>写真</b><div class="phl" id="phl"></div><label class="btn sub" style="display:inline-flex;width:auto;cursor:pointer">＋ 写真を追加<input type="file" id="f-photo" accept="image/*" multiple hidden></label><p class="meta" style="margin:4px 0 0">いちばん左が一覧に出る写真です。「◀」で順番を前にできます。</p></div>
  <label>Instagramなどの投稿URL（任意）<input id="f-url" type="text" inputmode="url" autocapitalize="off" value="${esc(r.url)}" placeholder="https://www.instagram.com/p/..."></label>
  ${t!=='events'?`<label>状態<select id="f-st">${opt(STS[t],r.st)}</select></label>`:''}
+ <div id="ed-dup" role="alert"></div>
  <div class="acts"><button class="btn" type="submit">送信する</button><button class="btn sub" type="button" data-cancel="1">やめる</button>${isNew?'':'<button class="btn warn" type="button" data-hide="1">この掲載を消す</button>'}</div></form>`;
  edPics();$('f-photo').onchange=async e=>{for(const f of e.target.files){try{ED.newFiles.push(await shrinkImg(f))}catch(x){}}e.target.value='';edPics()};
+ if(isNew&&t!=='events')$('f-name').onchange=()=>edDupShow(false);
  $('ef').scrollIntoView({behavior:'smooth',block:'start'})}
 function edPics(){const all=ED.pics.map((u,i)=>({u,i,kind:'old'})).concat(ED.newFiles.map((u,i)=>({u,i,kind:'new'})));$('phl').innerHTML=all.length?all.map((x,n)=>`<div class="phm"><img src="${esc(x.u)}" alt="">${x.kind==='new'?'<span class="nw">新</span>':''}<button type="button" data-phdel="${x.kind}:${x.i}" aria-label="この写真を外す">×</button>${n>0&&x.kind==='old'?`<button type="button" class="up" data-phup="${x.i}" aria-label="前へ">◀</button>`:''}</div>`).join(''):'<p class="meta" style="margin:0">写真はまだありません。</p>'}
 function shrinkImg(file){return new Promise((ok,ng)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1000/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.82))};im.onerror=ng;im.src=fr.result};fr.onerror=ng;fr.readAsDataURL(file)})}
 document.addEventListener('click',e=>{const d=e.target.closest('[data-phdel]');if(d){const [k,i]=d.dataset.phdel.split(':');(k==='new'?ED.newFiles:ED.pics).splice(+i,1);edPics();return}const u=e.target.closest('[data-phup]');if(u){const i=+u.dataset.phup;[ED.pics[i-1],ED.pics[i]]=[ED.pics[i],ED.pics[i-1]];edPics()}});
-function edBlock(hide){
+// 新しく追加するとき、いま載っている掲載とぶつからないかを確かめる（里親募集・迷子は名前、イベントは開催日）
+function edDups(name){const c=ED.cur,v=id=>$(id).value.trim();return !c||c.orig?[]:sameAs(base,{t:c.t,name:name||v('f-name'),date:v('f-date'),url:v('f-url')},ED.org).filter(live)}
+function edDupShow(scroll){
+ const L=edDups(),box=$('ed-dup'),t=ED.cur.t;if(!L.length){box.innerHTML='';return false}
+ const row=(r,btn)=>`<div class="erow"><div class="th">${PAW}${smallImg(r)}</div><div><b>${esc(r.name)}</b><span class="meta">${[r.st,r.date,r.area,r.place,dayLine(r)].filter(Boolean).map(esc).join('・')}</span></div>${btn}</div>`;
+ if(t==='events')box.innerHTML=`<div class="dup"><b>同じ日（または同じ投稿）のイベントが、すでに掲載されています</b>
+ ${L.map(r=>row(r,`<button class="btn warn" type="button" data-dupover="${esc(keyOf(r))}">これに上書きする</button>`)).join('')}
+ <p>同じイベントの内容を直すときは「これに上書きする」、会場や時間がちがう別のイベントなら「両方載せる」を押してください。上書きすると、入力した項目が新しい内容に変わり、空欄の項目は前の内容が残ります。</p>
+ <div class="acts"><button class="btn" type="button" data-dupboth="1">上書きせず、両方載せる</button><button class="btn sub" type="button" data-dupback="1">入力に戻る</button></div></div>`;
+ else{const n=$('f-name').value.trim(),a=$('f-area').value,sug=a&&!/[（(]/.test(n)?`${n}（${a}）`:'';
+ box.innerHTML=`<div class="dup"><b>「${esc(n)}」という名前の子が、すでに掲載されています</b>
+ ${L.map(r=>row(r,`<button class="btn sub" type="button" data-edit="${all().indexOf(r)}">この子を修正する</button>`)).join('')}
+ <p><strong>別の子のとき：</strong>見分けられるように、名前のうしろに（○○市）などの情報を付けてください。例：${esc(sug||n.replace(/[（(].*$/,'')+'（香南市）')}、${esc(n.replace(/[（(].*$/,''))}（白・オス）</p>
+ <p><strong>同じ子のとき：</strong>「この子を修正する」から直してください（いま入力した内容は消えます）。</p>
+ <div class="acts">${sug&&!edDups(sug).length?`<button class="btn" type="button" data-dupname="${esc(sug)}">名前を「${esc(sug)}」にする</button>`:''}<button class="btn sub" type="button" data-dupback="1">自分で名前を直す</button></div></div>`}
+ if(scroll)box.scrollIntoView({behavior:'smooth',block:'center'});return true}
+document.addEventListener('click',e=>{
+ const o=e.target.closest('[data-dupover]');if(o){edSend(false,{over:o.dataset.dupover});return}
+ if(e.target.closest('[data-dupboth]')){edSend(false,{both:true});return}
+ const n=e.target.closest('[data-dupname]');if(n){$('f-name').value=n.dataset.dupname;$('ed-dup').innerHTML='';$('ed-msg').className='emsg';$('ed-msg').textContent='名前を変えました。よければ「送信する」を押してください。';return}
+ if(e.target.closest('[data-dupback]')){$('ed-dup').innerHTML='';$('f-name').focus()}
+});
+function edBlock(hide,over){
  const c=ED.cur,v=id=>{const e=$(id);return e?e.value.trim():undefined};
  const now={name:v('f-name'),sp:v('f-sp'),sex:v('f-sex'),age:v('f-age'),area:v('f-area'),date:v('f-date'),end:v('f-end'),place:v('f-place'),txt:v('f-txt'),url:v('f-url'),st:v('f-st'),health:v('f-health'),other:v('f-other'),contact:v('f-contact'),looks:v('f-looks')};
  const JP={name:'名前',sp:'種類',sex:'性別',age:'年齢',area:'地域',date:'日付',end:'終了日',place:'場所',txt:'内容',url:'投稿URL',st:'状態',health:'健康状況',other:'その他',contact:'連絡先',looks:'外見'};
  const lines=['---','種別: '+{adopt:'里親募集',lost:'迷子',events:'イベント'}[c.t]];
- if(c.id)lines.push('ID: '+c.id);
+ if(c.id||over)lines.push('ID: '+(c.id||over));
+ // 追加には印を付ける。同じ名前・同じ日の掲載がすでにあっても、上書きせずに別の掲載になる（apply を参照）
+ if(!c.id&&!over)lines.push('別枠: '+c.tok);
  if(!now.name&&c.t!=='events')return null;
  lines.push('名前: '+(now.name||(c.orig&&c.orig.name)||''));
  let changed=0;
  for(const k of Object.keys(JP)){if(k==='name'||now[k]===undefined)continue;const before=c.orig?(c.orig[k]||''):'';if(now[k]!==before){if(now[k]!==''){lines.push(JP[k]+': '+now[k].replace(/\r/g,'').replace(/\n/g,'\\n'));changed++}else if(before&&['health','other','contact','looks','end'].includes(k)){lines.push(JP[k]+': なし');changed++}}}
+ // 修正で開催日を変えた先に別のイベントがあるときも、見分けられるように印を付ける
+ if(c.id&&c.t==='events'&&!c.orig.sep&&now.date&&now.date!==c.orig.date&&sameAs(base,{t:'events',name:c.orig.name,date:now.date},ED.org).length)lines.push('別枠: '+c.tok);
  if(ED.picsFinal!==undefined&&ED.picsFinal!==ED.pics0){lines.push('写真: '+(ED.picsFinal||'なし'));changed++}
  if(hide){lines.push('状態: 掲載終了');changed++}
  if(c.t==='lost'&&now.st==='解決しました'){lines.push('状態: 掲載終了')}
  return changed||!c.orig?lines.join('\n'):''}
-async function edSend(hide){
- const m=$('ed-msg');m.className='emsg';ED.picsFinal=undefined;
+async function edSend(hide,opt={}){
+ if(ED.busy)return;const m=$('ed-msg');m.className='emsg';m.textContent='';
+ if(!ED.cur.orig&&!opt.over&&!opt.both&&edDupShow(true))return;
+ ED.busy=true;try{await edSend2(hide,opt,m)}finally{ED.busy=false}}
+async function edSend2(hide,opt,m){
+ ED.picsFinal=undefined;
  if(!hide&&$('phl')){try{const up=[];for(let i=0;i<ED.newFiles.length;i++){m.textContent=`写真を送っています…（${i+1}/${ED.newFiles.length}）`;const r=await fetch(MAIGO_API,{method:'POST',body:JSON.stringify({a:'orgphoto',org:ED.org,pass:ED.k,photo:ED.newFiles[i]})}).then(x=>x.json());if(!r.ok)throw new Error(r.error);up.push(r.url)}ED.picsFinal=ED.pics.concat(up).join(' ')}catch(x){m.className='emsg err';m.textContent='写真を送れませんでした：'+(x.message||'通信エラー');return}}
- const b=edBlock(hide);
+ const b=edBlock(hide,opt.over);
  if(b===null){m.className='emsg err';m.textContent='名前を入れてください。';return}
  if(!b){m.className='emsg err';m.textContent='変更がありません。';return}
  const fd=new URLSearchParams({'entry.1787102463':ED.org,'entry.1082165350':ED.k,'entry.212754466':b});
@@ -1061,7 +1096,7 @@ document.addEventListener('submit',e=>{if(e.target.id==='ef'){e.preventDefault()
 const SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vShd6TtRh4Sxqxl-gr_LeXnzXpwwgz7ZROLRVVIdAzXyE6wsQZzgTtVi-yAMWozlZGbnUTrS_q8gq3B/pub?single=true&output=csv&gid=';
 function csv(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!=='\r')f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows}
 const KIND=[['里親','adopt'],['迷子','lost'],['イベント','events'],['譲渡会','events']];
-const FIELDS={'名前':'name','種類':'sp','性別':'sex','年齢':'age','地域':'area','場所':'place','日付':'date','終了日':'end','地図':'map','内容':'txt','投稿URL':'url','状態':'st','健康状況':'health','その他':'other','連絡先':'contact','外見':'looks','写真':'pics'};
+const FIELDS={'名前':'name','種類':'sp','性別':'sex','年齢':'age','地域':'area','場所':'place','日付':'date','終了日':'end','地図':'map','内容':'txt','投稿URL':'url','状態':'st','健康状況':'health','その他':'other','連絡先':'contact','外見':'looks','写真':'pics','別枠':'sep'};
 const CLR='__clear__';const okPic=u=>/^(https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]+(=w\d+)?|img\/[\w-]+\.jpg|thumbs\/[\w-]+\.jpg)$/.test(u);
 const OF={'紹介文':'intro','お問い合わせ':'contact','Instagram':'ig','Facebook':'fb','ホームページ':'hp','テーマ色':'color','画像':'img'};
 function orgInfo(text){
@@ -1102,7 +1137,9 @@ function parse(text){
   if(!p.st&&p.t==='lost'&&/保護/.test(o['種別']||''))p.lostKind='保護しています';
   out.push(p)}
  return out}
-const keyOf=r=>r.t==='events'&&r.date?['events',r.org,r.date].join('|'):[r.t,r.name,r.org].join('|');
+const keyOf=r=>(r.t==='events'&&r.date?['events',r.org,r.date]:[r.t,r.name,r.org]).concat(r.sep||[]).join('|');
+// 新しく追加する p とぶつかる掲載（名前や開催日が同じもの）。別枠の印は見ない
+const sameAs=(list,p,org)=>{const q={t:'adopt',...p,org,sep:''};if(!q.name&&q.t==='events')q.name='譲渡会';const key=keyOf(q);return list.filter(r=>r.org===org&&(keyOf({...r,sep:''})===key||(q.url&&(q.t!=='events'||igCode(q.url)[2])&&r.url===q.url&&r.name===q.name)))};
 function finalize(p,org,day){
  const r=Object.assign({t:'adopt',name:'',sp:'',sex:'',age:'',area:'',place:'',date:'',txt:'',url:'',img:''},p,{org,added:day.slice(0,10)});
  if(!r.name&&r.t==='events')r.name='譲渡会';
@@ -1110,11 +1147,15 @@ function finalize(p,org,day){
  delete r.lostKind;delete r.id;for(const k in r)if(r[k]===CLR)r[k]=k==='pics'?[]:'';
  if(!TOWNS.includes(r.area)){const t=TOWNS.find(w=>[r.area,r.place,r.txt].join(' ').includes(w));if(t)r.area=t}
  return r}
+// 掲載への反映。修正ページの「追加」（別枠の印があり、IDがない）は、既存の掲載を上書きしない。
+// 印のないもの（Museの取り込みなど）は、名前や開催日が同じなら今までどおり上書きする
 function apply(list,p,org,day){
+ const add=p.sep&&!p.id;
+ if(add){p={...p,tok:p.sep};if(!sameAs(list,p,org).length)delete p.sep}
  const probe=Object.assign({t:'adopt'},p,{org});
  const key=p.id||keyOf(probe);
- const hit=list.find(r=>r.org===org&&(keyOf(r)===key||(p.url&&(probe.t!=='events'||igCode(p.url)[2])&&r.url===p.url&&r.name===probe.name)));
- if(hit){const was=JSON.stringify(hit);for(const [k,v] of Object.entries(p))if(!['id','lostKind'].includes(k)&&v!==undefined&&v!==''){hit[k]=v===CLR?(k==='pics'?[]:''):v;if(k==='pics'){hit.img='';hit.imgs=[]}}if(p.area&&!TOWNS.includes(hit.area)){const t=TOWNS.find(w=>hit.area.includes(w));if(t)hit.area=t}if(JSON.stringify(hit)!==was)hit.upd=dayOf(day)||hit.upd;return}
+ const hit=add?list.find(r=>r.org===org&&r.tok===p.tok):(p.id&&list.find(r=>r.org===org&&keyOf(r)===p.id))||list.find(r=>r.org===org&&(keyOf(r)===key||(p.url&&(probe.t!=='events'||igCode(p.url)[2])&&r.url===p.url&&r.name===probe.name)));
+ if(hit){const was=JSON.stringify(hit);for(const [k,v] of Object.entries(p))if(!['id','lostKind'].concat(add?['sep']:[]).includes(k)&&v!==undefined&&v!==''){hit[k]=v===CLR?(k==='pics'?[]:''):v;if(k==='pics'){hit.img='';hit.imgs=[]}}if(p.area&&!TOWNS.includes(hit.area)){const t=TOWNS.find(w=>hit.area.includes(w));if(t)hit.area=t}if(JSON.stringify(hit)!==was)hit.upd=dayOf(day)||hit.upd;return}
  if(p.hide||!probe.name&&probe.t!=='events')return;
  list.push(finalize(p,org,day))}
 // 掲載データの読み込み。Googleの表は返事が遅い・来ないことがあるので、
