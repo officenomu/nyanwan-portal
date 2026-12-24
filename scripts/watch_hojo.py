@@ -22,6 +22,10 @@ END = re.compile(r"(このページ|この記事|このページに記載).*(お
 # 連絡先のあとに来る、ほかのお知らせ一覧の見出し
 LIST = re.compile(r"^申請・証明書$|他の.*記事$|過去広報紙")
 
+# 補助の専用ページがなく、暮らしの情報の目次を見ているところ。動物に関わる行だけを比べる
+INDEX_PAGES = {"https://www.town.yusuhara.lg.jp/life/kurashi.php"}
+PET = re.compile(r"犬|猫|ねこ|ネコ|ペット|動物|不妊|避妊|去勢")
+
 
 def slug(url):
     host = re.sub(r"^https?://(www\.)?", "", url).split("/")[0]
@@ -86,6 +90,8 @@ def main():
                 text = to_text(res)
                 if len(text) < 60:
                     err = "本文を読み取れない"
+                elif url in INDEX_PAGES:
+                    text = "\n".join(x for x in text.splitlines() if PET.search(x)) + "\n"
             except Exception as e:  # 壊れたPDFなど
                 err = type(e).__name__
         if err:
