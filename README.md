@@ -73,6 +73,7 @@
 
 ## 迷子さがしマップ（maigo.html）
 
+- 入口: トップ（里親募集）の一番上の帯（index.html の `#maigo-top`）と、迷子情報タブの `#maigo-box`。
 - 地図は OpenStreetMap（Leaflet）。料金・回数制限なし。高知県内のみピンを立てられる。
 - データ: Googleスプレッドシート「にゃんわん 迷子さがしマップ データ」（タブ: マップ／ピン／掲示板）。写真はドライブ「迷子さがしマップ 写真」。
 - API: Apps Script「にゃんわん 迷子さがしマップ」（コードは `gas/maigo-map/Code.gs`）をウェブアプリ（実行: 自分／アクセス: 全員）として公開。URLは maigo.html と index.html の `MAIGO_API`/`API`。

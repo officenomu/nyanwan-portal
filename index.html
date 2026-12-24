@@ -95,6 +95,21 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .count{font-size:14px;color:var(--mute);margin:16px 0 0}
 .count strong{color:var(--ink);font-size:20px}
 </style>
+<section class="mt" id="maigo-top" aria-labelledby="mt-h" style="display:none"><div class="wrap">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2Zm0 10.3a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6Z"/></svg>
+ <div class="mtt"><h2 id="mt-h">迷子さがしマップ</h2><p>目撃情報を地図に集めて、みんなで探せます</p></div>
+ <div class="mtb"><a class="mgbtn" href="maigo.html#new">＋ マップを作る</a><a class="mgbtn sub2" href="#lost">探している子を見る</a></div>
+</div></section>
+<style>
+.mt{border-bottom:1px solid var(--line)}
+.mt .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px;align-items:center;padding-block:12px}
+.mt svg{width:36px;height:36px;fill:var(--gin)}
+.mt h2{margin:0;font-size:20px;line-height:1.3}.mt p{margin:0;font-size:14px;line-height:1.4;color:var(--mute)}
+.mtb{display:flex;gap:8px}
+.mtb .mgbtn{justify-content:center;white-space:nowrap}
+.mtb .sub2{background:var(--card);color:var(--ginD);box-shadow:inset 0 0 0 2px var(--gin)}
+@media(max-width:700px){.mtb{grid-column:1/-1}.mtb .mgbtn{flex:1 1 auto;padding-inline:10px;font-size:15px}}
+</style>
 <section class="nb" id="news-box" aria-labelledby="nb-h" style="display:none"><div class="wrap">
  <div class="nbh"><h2 id="nb-h">お知らせ</h2><a class="lnk" href="#news" id="nb-all">すべて見る →</a></div>
  <ul id="nb-list"></ul>
@@ -816,7 +831,7 @@ document.querySelectorAll('.gtoc').forEach(n=>n.closest('.gp').querySelectorAll(
 function setView(v){
  org='';
  $('guide-view').style.display='none';$('guide-link').style.display='none';
- $('news-box').style.display='none';$('news-view').style.display='none';
+ $('maigo-top').style.display='none';$('news-box').style.display='none';$('news-view').style.display='none';
  $('support-view').style.display='none';$('sponsor-view').style.display='none';$('paper-view').style.display='none';$('detail-view').style.display='none';$('ad-view').style.display='none';$('law-view').style.display='none';
  if(v==='ad'||v==='law'){view=v;theme();document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='sponsors'));['list-view','bar','org-head','edit-view','maigo-box'].forEach(id=>$(id).style.display='none');$(v+'-view').style.display='block';if(v==='ad')adRender();document.title=(v==='ad'?'広告掲載のご案内':'特定商取引法に基づく表記')+'｜にゃんわん通信ポータル';window.scrollTo(0,0);return}
  if((v||'').startsWith('a=')){detail(v);return}$('maigo-box').style.display='none';
@@ -836,7 +851,7 @@ function setView(v){
  const imp=false;$('list-view').style.display=imp?'none':'';$('bar').style.display=(imp||view==='orgs')?'none':'';$('org-head').style.display=org?'':'none';theme();
  $('maigo-box').style.display=view==='lost'?'':'none';if(view==='lost')mgLoad();
  if(GLINK[view]){$('guide-link').innerHTML=GLINK[view];$('guide-link').style.display=''}
- if(view==='adopt')newsBox();
+ if(view==='adopt'){$('maigo-top').style.display='';newsBox()}
  if(!imp)render();window.scrollTo(0,0)}
 function bigPhoto(r){if(Array.isArray(r.pics)&&r.pics.length){const s=picsOf(r)[0];if(s)return `<img src="${esc(s)}" alt="${esc(r.name)}の写真">`}const c=igCode(r.url)[2];const src=r.img?`img/${esc(r.img)}.jpg`:(c&&/^[\w-]+$/.test(c)?`thumbs/${c}.jpg`:'');const paw=`<div class="mpaw"${src?' hidden':''}>${PAW}</div>`;return src?`<img src="${src}" alt="${esc(r.name)}の写真" onerror="this.hidden=true;this.nextElementSibling.hidden=false">${paw}`:paw}
 function open(i){
