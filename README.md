@@ -73,7 +73,7 @@
 
 ## 迷子さがしマップ（maigo.html）
 
-- 入口: トップ（里親募集）の一番上の帯（index.html の `#maigo-top`）と、迷子情報タブの `#maigo-box`。
+- 入口: トップの一番上の帯（index.html の `#maigo-top`）と、迷子情報タブの `#maigo-box`。
 - 地図は OpenStreetMap（Leaflet）。料金・回数制限なし。高知県内のみピンを立てられる。
 - データ: Googleスプレッドシート「にゃんわん 迷子さがしマップ データ」（タブ: マップ／ピン／掲示板）。写真はドライブ「迷子さがしマップ 写真」。
 - API: Apps Script「にゃんわん 迷子さがしマップ」（コードは `gas/maigo-map/Code.gs`）をウェブアプリ（実行: 自分／アクセス: 全員）として公開。URLは maigo.html と index.html の `MAIGO_API`/`API`。
@@ -97,6 +97,13 @@
 
 - 高知県34市町村の補助金一覧。内容は `hojo/data.json`、毎朝の公式ページ確認は `.github/workflows/hojo-watch.yml`。
 - 仕組みと直し方は `hojo/README.md`。
+
+## トップページ（`#top`、または `#` なし）
+
+- 上から、迷子さがしマップの入口、各ページへのボタン（件数つき）、お知らせ、新しく載った子（6匹。`index.html` の `HOME_NEW`）
+- 里親募集の一覧は `#adopt`。検索と一覧だけを出す
+- 知らない `#` が付いたURLはトップを出す
+- アクセス計測では `/top` として数える。分ける前は、`#` なしで開いた人も `/adopt` に入っていた
 
 ## お知らせ（トップの「お知らせ」欄と `#news`）
 

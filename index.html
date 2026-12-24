@@ -61,11 +61,12 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 </style>
 <header class="top">
  <div class="wrap">
-  <a class="brand" href="#adopt" aria-label="トップページへ">
+  <a class="brand" href="#top" aria-label="トップページへ">
    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="30" r="10" fill="#fff"/><circle cx="11" cy="19" r="5" fill="#fff"/><circle cx="19" cy="11" r="5" fill="#fff"/><circle cx="29" cy="11" r="5" fill="#fff"/><circle cx="37" cy="19" r="5" fill="#fff"/></svg>
    <div><h1>にゃんわん通信ポータル</h1><p>高知の保護犬・保護猫の情報をひとつに</p></div>
   </a>
   <nav class="tabs" aria-label="ページ">
+   <a href="#top" data-v="top">トップ</a>
    <a href="#adopt" data-v="adopt">里親募集 <b id="n-adopt">…</b></a>
    <a href="#lost" data-v="lost">迷子情報 <b id="n-lost">…</b></a>
    <a href="#events" data-v="events">イベント <b id="n-events">…</b></a>
@@ -110,6 +111,39 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .mtb .sub2{background:var(--card);color:var(--ginD);box-shadow:inset 0 0 0 2px var(--gin)}
 @media(max-width:700px){.mtb{grid-column:1/-1}.mtb .mgbtn{flex:1 1 auto;padding-inline:10px;font-size:15px}}
 </style>
+<nav class="hm wrap" id="home-nav" aria-label="メニュー" style="display:none">
+ <a class="hb main" href="#adopt"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="30" r="10"/><circle cx="11" cy="19" r="5"/><circle cx="19" cy="11" r="5"/><circle cx="29" cy="11" r="5"/><circle cx="37" cy="19" r="5"/></svg><span><b>里親募集</b><small>家族を待っている犬・猫</small></span><em><strong data-n="adopt">…</strong>件</em></a>
+ <a class="hb" href="#lost"><span><b>迷子情報</b><small>探している子</small></span><em><strong data-n="lost">…</strong>件</em></a>
+ <a class="hb" href="#events"><span><b>イベント</b><small>譲渡会など</small></span><em><strong data-n="events">…</strong>件</em></a>
+ <a class="hs" href="#orgs">団体</a>
+ <a class="hs" href="#guide">お役立ちガイド</a>
+ <a class="hs" href="#support">応援する</a>
+ <a class="hs" href="hojo.html">避妊去勢の補助</a>
+ <a class="hs" href="#paper">冊子</a>
+ <a class="hs" href="#sponsors">協賛企業</a>
+</nav>
+<style>
+.hm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding-block:14px 16px}
+.hm a{text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px}
+.hm a:hover{border-color:var(--gin)}
+.hb{grid-column:span 2;display:flex;align-items:center;gap:12px;min-height:84px;padding:12px 16px}
+.hb span{flex:1}.hb b{display:block;font:700 20px/1.3 "Zen Maru Gothic","Noto Sans JP",sans-serif;white-space:nowrap}
+.hb small{display:block;font-size:13px;line-height:1.4;color:var(--mute)}
+.hb em{flex:none;font-style:normal;font-size:13px;white-space:nowrap}.hb strong{font-size:26px;line-height:1.1;color:var(--ginD);margin-right:2px}
+.hb svg{flex:none;width:40px;height:40px;fill:#fff}
+.hm .main{background:var(--gin);border-color:var(--gin);color:#fff}.main small,.main strong{color:inherit}
+.hs{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px;font-size:15px;font-weight:700;line-height:1.3}
+@media(max-width:700px){.hm{gap:8px}.hm .main{grid-column:1/-1}.hb{grid-column:span 3;gap:6px;min-height:72px;padding:10px 12px}.hb.main{gap:12px;min-height:80px;padding-inline:16px}.main b{font-size:24px}.main strong{font-size:32px}.hs{grid-column:span 3}}
+@media(max-width:359px){.hb{padding-inline:10px}.hb b{font-size:17px}.hb:not(.main) small{display:none}.hb strong{font-size:22px}}
+.hn{padding-block:16px 56px}
+.hnh{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hnh h2{margin:0;font-size:20px}
+.hnh a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-decoration:none}
+.hn .grid{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:4px}
+@media(max-width:1000px){.hn .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.hn .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.hnall{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:18px;border-radius:999px;background:var(--gin);color:#fff;font-weight:700;text-decoration:none}
+</style>
 <section class="nb" id="news-box" aria-labelledby="nb-h" style="display:none"><div class="wrap">
  <div class="nbh"><h2 id="nb-h">お知らせ</h2><a class="lnk" href="#news" id="nb-all">すべて見る →</a></div>
  <ul id="nb-list"></ul>
@@ -131,6 +165,12 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .nd.soon{color:light-dark(#b3261e,#ff9a8f);font-weight:700}
 @media(max-width:700px){.nb li a{grid-template-columns:auto minmax(0,1fr)}.nb li b{grid-column:1/-1;grid-row:2}.nb .nd{justify-self:end}}
 </style>
+<section class="hn wrap" id="home-new" aria-labelledby="hn-h" style="display:none">
+ <div class="hnh"><h2 id="hn-h">新しく載った子</h2><a class="lnk" href="#adopt">すべて見る →</a></div>
+ <p class="note stale" hidden>最新の情報を確認できなかったため、少し前の内容を表示しています。 <button class="btn sub" type="button" data-reload="1">もう一度読み込む</button></p>
+ <div class="grid" id="home-grid"></div>
+ <a class="hnall" href="#adopt">里親募集の子をすべて見る</a>
+</section>
 <div class="bar" id="bar">
  <div class="wrap">
   <label class="q"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="kw" type="search" placeholder="名前・毛色・性格などで探す" aria-label="キーワード"></label>
@@ -260,7 +300,7 @@ html.orgmode .credit{display:block}
 </style>
 <main class="wrap" id="list-view">
  <p class="count" id="count"></p>
- <p class="note" id="stale" hidden>最新の情報を確認できなかったため、少し前の内容を表示しています。 <button class="btn sub" type="button" data-reload="1">もう一度読み込む</button></p>
+ <p class="note stale" hidden>最新の情報を確認できなかったため、少し前の内容を表示しています。 <button class="btn sub" type="button" data-reload="1">もう一度読み込む</button></p>
  <div class="grid" id="grid"><div class="empty" style="grid-column:1/-1">掲載情報を読み込んでいます…</div></div>
  <p class="note" id="srcnote">「種類・地域 未設定」の子は、各団体さんが情報を足すと表示されます。</p>
 </main>
@@ -724,7 +764,7 @@ const TOWNS=['高知市','南国市','香南市','香美市','土佐市','須崎
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
-let base=[],added=[],view='adopt',org='',sub='adopt',f={kw:'',sp:'',area:'',sex:'',done:false},draft=[];
+let base=[],added=[],view='top',org='',sub='adopt',f={kw:'',sp:'',area:'',sex:'',done:false},draft=[];
 const COLS=['#d9661f','#2f7d8c','#8a5a9c','#3f7d3a','#b8434b','#9a6b1f','#3d5a9e'];
 let META={};
 // 掲載データの読み込み状況。wait＝まだ何もない、snap＝控え（snapshot.json）を表示中、live＝最新、fail＝読み込めなかった
@@ -753,7 +793,7 @@ const dayLine=r=>updTxt(r)?'更新 '+updTxt(r):addedTxt(r)?'掲載 '+addedTxt(r)
 const dayRows=r=>[['掲載日',addedTxt(r)],['更新日',updTxt(r)]];
 const isDone=r=>/決定|決まり|卒業/.test(r.st||'');
 
-function counts(){if(DATA==='wait'||DATA==='fail')return;for(const t of ['adopt','lost','events'])$('n-'+t).textContent=all().filter(r=>r.t===t&&live(r)&&!isDone(r)).length;$('n-orgs').textContent=orgs().length}
+function counts(){if(DATA==='wait'||DATA==='fail')return;for(const t of ['adopt','lost','events']){const n=all().filter(r=>r.t===t&&live(r)&&!isDone(r)).length;$('n-'+t).textContent=n;document.querySelector(`[data-n=${t}]`).textContent=n}$('n-orgs').textContent=orgs().length}
 const active=(n,t)=>all().filter(r=>r.org===n&&(!t||r.t===t)&&live(r)&&!isDone(r));
 function orgList(){
  $('count').innerHTML=`登録している団体 <strong>${orgs().length}</strong>`;
@@ -803,6 +843,18 @@ function card(r,i){
  const sub=r.t==='events'?[r.date,r.place].filter(Boolean).join('・'):r.t==='lost'?[r.place,r.date].filter(Boolean).join('・'):[r.sex,r.age].filter(Boolean).join('・');
  return `<button class="card" data-i="${i}"><div class="ph">${photo(r)}${r.st?`<span class="st${isDone(r)?' ok':''}">${esc(r.st)}</span>`:''}</div><div class="b"><h3>${esc(r.name||'（名前なし）')}</h3><div class="meta">${esc(sub)||'&nbsp;'}</div><div class="tags">${r.sp?`<span class="tag">${esc(r.sp)}</span>`:'<span class="tag none">種類 未設定</span>'}${r.area?`<span class="tag">${esc(r.area)}</span>`:'<span class="tag none">地域 未設定</span>'}${isNew(r)?'<span class="tag new">新着</span>':''}</div>${!org&&r.org?`<div class="otag">${esc(r.org)}</div>`:''}${dayLine(r)?`<div class="day">${dayLine(r)}</div>`:''}</div></button>`}
 const waitBox=()=>DATA==='fail'?'<div class="empty" style="grid-column:1/-1"><h3>掲載情報を読み込めませんでした</h3><p>電波のよいところで、もう一度お試しください。</p><button class="btn" type="button" data-reload="1">もう一度読み込む</button></div>':'<div class="empty" style="grid-column:1/-1">掲載情報を読み込んでいます…</div>';
+// 里親募集・迷子の並び順（決まった子は後ろ、新しく載った順）。[掲載, 番号] の組を比べる
+const byNew=(a,b)=>(isDone(a[0])-isDone(b[0]))||String(b[0].added||'').localeCompare(String(a[0].added||''))||(a[0].added?b[1]-a[1]:a[1]-b[1]);
+// トップページ（#top、または # なし）
+const HOME_NEW=6,isHome=v=>!v||v==='top';
+function home(){
+ view='top';theme();counts();
+ document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='top'));
+ document.querySelector('.tabs').scrollLeft=0;
+ ['list-view','bar','org-head','edit-view'].forEach(id=>$(id).style.display='none');
+ ['maigo-top','home-nav','home-new'].forEach(id=>$(id).style.display='');newsBox();
+ $('home-grid').innerHTML=DATA==='wait'||DATA==='fail'?waitBox():all().map((r,i)=>[r,i]).filter(([r])=>r.t==='adopt'&&live(r)&&!isDone(r)).sort(byNew).slice(0,HOME_NEW).map(([r,i])=>card(r,i)).join('');
+ window.scrollTo(0,0)}
 function render(){
  if(DATA==='wait'||DATA==='fail'){$('count').textContent='';$('grid').innerHTML=waitBox();return}
  counts();
@@ -812,7 +864,7 @@ function render(){
  const list=all(),hits=[];list.forEach((r,i)=>{if(match(r))hits.push([r,i])});
  const dk=r=>{const m=String(r.date||'').match(/(\d{4})[-\/.年](\d{1,2})[-\/.月](\d{1,2})/);return m?m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'):'9999'};
  if(kind==='events')hits.sort((a,b)=>dk(a[0]).localeCompare(dk(b[0]))||a[1]-b[1]);
- else hits.sort((a,b)=>(isDone(a[0])-isDone(b[0]))||String(b[0].added||'').localeCompare(String(a[0].added||''))||(a[0].added?b[1]-a[1]:a[1]-b[1]));
+ else hits.sort(byNew);
  const name=(org?org+'の':'')+{adopt:'里親募集',lost:'迷子情報',events:'イベント'}[kind];
  $('count').innerHTML=`${esc(name)} <strong>${hits.length}</strong> 件`;
  $('grid').innerHTML=hits.map(([r,i])=>card(r,i)).join('');
@@ -834,10 +886,11 @@ document.querySelectorAll('.gtoc').forEach(n=>n.closest('.gp').querySelectorAll(
 function setView(v){
  org='';
  $('guide-view').style.display='none';$('guide-link').style.display='none';
- $('maigo-top').style.display='none';$('news-box').style.display='none';$('news-view').style.display='none';
+ ['maigo-top','home-nav','home-new'].forEach(id=>$(id).style.display='none');$('news-box').style.display='none';$('news-view').style.display='none';
  $('support-view').style.display='none';$('sponsor-view').style.display='none';$('paper-view').style.display='none';$('detail-view').style.display='none';$('ad-view').style.display='none';$('law-view').style.display='none';
  if(v==='ad'||v==='law'){view=v;theme();document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='sponsors'));['list-view','bar','org-head','edit-view','maigo-box'].forEach(id=>$(id).style.display='none');$(v+'-view').style.display='block';if(v==='ad')adRender();document.title=(v==='ad'?'広告掲載のご案内':'特定商取引法に基づく表記')+'｜にゃんわん通信ポータル';window.scrollTo(0,0);return}
  if((v||'').startsWith('a=')){detail(v);return}$('maigo-box').style.display='none';
+ if(isHome(v)){home();return}
  if(v==='paper'){view='paper';theme();document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='paper'));['list-view','bar','org-head','edit-view'].forEach(id=>$(id).style.display='none');$('paper-view').style.display='block';ppLoad();document.title='冊子「にゃんわん通信」｜にゃんわん通信ポータル';window.scrollTo(0,0);return}
  if(v==='news'||/^news-/.test(v||'')){view='news';theme();document.querySelectorAll('.tabs a').forEach(a=>a.removeAttribute('aria-current'));['list-view','bar','org-head','edit-view'].forEach(id=>$(id).style.display='none');$('news-view').style.display='block';counts();document.title='お知らせ｜にゃんわん通信ポータル';window.scrollTo(0,0);newsList(v.slice(5));return}
  if(GUIDES[v]){guide(v);return}
@@ -846,15 +899,15 @@ function setView(v){
  if((v||'').startsWith('edit=')){view='edit';theme();document.querySelectorAll('.tabs a').forEach(a=>a.removeAttribute('aria-current'));$('import-view')&&($('import-view').style.display='none');$('list-view').style.display='none';$('bar').style.display='none';$('org-head').style.display='none';$('edit-view').style.display='block';edOpen(v);window.scrollTo(0,0);return}
  $('edit-view').style.display='none';
  if(/^g-[\w-]+$/.test(v||'')){const n=orgs().find(x=>slug(x)===v);if(n){sub='adopt';org=n}v='orgs'}
- view=['adopt','lost','events','orgs'].includes(v)?v:'adopt';
+ if(!['adopt','lost','events','orgs'].includes(v)){home();return}
+ view=v;
  if(org)view='org';
  const tab=org?'orgs':view;
  document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===tab));
- {const t=document.querySelector(`.tabs a[data-v=${tab}]`);t.parentNode.scrollLeft=t.offsetLeft-t.parentNode.offsetLeft-40}
+ {const t=document.querySelector(`.tabs a[data-v=${tab}]`);t.parentNode.scrollLeft=tab==='adopt'?0:t.offsetLeft-t.parentNode.offsetLeft-40}
  const imp=false;$('list-view').style.display=imp?'none':'';$('bar').style.display=(imp||view==='orgs')?'none':'';$('org-head').style.display=org?'':'none';theme();
  $('maigo-box').style.display=view==='lost'?'':'none';if(view==='lost')mgLoad();
  if(GLINK[view]){$('guide-link').innerHTML=GLINK[view];$('guide-link').style.display=''}
- if(view==='adopt'){$('maigo-top').style.display='';newsBox()}
  if(!imp)render();window.scrollTo(0,0)}
 function bigPhoto(r){if(Array.isArray(r.pics)&&r.pics.length){const s=picsOf(r)[0];if(s)return `<img src="${esc(s)}" alt="${esc(r.name)}の写真">`}const c=igCode(r.url)[2];const src=r.img?`img/${esc(r.img)}.jpg`:(c&&/^[\w-]+$/.test(c)?`thumbs/${c}.jpg`:'');const paw=`<div class="mpaw"${src?' hidden':''}>${PAW}</div>`;return src?`<img src="${src}" alt="${esc(r.name)}の写真" onerror="this.hidden=true;this.nextElementSibling.hidden=false">${paw}`:paw}
 function open(i){
@@ -939,7 +992,7 @@ function newsBox(){
 function newsLink(n){
  const own='https://officenomu.github.io/nyanwan-portal/',u=n.url||(isLost(n)?'#lost':'');if(!u)return '';
  const local=u[0]==='#'||u.startsWith(own);
- return `<a class="go" href="${esc(u.startsWith(own)?u.slice(own.length)||'#adopt':u)}"${local?'':' target="_blank" rel="noopener"'}>${isLost(n)?'迷子の情報を見る':local?'くわしく見る':'公式ページを見る'}${local?' →':' ↗'}</a>`}
+ return `<a class="go" href="${esc(u.startsWith(own)?u.slice(own.length)||'#top':u)}"${local?'':' target="_blank" rel="noopener"'}>${isLost(n)?'迷子の情報を見る':local?'くわしく見る':'公式ページを見る'}${local?' →':' ↗'}</a>`}
 function newsList(id){
  const L=NEWS.filter(newsOpen).sort(newsSort),old=NEWS.filter(n=>!newsOpen(n)&&!isLost(n)&&newsLeft(n)>=-NEWS_DAYS).sort((a,b)=>b.end.localeCompare(a.end));
  $('nv-list').innerHTML=L.map(n=>`<article class="nvc${n.id===id?' on':''}" id="nv-${n.id}"><div class="nvt">${newsKind(n)}${n.area?`<span class="meta">${esc(n.area)}</span>`:''}${newsEnd(n)}</div><h3>${esc(n.title)}</h3>${n.txt?`<p>${esc(n.txt)}</p>`:''}${newsLink(n)}</article>`).join('')||`<div class="empty" style="grid-column:1/-1;margin:0"><h3>${NEWSERR?'お知らせを読み込めませんでした':'今出ているお知らせはありません'}</h3>${NEWSERR?'時間をおいて、もう一度開いてください。':'新しいお知らせが入ると、ここに並びます。'}</div>`;
@@ -1179,12 +1232,13 @@ function show(state){
  const first=DATA==='wait'||DATA==='fail',now=JSON.stringify(pack());DATA=state;
  if(!first&&now===SHOWN&&view!=='detail')return;
  SHOWN=now;areas();
- if(first){view==='guide'?counts():setView(location.hash.slice(1));return}
+ if(first&&view!=='top'){view==='guide'?counts():setView(location.hash.slice(1));return}
  if(view==='edit'&&ED&&ED.org){edList();return}
  if(['guide','paper','ad','law','sponsors','support'].includes(view)){counts();if(view==='support')supRender();return}
  const y=scrollY;setView(location.hash.slice(1));window.scrollTo(0,y)}
+const stale=on=>document.querySelectorAll('.stale').forEach(e=>e.hidden=!on);
 async function load(){
- if(LOADING)return;LOADING=true;LOADED=false;$('stale').hidden=true;
+ if(LOADING)return;LOADING=true;LOADED=false;stale(false);
  if(DATA==='fail'){DATA='wait';setView(location.hash.slice(1))}
  // 団体さんの修正ページは古い内容を直してしまわないよう、最新が取れなかったときだけ控えを使う
  const edit=location.hash.startsWith('#edit=');
@@ -1195,19 +1249,19 @@ async function load(){
  const [d,o,posts,groups,news]=got.map(x=>x.status==='fulfilled'?x.value:null);
  const s=d&&posts&&groups&&news?null:await snap;LOADED=true;LOADING=false;
  if(d&&posts&&groups){build(d,o||[],posts,groups,news||(s?s.news:[]));show('live')}
- else if(!EXPORT){useSnap(s);if(DATA==='wait'){DATA='fail';setView(location.hash.slice(1))}else{$('stale').hidden=false;if(view==='detail')setView(location.hash.slice(1))}}
+ else if(!EXPORT){useSnap(s);if(DATA==='wait'){DATA='fail';setView(location.hash.slice(1))}else{stale(true);if(view==='detail')setView(location.hash.slice(1))}}
  if(EXPORT&&d&&o&&posts&&groups&&news)for(const [id,v] of [['__export',all().filter(live).map(r=>({id:rid(r),t:r.t,name:r.name,sp:r.sp,sex:r.sex,age:r.age,area:r.area,org:r.org,st:r.st,date:r.date,pic:picsOf(r)[0]||''}))],['__snapshot',pack()]]){const el=document.createElement('pre');el.id=id;el.textContent=JSON.stringify(v);document.body.append(el)}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-reload]'))load()});
 // 読み込み途中で別のアプリに移ると通信が切られることがあるので、戻ってきたとき・電波が戻ったときに取り直す
 const again=()=>{if(LOADED&&DATA!=='live'&&document.visibilityState==='visible')load()};
 document.addEventListener('visibilitychange',again);addEventListener('online',again);
-if(GUIDES[location.hash.slice(1)])setView(location.hash.slice(1)); // ガイドは掲載データを待たずに出す
+if(GUIDES[location.hash.slice(1)]||isHome(location.hash.slice(1)))setView(location.hash.slice(1)); // トップとガイドは掲載データを待たずに出す
 load();
 }
 </script>
 <button class="totop" id="totop" type="button" aria-label="ページの一番上へ"><div><span>↑</span><br>上へ</div></button>
 <script>
-(()=>{const b=document.getElementById('totop');const f=()=>b.classList.toggle('on',scrollY>500);addEventListener('scroll',f,{passive:true});f();b.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.querySelector('.brand').addEventListener('click',e=>{if(location.hash==='#adopt'||!location.hash){e.preventDefault();scrollTo({top:0,behavior:'smooth'})}})})();
+(()=>{const b=document.getElementById('totop');const f=()=>b.classList.toggle('on',scrollY>500);addEventListener('scroll',f,{passive:true});f();b.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.querySelector('.brand').addEventListener('click',e=>{if(location.hash==='#top'||!location.hash){e.preventDefault();scrollTo({top:0,behavior:'smooth'})}})})();
 </script>
 <script src="analytics.js"></script>
 </body>
