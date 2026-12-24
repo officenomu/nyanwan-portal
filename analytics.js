@@ -1,7 +1,7 @@
 // アクセス計測（Googleアナリティクス4）。index.html・maigo.html・hojo.html で共通。
 // ID が空のあいだは何もしない。使い方は README の「アクセス計測」。
 (() => {
-  const ID = ''; // 測定ID（G- で始まる文字）
+  const ID = 'G-CDP26M9DD0'; // 測定ID（G- で始まる文字）
   const HOST = 'officenomu.github.io';
   if (!ID || location.hostname !== HOST) return;
 
