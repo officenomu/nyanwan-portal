@@ -107,8 +107,13 @@ const app=$('app');
 let S={},map,layer,timer,picking=null;
 
 function params(){const h=location.hash.slice(1);const [id,...rest]=h.split('&');const q=new URLSearchParams(rest.join('&'));return {id,k:q.get('k')||'',h:q.get('h')||''}}
-async function api(q){const r=await fetch(API+'?'+new URLSearchParams(q),{cache:'no-store'});const j=await r.json();if(!j.ok)throw new Error(j.error||'エラー');return j}
-async function post(b){const r=await fetch(API,{method:'POST',body:JSON.stringify(b)});const j=await r.json();if(!j.ok)throw new Error(j.error||'エラー');return j}
+// 通信が切れた・返事が読めないとき（net）と、サーバーが断ったときを分ける
+async function call(url,opt){let j;try{const o={...opt};if(AbortSignal.timeout)o.signal=AbortSignal.timeout(60000);j=await(await fetch(url,o)).json()}catch(x){const e=new Error('通信がうまくいきませんでした。電波のよいところで、もう一度お試しください。');e.net=true;throw e}
+ if(!j.ok)throw new Error(j.error||'エラー');return j}
+const api=q=>call(API+'?'+new URLSearchParams(q),{cache:'no-store'});
+const post=b=>call(API,{method:'POST',body:JSON.stringify(b)});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function newKey(n){const a='abcdefghjkmnpqrstuvwxyz23456789';return [...crypto.getRandomValues(new Uint32Array(n))].map(x=>a[x%a.length]).join('')}
 function fmt(t){if(!t)return'';const s=String(t).replace('T',' ');return s.slice(0,16).replace(/^(\d{4})-(\d\d)-(\d\d)/,(m,y,mo,d)=>`${+mo}/${+d}`)}
 function tile(m){L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);m.setMaxBounds(L.latLngBounds(KOCHI).pad(0.3))}
 function icon(type){return L.divIcon({className:'',html:`<div class="pinmk" style="background:${TYPES[type][1]}"></div>`,iconSize:[22,22],iconAnchor:[11,22],popupAnchor:[0,-20]})}
@@ -122,11 +127,17 @@ function needSave(){return S.role==='owner'&&!!S.p&&(store.get('maigoSaved')[S.p
 const OFFICE_LINE='https://lin.ee/R9r74bQ';
 
 /* ---------- 作成 ---------- */
+// IDと編集キーは送る前にこの端末で決めて覚えておく（maigoDraft）。返事が届かなくても、できたマップを取り戻せる
+function made(id,k,name){mem(id,k);store.put('maigoSaved',id,0);store.put('maigoNames',id,name);store.put('maigoDraft',id,undefined)}
+async function isMade(id,k,tries){for(let i=0;i<tries;i++){if(i)await wait(3000);try{return (await api({a:'case',id,k})).role==='owner'}catch(e){if(!e.net&&i>=1)return false}}return false}
+async function sameMap(b){try{const now=Date.now();return (await api({a:'list'})).cases.find(c=>c.name===b.name.trim()&&c.kind===b.kind&&(c.area||'')===b.area.trim()&&now-Date.parse(String(c.created).replace(' ','T')+'+09:00')<10*6e4)}catch(e){return null}}
+async function recover(){const d=store.get('maigoDraft');let n=0;for(const id of Object.keys(d)){if(Date.now()-d[id].t>7*864e5){store.put('maigoDraft',id,undefined);continue}if(await isMade(id,d[id].k,1)){made(id,d[id].k,d[id].name);n++}}
+ if(n&&$('mh'))$('mh').innerHTML=madeHere()}
 function newView(){
  clearInterval(timer);document.title='迷子さがしマップを作る｜にゃんわん通信ポータル';
  app.innerHTML=`<h1 style="font-size:clamp(24px,4vw,32px);margin:4px 0 8px">迷子さがしマップを作る</h1>
  <p class="muted" style="margin:0 0 14px">いなくなった子の専用マップを作ります。できあがったら、共有用のリンクをSNSやLINEで広めてください。高知県内の迷子さがしにお使いいただけます。</p>
- ${madeHere()}
+ <div id="mh">${madeHere()}</div>
  <form class="form card" id="nf">
   <label>名前<input name="name" required maxlength="30" placeholder="例：むぎ"></label>
   <label>種類<select name="kind"><option>猫</option><option>犬</option><option>その他</option></select></label>
@@ -140,14 +151,23 @@ function newView(){
   <p class="msg small" style="margin:0">🔑 作ったあとに「飼い主さん用リンク」が出ます。あとで情報を直すときに必要なので、その場で保存してください。</p>
   <button class="btn" id="nb">マップを作る</button>
  </form>`;
+ recover();const nid=newKey(8),nkey=newKey(12);
  const pk=L.map('pk').setView([33.56,133.53],10);tile(pk);let mk=null,pos=null;
  pk.on('click',e=>{if(!inKochi(e.latlng)){$('pkv').textContent='高知県内の場所を選んでください';return}pos=e.latlng;mk?mk.setLatLng(pos):mk=L.marker(pos,{icon:icon('escape')}).addTo(pk);$('pkv').textContent='選びました（もう一度タップで変更できます）'});
  $('nf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);$('nb').disabled=true;$('nb').textContent='作成中…';$('ne').hidden=true;
-  try{const b={a:'create',name:f.get('name'),kind:f.get('kind'),area:f.get('area'),lost:f.get('lost'),feature:f.get('feature'),contact:f.get('contact')};
-   const file=f.get('photo');if(file&&file.size)b.photo=await shrink(file);
+  const b={a:'create',id:nid,editKey:nkey,name:f.get('name'),kind:f.get('kind'),area:f.get('area'),lost:f.get('lost'),feature:f.get('feature'),contact:f.get('contact')};
+  const go=(id,k)=>{made(id,k,b.name.trim());location.hash=`${id}&k=${k}`};
+  try{const file=f.get('photo');if(file&&file.size)b.photo=await shrink(file);
    if(pos){b.lat=pos.lat;b.lng=pos.lng}
-   const r=await post(b);mem(r.id,r.editKey);store.put('maigoSaved',r.id,0);store.put('maigoNames',r.id,String(b.name||''));location.hash=`${r.id}&k=${r.editKey}`}
-  catch(err){$('ne').textContent=err.message;$('ne').hidden=false;$('nb').disabled=false;$('nb').textContent='マップを作る'}}
+   store.put('maigoDraft',nid,{k:nkey,name:b.name.trim(),t:Date.now()});
+   const r=await post(b);store.put('maigoDraft',nid,undefined);go(r.id,r.editKey)}
+  catch(err){
+   // 失敗と出ても、サーバーではできていることがある。もう一度作る前に必ず確かめる
+   $('nb').textContent='できているか確かめています…';
+   if(await isMade(nid,nkey,3)){go(nid,nkey);return}
+   const c=await sameMap(b);
+   if(c){$('ne').innerHTML=`<b>「${esc(c.name)}」のマップは、もうできているようです。</b><br>もう一度作ると二重になるので、押し直さないでください。編集用のリンクは、<a href="${OFFICE_LINE}" target="_blank" rel="noopener">公式LINE</a>で「迷子マップのリンクがほしい」とお知らせください。<br><a href="#${esc(c.id)}">できたマップを見る</a>`;$('ne').hidden=false;$('nb').textContent='マップはできています';return}
+   $('ne').textContent=err.message;$('ne').hidden=false;$('nb').disabled=false;$('nb').textContent='もう一度マップを作る'}}
 }
 
 function madeHere(){let ks={};try{ks=JSON.parse(localStorage.getItem('maigoKeys')||'{}')}catch(e){}const ids=Object.keys(ks);if(!ids.length)return '';const n=store.get('maigoNames');
@@ -157,7 +177,10 @@ function madeHere(){let ks={};try{ks=JSON.parse(localStorage.getItem('maigoKeys'
 async function caseView(p){
  clearInterval(timer);
  let fromMem=false;if(!p.k&&!p.h){const k=mem(p.id);if(k){p.k=k;fromMem=true}}
- try{S=await api({a:'case',id:p.id,k:p.k,h:p.h})}catch(e){app.innerHTML=`<div class="msg err">${esc(e.message)}</div><p><a href="./#lost">迷子情報へ戻る</a></p>`;return}
+ try{const later=S.later;S=await api({a:'case',id:p.id,k:p.k,h:p.h});S.later=later}catch(e){
+  // 作った直後に読み込めなくても、リンクの保存だけは先にできるようにする
+  if(e.net&&p.k&&store.get('maigoSaved')[p.id]===0){S={p,fromMem,role:'owner',case:{id:p.id,name:store.get('maigoNames')[p.id]||'この子'}};keepView();return}
+  app.innerHTML=`<div class="msg err">${esc(e.message)}</div>${e.net?'<p><button class="btn" id="again">もう一度読み込む</button></p>':''}<p><a href="./#lost">迷子情報へ戻る</a></p>`;const g=$('again');if(g)g.onclick=()=>caseView(p);return}
  S.p=p;S.fromMem=fromMem;S.filter=S.filter||{types:Object.keys(TYPES),days:0};
  if(S.role==='owner'){
   // リンクから開けた＝保存できている。この端末にも覚えておく（管理者キーは長さが違うので覚えない）
@@ -165,7 +188,7 @@ async function caseView(p){
   if(mem(p.id))store.put('maigoNames',p.id,S.case.name);
  }
  const fresh=needSave()&&!fromMem;S.tab=S.tab||(fresh?'owner':'map');
- if(fresh)keepView();else draw();
+ if(fresh&&!S.later)keepView();else draw();
  timer=setInterval(refresh,30000);
 }
 async function refresh(){if(document.hidden||S.adding)return;try{const n=await api({a:'case',id:S.p.id,k:S.p.k,h:S.p.h});Object.assign(S,{case:n.case,pins:n.pins,posts:n.posts,role:n.role});paintPins();paintPosts()}catch(e){}}
@@ -190,9 +213,10 @@ function keepView(){
   <button type="button" class="txtbtn" id="klater">あとで保存する</button>
  </section>`;
  scrollTo(0,0);
- $('kdone').onclick=()=>{store.put('maigoSaved',S.p.id,1);S.fromMem=false;S.gate=false;draw();scrollTo(0,0)};
- $('klater').onclick=()=>{S.gate=false;draw();scrollTo(0,0)};
+ $('kdone').onclick=()=>{store.put('maigoSaved',S.p.id,1);S.fromMem=false;leaveGate()};
+ $('klater').onclick=()=>{S.later=true;leaveGate()};
 }
+function leaveGate(){S.gate=false;scrollTo(0,0);if(S.pins)draw();else{const p=S.p;S={later:S.later};app.innerHTML='<p class="muted">読み込み中…</p>';caseView(p)}}
 function leaving(){return S.gate&&!S.tried&&needSave()}
 addEventListener('beforeunload',e=>{if(leaving()&&!S.warned){e.preventDefault();e.returnValue=''}});
 document.querySelector('.top').addEventListener('click',e=>{if(!e.target.closest('a')||!leaving()||S.warned)return;e.preventDefault();S.warned=true;$('leave').hidden=false;$('leave').scrollIntoView({block:'center'})});

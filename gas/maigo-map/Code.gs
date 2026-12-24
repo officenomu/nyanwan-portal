@@ -120,12 +120,20 @@ function createCase_(b) {
   var name = clean_(b.name, 30);
   if (!name) throw new Error('名前を入れてください');
   var kind = b.kind === '犬' ? '犬' : (b.kind === '猫' ? '猫' : 'その他');
-  var id = key_(8), now = iso_();
+  // 画面側が決めたIDと編集キーを使う。返事が届かず送り直されても、二重に作らない
+  var own = /^[a-hjkmnp-z2-9]{8}$/.test(b.id || '') && /^[a-hjkmnp-z2-9]{12}$/.test(b.editKey || '');
+  var id = own ? b.id : key_(8), now = iso_();
+  var old = own ? findCase_(id) : null;
+  if (old) {
+    if (old['編集キー'] !== b.editKey) throw new Error('もう一度「マップを作る」からやり直してください');
+    return { ok: true, id: id, editKey: b.editKey, helperKey: old['協力者キー'] };
+  }
   var photo = b.photo ? savePhoto_(b.photo, id) : '';
-  var editKey = key_(12), helperKey = key_(10);
+  var editKey = own ? b.editKey : key_(12), helperKey = key_(10);
   sheet_('cases').appendRow([id, now, name, kind, clean_(b.area, 40), clean_(b.feature, 400), clean_(b.lost, 20), photo, clean_(b.contact, 120), STATUS[0], editKey, helperKey, now, '']);
   if (b.lat != null && b.lng != null) {
-    addPinRow_(id, { type: 'escape', lat: b.lat, lng: b.lng, when: b.lost || '', note: 'ここからいなくなりました', by: '飼い主' });
+    // ピンだけ失敗しても、できたマップのリンクは必ず返す（ピンはあとから足せる）
+    try { addPinRow_(id, { type: 'escape', lat: b.lat, lng: b.lng, when: b.lost || '', note: 'ここからいなくなりました', by: '飼い主' }); } catch (e) {}
   }
   return { ok: true, id: id, editKey: editKey, helperKey: helperKey };
 }
