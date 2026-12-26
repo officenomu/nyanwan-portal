@@ -17,7 +17,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1412);--ink:light-dark(#2a211c,#f3ebe5);--mute:light-dark(#6d5f55,#b9aaa0);--gin:light-dark(#d9661f,#e57c38);--ginD:light-dark(#b24f12,#f09a5f);--pale:light-dark(#fdf0e6,#2a1f19);--line:light-dark(#ecdcd0,#3d2f27);--card:light-dark(#fff,#241c18)}
+/* 色は light-dark() を使わず、明るい画面の色→暗い画面の色の順に書く（iOS 17.4 以前でも崩れないように）。--ginB は白文字をのせる濃いオレンジ */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#2a211c;--mute:#6d5f55;--gin:#d9661f;--ginD:#b24f12;--ginB:#b85014;--pale:#fdf0e6;--line:#ecdcd0;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1412;--ink:#f3ebe5;--mute:#b9aaa0;--gin:#e57c38;--ginD:#f09a5f;--pale:#2a1f19;--line:#3d2f27;--card:#241c18}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;line-height:1.3;margin:0}
@@ -25,7 +27,7 @@ h1,h2,h3{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;line-height:1.3
 button,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gin);outline-offset:2px}
 a{color:var(--ginD)}
-.top{background:var(--gin);color:#fff}
+.top{background:var(--ginB);color:#fff}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
 .top a{color:#fff;text-decoration:none;font-weight:700;min-height:32px;display:inline-flex;align-items:center}
 .top .ttl{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(18px,3.4vw,24px)}
@@ -65,7 +67,7 @@ summary::-webkit-details-marker{display:none}
 .nt li{margin:2px 0;overflow-wrap:anywhere}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .act a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;text-decoration:none;font-size:15px}
-.act a.tel{background:var(--gin);border-color:var(--gin);color:#fff}
+.act a.tel{background:var(--ginB);border-color:var(--ginB);color:#fff}
 .dep{font-size:14px;color:var(--mute);margin:10px 0 0}
 .pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:4px 28px;margin:0;padding:0;list-style:none}
 .pts li{border-top:3px solid var(--gin);padding:10px 0 12px}

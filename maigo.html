@@ -24,7 +24,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1412);--ink:light-dark(#2a211c,#f3ebe5);--mute:light-dark(#6d5f55,#b9aaa0);--gin:light-dark(#d9661f,#e57c38);--ginD:light-dark(#b24f12,#f09a5f);--pale:light-dark(#fdf0e6,#2a1f19);--line:light-dark(#ecdcd0,#3d2f27);--card:light-dark(#fff,#241c18);--ok:light-dark(#2f7d4f,#6cc08e);--warn:light-dark(#b3261e,#f2a69f)}
+/* 色は light-dark() を使わず、明るい画面の色→暗い画面の色の順に書く（iOS 17.4 以前でも崩れないように）。--ginB は白文字をのせる濃いオレンジ */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#2a211c;--mute:#6d5f55;--gin:#d9661f;--ginD:#b24f12;--ginB:#b85014;--pale:#fdf0e6;--line:#ecdcd0;--card:#fff;--ok:#2f7d4f;--warn:#b3261e;--onwarn:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1412;--ink:#f3ebe5;--mute:#b9aaa0;--gin:#e57c38;--ginD:#f09a5f;--pale:#2a1f19;--line:#3d2f27;--card:#241c18;--ok:#6cc08e;--warn:#f2a69f;--onwarn:#2a1210}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;letter-spacing:-.01em;line-height:1.2}
@@ -32,13 +34,13 @@ h1,h2,h3{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;letter-spacing:
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:3px solid var(--gin);outline-offset:2px}
 a{color:var(--ginD)}
-.top{background:var(--gin);color:#fff}
+.top{background:var(--ginB);color:#fff}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
 .top a{color:#fff;text-decoration:none;font-weight:700}
 .top .ttl{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(20px,3.4vw,26px)}
 .top .back{font-size:14px;opacity:.95;white-space:nowrap}
 main{padding-block:18px 64px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;background:var(--gin);color:#fff;font-weight:700;padding:11px 20px;cursor:pointer;text-decoration:none;min-height:46px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;background:var(--ginB);color:#fff;font-weight:700;padding:11px 20px;cursor:pointer;text-decoration:none;min-height:46px}
 .btn.sub{background:var(--pale);color:var(--ginD);border:1px solid var(--line)}
 .btn.sm{min-height:36px;padding:6px 14px;font-size:14px}
 .btn.line{background:#06c755}
@@ -49,8 +51,8 @@ main{padding-block:18px 64px}
 .hero{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start}
 .hero img,.hero .ph{width:120px;height:120px;border-radius:14px;object-fit:cover;background:var(--pale);display:grid;place-items:center;font-size:44px}
 .hero h1{margin:0 0 4px;font-size:clamp(24px,4vw,32px)}
-.st{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--gin);color:#fff;vertical-align:middle}
-.st.found{background:var(--ok)}.st.end{background:#777}
+.st{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--ginB);color:#fff;vertical-align:middle}
+.st.found{background:#2f7d4f}.st.end{background:#707070}
 .dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:8px 0 0;font-size:15px}
 .dl dt{color:var(--mute)}.dl dd{margin:0;white-space:pre-wrap}
 @media (max-width:560px){.hero{grid-template-columns:84px 1fr}.hero img,.hero .ph{width:84px;height:84px}}
@@ -86,7 +88,7 @@ main{padding-block:18px 64px}
 .keep p{margin:0}
 .keep .btns{display:grid;gap:10px}
 .keep .btns .btn{width:100%;min-height:54px}
-.keepbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--warn);color:light-dark(#fff,#2a1210);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-weight:700}
+.keepbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--warn);color:var(--onwarn);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-weight:700}
 .keepbar .btn{background:#fff;color:#b3261e}
 .txtbtn{border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:44px;padding:6px}
 [hidden]{display:none!important}
