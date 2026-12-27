@@ -3,8 +3,8 @@
 ## 1. リポジトリにファイルを配置（これだけで動画自動生成は動きます）
 このZIPの中身（`.github/` と `scripts/`）をそのまま `officenomu/nyanwan-portal` リポジトリの直下にアップロード（コミット）してください。
 
-- この時点で GitHub の **Actions** タブ → **「里親募集スライドショー自動生成＆YouTube投稿」** → **「Run workflow」** を押すと、最新の `data.json` と `img/` から毎回スライドショー動画が自動生成され、ダウンロードできます。
-- BGMを入れたい場合は、著作権フリーの音源を `scripts/bgm.mp3` という名前で置くだけで自動的に合成されます。
+- この時点で GitHub の **Actions** タブ → **「里親募集スライドショー自動生成＆YouTube投稿」** → **「Run workflow」** を押すと、ポータルに今出ている掲載（`snapshot.json`）からスライドショー動画が自動生成され、ダウンロードできます。**YouTubeの設定が済んでいる場合は、手動実行でもYouTubeに公開で投稿されます。**
+- BGMは、使ってよい音源（mp3 / m4a / wav）を `scripts/bgm/` に置くと、ファイル名の順に週替わりで使われます。何曲でも置けます。`03-曲名.mp3` のように番号を付けてください。前後の無音と音量差は自動で整えます。
 
 ## 2. YouTube自動アップロードを有効にする（初回のみ約5〜10分）
 1. [Google Cloud Console](https://console.cloud.google.com/) でプロジェクトを作成し、**YouTube Data API v3** を有効にします。

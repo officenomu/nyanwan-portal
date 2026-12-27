@@ -15,14 +15,16 @@ import re
 import subprocess
 import tempfile
 import urllib.request
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOT_JSON = REPO_ROOT / "snapshot.json"
-BGM_PATH = REPO_ROOT / "scripts" / "bgm.mp3"  # 任意: BGMを置くと自動で合成されます
+BGM_DIR = REPO_ROOT / "scripts" / "bgm"  # ここに置いた曲を、ファイル名の順に週替わりで使う
+BGM_START = date(2026, 12, 27)  # この日曜の週を1曲目として数える
+BGM_LUFS = -14  # 曲ごとの音量差をなくすための、そろえる音量
 OUT_MP4 = REPO_ROOT / "nyanwan_adopt_slideshow.mp4"
 
 W, H = 1280, 720
@@ -209,7 +211,31 @@ def load_photo(r):
     return None
 
 
-def build_video(date_str):
+def pick_bgm(day):
+    """その週の曲を返す。曲がなければ None。"""
+    songs = sorted(p for p in BGM_DIR.glob("*") if p.suffix.lower() in (".mp3", ".m4a", ".wav"))
+    if not songs:
+        return None
+    return songs[(day - BGM_START).days // 7 % len(songs)]
+
+
+def prepare_bgm(src, dest):
+    """前後の無音を切り、音量をそろえた WAV を作る（繰り返しのつなぎ目で音が途切れないように）。"""
+    log = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-nostats", "-i", str(src), "-vn", "-af", "ebur128", "-f", "null", "-"],
+        check=True, capture_output=True, text=True,
+    ).stderr
+    loudness = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", log)[-1])
+    trim = "silenceremove=start_periods=1:start_threshold=-50dB"
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-i", str(src), "-vn", "-af",
+         f"{trim},areverse,{trim},areverse,volume={BGM_LUFS - loudness:.2f}dB,alimiter=limit=0.95:level=false",
+         "-ar", "44100", "-ac", "2", str(dest)],
+        check=True,
+    )
+
+
+def build_video(date_str, bgm=None):
     data = json.loads(SNAPSHOT_JSON.read_text(encoding="utf-8"))["base"]
     is_done = lambda r: bool(re.search(r"決定|決まり|卒業", r.get("st") or ""))
     active = [r for r in data if r.get("t") == "adopt" and not r.get("hide") and not is_done(r)]
@@ -253,8 +279,12 @@ def build_video(date_str):
             f.write(f"file '{slides[-1][0]}'\n")
 
         cmd = ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt)]
-        if BGM_PATH.exists():
-            cmd += ["-stream_loop", "-1", "-i", str(BGM_PATH), "-shortest", "-c:a", "aac", "-b:a", "128k"]
+        if bgm:
+            bgm_wav = tmp_dir / "bgm.wav"
+            prepare_bgm(bgm, bgm_wav)
+            fade_at = sum(dur for _, dur in slides) - 3
+            cmd += ["-stream_loop", "-1", "-i", str(bgm_wav), "-shortest",
+                    "-af", f"afade=t=out:st={fade_at}:d=3", "-c:a", "aac", "-b:a", "128k"]
         cmd += [
             "-vf", "fps=24,format=yuv420p",
             "-c:v", "libx264", "-preset", "fast", "-crf", "23",
@@ -313,8 +343,11 @@ def upload_to_youtube(count, date_str):
 
 def main():
     jst = timezone(timedelta(hours=9))
-    date_str = datetime.now(jst).strftime("%Y年%m月%d日")
-    count = build_video(date_str)
+    now = datetime.now(jst)
+    date_str = now.strftime("%Y年%m月%d日")
+    bgm = pick_bgm(now.date())
+    print(f"BGM: {bgm.name if bgm else 'なし'}")
+    count = build_video(date_str, bgm)
     print(f"動画生成完了: {OUT_MP4} ({count}頭)")
     upload_to_youtube(count, date_str)
 
