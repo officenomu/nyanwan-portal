@@ -117,10 +117,12 @@
 
 ## お役立ちガイド（`#guide`）
 
-- `#guide-adopt`（初めて里親を考えている方へ）、`#guide-lost`（迷子になったとき・保護したとき）、`#guide-cat`（猫が苦手な方へ 猫対策）の3ページと、その一覧 `#guide`
-- 文章は `index.html` の `#guide-view` の中に直接書いてある。見出し（h3）を足すと、ページ上の目次にも自動で出る
+- `guide-adopt.html`（初めて里親を考えている方へ）、`guide-lost.html`（迷子になったとき・保護したとき）、`guide-cat.html`（猫が苦手な方へ 猫対策）の3ページと、その一覧 `#guide`（index.html）
+- 検索で1ページずつ見つかるように、2026-12-27に別ファイルへ分けた。前のURL（`#guide-lost` など）は index.html の先頭で新しいページへ送る
+- 文章は各ファイルに直接書いてある。見出し（h2）を足したら `id` を付け、ページ上の目次（`.gtoc`）にもリンクを足す。見た目は `guide/guide.css` で3ページ共通
+- ページの下のリンク（フッター）は index.html と同じ内容を各ファイルに書いてある。変えるときは4か所とも直す
 - 囲みは `class="gbox"`（オレンジ）と `class="gbox warn"`（黄色・注意）
-- バナーは `guide/`（元の名前＝横1600px、`-800`＝スマホ・一覧用）
+- バナーは `guide/`（元の名前＝横1600px、`-800`＝スマホ・一覧用、`-ogp.jpg`＝SNSでシェアしたときの画像）
 - 「こうち動物愛護センター（仮称）」は令和9年度秋ごろ開所予定。開所したら「小動物管理センター（中央・中村）」の表記とリンクを見直す
 
 ## アクセス計測（analytics.js）
@@ -134,5 +136,6 @@
 
 ## 検索対策
 
-- `sitemap.xml` に載せるのは index・hojo・maigo の3ページ（`#` 付きの画面は、検索では別ページとして扱われない）。ページを増やしたら足す
+- `sitemap.xml` に載せるのは index・hojo・maigo・guide-adopt・guide-lost・guide-cat の6ページ（`#` 付きの画面は、検索では別ページとして扱われない）。ページを増やしたら足す
 - `robots.txt` は `https://officenomu.github.io/robots.txt` の位置でないと効かないので、このリポジトリには置いていない（なくても検索には載る）
+- アイコンは `favicon.svg`・`favicon.ico`・`icon-192.png`・`apple-touch-icon.png`（iPhoneのホーム画面用）。ページを増やしたら `<head>` の `rel="icon"` などの行も入れる

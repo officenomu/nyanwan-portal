@@ -1,4 +1,4 @@
-// アクセス計測（Googleアナリティクス4）。index.html・maigo.html・hojo.html で共通。
+// アクセス計測（Googleアナリティクス4）。index・maigo・hojo・guide-* の各ページで共通。
 // ID が空のあいだは何もしない。使い方は README の「アクセス計測」。
 (() => {
   const ID = 'G-CDP26M9DD0'; // 測定ID（G- で始まる文字）
@@ -17,8 +17,11 @@
   const firstTitle = document.title;
   const VIEWS = {
     top: 'トップ', adopt: '里親募集', lost: '迷子情報', events: '譲渡会・イベント', orgs: '団体一覧', support: '応援する',
-    guide: 'お役立ちガイド', 'guide-adopt': '初めて里親を考えている方へ', 'guide-lost': '迷子になったとき・保護したとき', 'guide-cat': '猫が苦手な方へ 猫対策',
+    guide: 'お役立ちガイド',
     paper: '冊子にゃんわん通信', sponsors: '協賛企業', ad: '広告掲載のご案内', law: '特定商取引法に基づく表記',
+  };
+  const GUIDES = {
+    'guide-adopt': '初めて里親を考えている方へ', 'guide-lost': '迷子になったとき・保護したとき', 'guide-cat': '猫が苦手な方へ 猫対策',
   };
 
   // 今の画面を {path, title} で返す。数えない画面は null。
@@ -27,12 +30,14 @@
   function screen() {
     const hash = location.hash.slice(1);
     if (file === 'hojo') return { path: 'hojo', title: '避妊去勢の補助金' };
+    if (GUIDES[file]) return { path: file, title: GUIDES[file] };
     if (file === 'maigo') {
       const id = hash.split('&')[0];
       if (!id || id === 'new') return { path: 'maigo/new', title: '迷子マップを作る' };
       return /^[\w-]{1,40}$/.test(id) ? { path: 'maigo/' + id, title: '迷子マップ', wait: true } : null;
     }
     if (file !== 'index' || /^(edit=|__)/.test(hash)) return null;
+    if (GUIDES[hash]) return null; // 前のURL。別ページへ送られ、そちらで数える
     if (/^news(-|$)/.test(hash)) return { path: 'news', title: 'お知らせ' };
     if (/^g-[\w-]+$/.test(hash)) return { path: 'org/' + hash.slice(2), title: '団体', wait: true };
     if (hash.startsWith('a=')) {

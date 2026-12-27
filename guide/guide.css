@@ -1,0 +1,42 @@
+/* お役立ちガイドの3ページ（guide-adopt.html・guide-lost.html・guide-cat.html）共通の見た目 */
+/* 色は light-dark() を使わず、明るい画面の色→暗い画面の色の順に書く（iOS 17.4 以前でも崩れないように）。--ginB は白文字をのせる濃いオレンジ */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#2a211c;--mute:#6d5f55;--gin:#d9661f;--ginD:#b24f12;--ginB:#b85014;--pale:#fdf0e6;--line:#ecdcd0;--card:#fff;--ok:#2f7d4f;--red:#b3261e;--blue:#2c5aa0;--warnbg:#fff3c9;--warnln:#ecd27c}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1412;--ink:#f3ebe5;--mute:#b9aaa0;--gin:#e57c38;--ginD:#f09a5f;--pale:#2a1f19;--line:#3d2f27;--card:#241c18;--ok:#6cc08e;--red:#ff9a8f;--blue:#9dbdf0;--warnbg:#3a3013;--warnln:#6b5a22}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+:focus-visible{outline:3px solid var(--gin);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.top{background:var(--ginB);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.top a{color:#fff;text-decoration:none;font-weight:700;min-height:32px;display:inline-flex;align-items:center}
+.top .ttl{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(18px,3.4vw,24px)}
+.top .back{font-size:14px;white-space:nowrap}
+h1{font-size:clamp(25px,4.4vw,36px);line-height:1.25;margin:0 0 10px;word-break:keep-all;overflow-wrap:anywhere}
+.gtx .gcrumb{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.gban{display:block;width:100%;height:auto;max-height:460px;object-fit:cover;background:var(--pale)}
+.gtx{max-width:800px;margin:0 auto;padding:24px max(4vw,16px) 64px;line-height:1.85}
+.gtx p{margin:0 0 14px}
+.gtx h2{margin:40px 0 12px;padding-left:12px;border-left:6px solid var(--gin);font-size:clamp(20px,3vw,24px);line-height:1.4;scroll-margin-top:16px}
+.gtx h3{margin:24px 0 4px;font-size:18px;color:var(--ginD)}
+.gtx ul,.gtx ol{margin:0 0 14px;padding-left:1.5em}
+.gtx li{margin-bottom:8px}.gtx li::marker{color:var(--ginD);font-weight:700}
+.gtx li>p{margin:2px 0 0}.gtx li>ul{margin:4px 0 0}
+.gtx a:not(.gline){color:var(--ginD);font-weight:700}
+.gbox{background:var(--pale);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 16px!important}
+.gbox.warn{background:var(--warnbg);border-color:var(--warnln)}
+.gbox p:last-child,.gbox ul:last-child{margin-bottom:0}
+.gline{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border-radius:999px;background:#06c755;color:#fff;font-weight:700;text-decoration:none}
+.gtoc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.gtoc a{display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ginD);font-size:14px;font-weight:700;border-radius:999px;min-height:44px;padding:6px 14px}
+.gnext{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+.gnext a{display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none}
+footer{background:var(--ink);color:var(--bg);padding:32px 0 40px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+footer h2{margin:0 0 4px;font-size:22px}
+footer p{margin:0;opacity:.85;font-size:15px}
+footer a.btn{background:var(--ginB);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;min-height:46px;padding:0 20px;display:inline-flex;align-items:center;white-space:nowrap}
+@media(max-width:600px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+.fsns{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.fsns span{font-size:14px;opacity:.9;flex-basis:100%}.fsns a{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;font-weight:700;font-size:15px}
+.flinks{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px}.flinks a{color:inherit;font-size:14px;opacity:.85}
