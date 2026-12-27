@@ -46,6 +46,44 @@ def codes():
     return found
 
 
+def attr(tag, name):
+    m = re.search(rf'\b{name}="([^"]+)"', tag)
+    return html.unescape(m.group(1)) if m else None
+
+
+def embed_image(page):
+    """埋め込みページから投稿の画像URLを探す。なければ None。"""
+    for tag in re.findall(r'<img\b[^>]*>', page):
+        if 'EmbeddedMediaImage' in tag:
+            return attr(tag, 'src')
+    return None
+
+
+def og_image(page):
+    """投稿ページの og:image（リールは表紙画像）を探す。なければ None。"""
+    for tag in re.findall(r'<meta\b[^>]*>', page):
+        if attr(tag, 'property') == 'og:image':
+            src = attr(tag, 'content') or ''
+            # 投稿が見られないときはInstagramのロゴ（static.…）になるので、投稿の画像だけを使う
+            if re.match(r'https://scontent[\w.-]*\.cdninstagram\.com/', src):
+                return src
+    return None
+
+
+def find_image(code):
+    """まず埋め込みページを見る。リールなど画像が入っていないものは、投稿ページの og:image を使う。"""
+    for path, pick in ((f'p/{code}/embed/', embed_image), (f'reel/{code}/', og_image)):
+        try:
+            src = pick(get(f'https://www.instagram.com/{path}').decode('utf8', 'replace'))
+        except Exception as e:
+            print('取得できない', path, e)
+            continue
+        if src:
+            return src
+        time.sleep(1)
+    return None
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     new = 0
@@ -54,19 +92,11 @@ def main():
         if dest.exists():
             continue
         try:
-            page = get(f'https://www.instagram.com/p/{code}/embed/').decode('utf8', 'replace')
-            m = re.search(r'class="EmbeddedMediaImage"[^>]*?src="([^"]+)"', page) or \
-                re.search(r'<img[^>]+class="EmbeddedMediaImage"[^>]*>', page)
-            src = None
-            if m and m.lastindex:
-                src = m.group(1)
-            if not src:
-                m2 = re.search(r'EmbeddedMediaImage"[^>]*src="([^"]+)"', page)
-                src = m2.group(1) if m2 else None
+            src = find_image(code)
             if not src:
                 print('画像なし', code)
                 continue
-            data = get(html.unescape(src))
+            data = get(src)
             if len(data) < 2000:
                 print('画像が小さすぎる', code)
                 continue
