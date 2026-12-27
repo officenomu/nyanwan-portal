@@ -6,6 +6,7 @@
 
 import json
 import os
+import random
 import re
 import subprocess
 import tempfile
@@ -192,6 +193,9 @@ def build_video(date_str):
 
     if not items:
         raise RuntimeError("里親募集中の画像が見つかりませんでした。")
+
+    # 後ろの子も見てもらえるように、投稿ごとに順番を変える
+    random.shuffle(items)
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
