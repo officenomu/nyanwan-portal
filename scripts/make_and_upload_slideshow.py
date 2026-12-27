@@ -23,7 +23,7 @@ from PIL import Image, ImageDraw, ImageFont
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOT_JSON = REPO_ROOT / "snapshot.json"
 BGM_DIR = REPO_ROOT / "scripts" / "bgm"  # ここに置いた曲を、ファイル名の順に週替わりで使う
-BGM_START = date(2026, 12, 27)  # この日曜の週を1曲目として数える
+BGM_START = date(2027, 1, 3)  # この日曜の週を1曲目として数える
 BGM_LUFS = -14  # 曲ごとの音量差をなくすための、そろえる音量
 OUT_MP4 = REPO_ROOT / "nyanwan_adopt_slideshow.mp4"
 
