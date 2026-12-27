@@ -665,11 +665,16 @@ const igCode=u=>((u||'').match(/instagram\.com\/(?:[\w.]+\/)?(p|reel)\/([\w-]+)/
 function picsOf(r){if(Array.isArray(r.pics)&&r.pics.length)return r.pics.filter(okPic);const c=igCode(r.url)[2];return [r.img?`img/${r.img}.jpg`:(c&&/^[\w-]+$/.test(c)?`thumbs/${c}.jpg`:''),...(r.imgs||[]).map(x=>`img/${x}.jpg`)].filter(Boolean)}
 function photo(r){if(Array.isArray(r.pics)&&r.pics.length){const s=picsOf(r)[0];if(s)return `${PAW}<img class="thumb" src="${esc(s)}" alt="${esc(r.name)}の写真" loading="lazy" onerror="this.remove()">`}const c=igCode(r.url)[2];if(!r.img&&c&&/^[\w-]+$/.test(c))return `${PAW}<img class="thumb" src="thumbs/${c}.jpg" alt="${esc(r.name)}の写真" loading="lazy" onerror="this.remove()"><span class="igmark">Instagram</span>`;return r.img?`<img src="img/${esc(r.img)}.jpg" alt="${esc(r.name)}の写真" loading="lazy">`:PAW}
 function evDate(r){const m=String(r.date||'').match(/(\d{4})[-\/.年](\d{1,2})[-\/.月](\d{1,2})/);if(!m)return '<div class="dt"><b>未定</b></div>';const w='日月火水木金土'[new Date(+m[1],m[2]-1,+m[3]).getDay()];return `<div class="dt"><span>${+m[2]}月</span><b>${+m[3]}</b><span class="w${w==='日'?' su':w==='土'?' sa':''}">${w}</span></div>`}
-function card(r,i){
+// カードから開く掲載は、番号ではなく描いたときの掲載そのもので覚える。
+// 番号（all() の何番目か）だと、控えから最新に差し替わったときにずれて、違う子が開いてしまう
+const DRAWN=new WeakMap();
+const drawn=(el,sel,rs)=>el.querySelectorAll(sel).forEach((x,k)=>DRAWN.set(x,rs[k]));
+const drawCards=(el,hits)=>{el.innerHTML=hits.map(([r])=>card(r)).join('');drawn(el,'.card',hits.map(h=>h[0]))};
+function card(r){
  if(r.t==='events'){const m=r.place?`<span class="evd">${esc(span(r)||'')}・</span>${endOf(r)?`${+r.end.slice(5,7)}/${+r.end.slice(8)}まで・`:''}${esc(r.place)}`:esc(span(r)||'')||'&nbsp;';
-  return `<button class="card ev" data-i="${i}">${evDate(r)}<div class="ph">${photo(r)}${r.st?`<span class="st${isDone(r)?' ok':''}">${esc(r.st)}</span>`:''}</div><div class="b"><h3>${esc(r.name||'（名前なし）')}</h3><div class="meta">${m}</div><div class="tags">${r.sp?`<span class="tag">${esc(r.sp)}</span>`:''}${r.area?`<span class="tag">${esc(r.area)}</span>`:''}${isNew(r)?'<span class="tag new">新着</span>':''}</div>${!org&&r.org?`<div class="otag">${esc(r.org)}</div>`:''}</div></button>`}
+  return `<button class="card ev">${evDate(r)}<div class="ph">${photo(r)}${r.st?`<span class="st${isDone(r)?' ok':''}">${esc(r.st)}</span>`:''}</div><div class="b"><h3>${esc(r.name||'（名前なし）')}</h3><div class="meta">${m}</div><div class="tags">${r.sp?`<span class="tag">${esc(r.sp)}</span>`:''}${r.area?`<span class="tag">${esc(r.area)}</span>`:''}${isNew(r)?'<span class="tag new">新着</span>':''}</div>${!org&&r.org?`<div class="otag">${esc(r.org)}</div>`:''}</div></button>`}
  const sub=r.t==='events'?[r.date,r.place].filter(Boolean).join('・'):r.t==='lost'?[r.place,r.date].filter(Boolean).join('・'):[r.sex,r.age].filter(Boolean).join('・');
- return `<button class="card" data-i="${i}"><div class="ph">${photo(r)}${r.st?`<span class="st${isDone(r)?' ok':''}">${esc(r.st)}</span>`:''}</div><div class="b"><h3>${esc(r.name||'（名前なし）')}</h3><div class="meta">${esc(sub)||'&nbsp;'}</div><div class="tags">${r.sp?`<span class="tag">${esc(r.sp)}</span>`:'<span class="tag none">種類 未設定</span>'}${r.area?`<span class="tag">${esc(r.area)}</span>`:'<span class="tag none">地域 未設定</span>'}${isNew(r)?'<span class="tag new">新着</span>':''}</div>${!org&&r.org?`<div class="otag">${esc(r.org)}</div>`:''}${dayLine(r)?`<div class="day">${dayLine(r)}</div>`:''}</div></button>`}
+ return `<button class="card"><div class="ph">${photo(r)}${r.st?`<span class="st${isDone(r)?' ok':''}">${esc(r.st)}</span>`:''}</div><div class="b"><h3>${esc(r.name||'（名前なし）')}</h3><div class="meta">${esc(sub)||'&nbsp;'}</div><div class="tags">${r.sp?`<span class="tag">${esc(r.sp)}</span>`:'<span class="tag none">種類 未設定</span>'}${r.area?`<span class="tag">${esc(r.area)}</span>`:'<span class="tag none">地域 未設定</span>'}${isNew(r)?'<span class="tag new">新着</span>':''}</div>${!org&&r.org?`<div class="otag">${esc(r.org)}</div>`:''}${dayLine(r)?`<div class="day">${dayLine(r)}</div>`:''}</div></button>`}
 const waitBox=()=>DATA==='fail'?'<div class="empty" style="grid-column:1/-1"><h3>掲載情報を読み込めませんでした</h3><p>電波のよいところで、もう一度お試しください。</p><button class="btn" type="button" data-reload="1">もう一度読み込む</button></div>':'<div class="empty" style="grid-column:1/-1">掲載情報を読み込んでいます…</div>';
 // 里親募集・迷子の並び順（決まった子は後ろ、新しく載った順）。[掲載, 番号] の組を比べる
 const byNew=(a,b)=>(isDone(a[0])-isDone(b[0]))||String(b[0].added||'').localeCompare(String(a[0].added||''))||(a[0].added?b[1]-a[1]:a[1]-b[1]);
@@ -692,7 +697,8 @@ function home(){
  document.querySelector('.tabs').scrollLeft=0;
  ['list-view','bar','org-head','edit-view'].forEach(id=>$(id).style.display='none');
  ['maigo-top','home-nav','home-new'].forEach(id=>$(id).style.display='');newsBox();homeLost();mgLoad();
- $('home-grid').innerHTML=DATA==='wait'||DATA==='fail'?waitBox():all().map((r,i)=>[r,i]).filter(([r])=>r.t==='adopt'&&live(r)&&!isDone(r)).sort(byNew).slice(0,HOME_NEW).map(([r,i])=>card(r,i)).join('');
+ if(DATA==='wait'||DATA==='fail')$('home-grid').innerHTML=waitBox();
+ else drawCards($('home-grid'),all().map((r,i)=>[r,i]).filter(([r])=>r.t==='adopt'&&live(r)&&!isDone(r)).sort(byNew).slice(0,HOME_NEW));
  window.scrollTo(0,0)}
 function render(){
  if(DATA==='wait'||DATA==='fail'){$('count').textContent='';$('grid').innerHTML=waitBox();return}
@@ -706,7 +712,7 @@ function render(){
  else hits.sort(byNew);
  const name=(org?org+'の':'')+{adopt:'里親募集',lost:'迷子情報',events:'イベント'}[kind];
  $('count').innerHTML=`${esc(name)} <strong>${hits.length}</strong> 件`;
- $('grid').innerHTML=hits.map(([r,i])=>card(r,i)).join('');
+ drawCards($('grid'),hits);
  if(!hits.length)$('grid').innerHTML=`<div class="empty" style="grid-column:1/-1"><h3>${kind==='events'&&!list.some(r=>r.t==='events'&&(!org||r.org===org))?'イベントはまだありません':'条件に合う情報がありません'}</h3>${kind==='events'?'譲渡会などの予定が入ると、ここに並びます。終わったイベントは自動で消えます。':'条件をゆるめるか、キーワードを変えてみてください。'}</div>`;
  $('srcnote').style.display=kind==='adopt'?'':'none'}
 // お役立ちガイドの一覧（#guide）。各ページは guide-adopt.html などの別ファイル
@@ -745,8 +751,8 @@ function setView(v){
  if(GLINK[view]){$('guide-link').innerHTML=GLINK[view];$('guide-link').style.display=''}
  if(!imp)render();window.scrollTo(0,0)}
 function bigPhoto(r){if(Array.isArray(r.pics)&&r.pics.length){const s=picsOf(r)[0];if(s)return `<img src="${esc(s)}" alt="${esc(r.name)}の写真">`}const c=igCode(r.url)[2];const src=r.img?`img/${esc(r.img)}.jpg`:(c&&/^[\w-]+$/.test(c)?`thumbs/${c}.jpg`:'');const paw=`<div class="mpaw"${src?' hidden':''}>${PAW}</div>`;return src?`<img src="${src}" alt="${esc(r.name)}の写真" onerror="this.hidden=true;this.nextElementSibling.hidden=false">${paw}`:paw}
-function open(i){
- const r=all()[i];if(!r)return;
+function open(r){
+ if(!r)return;
  const rows=[['種類',r.sp],['性別',r.sex],['年齢',r.age],['地域',r.area],['場所',r.place],[r.t==='adopt'?'情報の日付':r.t==='events'?'開催日':'日付',span(r)],...dayRows(r)].filter(x=>x[1]);
  const ig=!!igCode(r.url)[2];
  $('box').innerHTML=`<div class="hd">${r.st?`<span class="tag">${esc(r.st)}</span>`:''}<h3 id="dn">${esc(r.name||'（名前なし）')}</h3><button class="x" id="x" aria-label="閉じる">×</button></div><div class="mph">${bigPhoto(r)}</div><div class="b">${r.org?`<a class="lnk" href="#${slug(r.org)}" data-close="1">${esc(r.org)}のページへ</a>`:''}${rows.map(x=>`<div><span class="meta">${esc(x[0])}</span>　${esc(x[1])}${mapA(r,x[0])}</div>`).join('')}${r.txt?`<p style="margin:4px 0">${esc(r.txt)}</p>`:''}<a class="lnk big" href="#a=${esc(rid(r))}${org?'&o=1':''}" data-close="1">詳しい情報を見る →</a>${ig?`<a class="lnk" href="${esc(r.url)}" target="_blank" rel="noopener">Instagramの投稿も見る →</a>`:''}<p class="meta" style="margin:0">お問い合わせは掲載元の団体・保護主さんへ直接どうぞ。</p></div>`;
@@ -787,7 +793,7 @@ document.addEventListener('click',async e=>{const p=e.target.closest('[data-pic]
 const close=()=>{$('dlg').classList.remove('on');document.documentElement.classList.remove('lock')};
 
 document.addEventListener('click',e=>{
- const c=e.target.closest('.card');if(c){open(+c.dataset.i);return}
+ const c=e.target.closest('.card');if(c){open(DRAWN.get(c));return}
  if(e.target.id==='x'||e.target.id==='dlg'||e.target.dataset.close)close();
  const sb=e.target.closest('.sub button');if(sb){sub=sb.dataset.s;render();return}
  const s=e.target.closest('#sp button');if(s){f.sp=s.dataset.v;document.querySelectorAll('#sp button').forEach(b=>b.setAttribute('aria-pressed',b===s));render()}
@@ -859,7 +865,7 @@ const TLAB={adopt:'里親募集',lost:'迷子',events:'イベント'};
 const STS={adopt:['保護中','譲渡決定'],lost:['探しています','保護しています','解決しました'],events:['']};
 function edList(){
  const items=all().filter(r=>r.org===ED.org&&live(r));
- $('ed-list').innerHTML=items.length?items.map(r=>{const i=all().indexOf(r);return `<div class="erow"><div class="th">${PAW}${smallImg(r)}</div><div><b>${esc(r.name||'（名前なし）')}</b><span class="meta">${esc(TLAB[r.t]||'')}${r.st?'・'+esc(r.st):''}${r.date?'・'+esc(r.date):''}${r.area?'・'+esc(r.area):''}${dayLine(r)?'・'+dayLine(r):''}</span></div><button class="btn" data-edit="${i}">修正する</button></div>`}).join(''):'<p class="meta">まだ掲載がありません。上のボタンから追加できます。</p>'}
+ $('ed-list').innerHTML=items.length?items.map(r=>`<div class="erow"><div class="th">${PAW}${smallImg(r)}</div><div><b>${esc(r.name||'（名前なし）')}</b><span class="meta">${esc(TLAB[r.t]||'')}${r.st?'・'+esc(r.st):''}${r.date?'・'+esc(r.date):''}${r.area?'・'+esc(r.area):''}${dayLine(r)?'・'+dayLine(r):''}</span></div><button class="btn" data-edit="1">修正する</button></div>`).join(''):'<p class="meta">まだ掲載がありません。上のボタンから追加できます。</p>';drawn($('ed-list'),'[data-edit]',items)}
 function smallImg(r){if(Array.isArray(r.pics)&&r.pics.length){const s=picsOf(r)[0];if(s)return `<img src="${esc(s)}" alt="" loading="lazy" onerror="this.remove()">`}const c=igCode(r.url)[2];const s=r.img?`img/${esc(r.img)}.jpg`:(c&&/^[\w-]+$/.test(c)?`thumbs/${c}.jpg`:'');return s?`<img src="${s}" alt="" loading="lazy" onerror="this.remove()">`:''}
 function edForm(r,t){
  const isNew=!r;r=r||{t,name:'',sp:'',sex:'',age:'',area:'',place:'',date:'',txt:'',url:'',st:STS[t][0]};t=r.t;
@@ -894,10 +900,10 @@ function edDupShow(scroll){
  <div class="acts"><button class="btn" type="button" data-dupboth="1">上書きせず、両方載せる</button><button class="btn sub" type="button" data-dupback="1">入力に戻る</button></div></div>`;
  else{const n=$('f-name').value.trim(),a=$('f-area').value,sug=a&&!/[（(]/.test(n)?`${n}（${a}）`:'';
  box.innerHTML=`<div class="dup"><b>「${esc(n)}」という名前の子が、すでに掲載されています</b>
- ${L.map(r=>row(r,`<button class="btn sub" type="button" data-edit="${all().indexOf(r)}">この子を修正する</button>`)).join('')}
+ ${L.map(r=>row(r,`<button class="btn sub" type="button" data-edit="1">この子を修正する</button>`)).join('')}
  <p><strong>別の子のとき：</strong>見分けられるように、名前のうしろに（○○市）などの情報を付けてください。例：${esc(sug||n.replace(/[（(].*$/,'')+'（香南市）')}、${esc(n.replace(/[（(].*$/,''))}（白・オス）</p>
  <p><strong>同じ子のとき：</strong>「この子を修正する」から直してください（いま入力した内容は消えます）。</p>
- <div class="acts">${sug&&!edDups(sug).length?`<button class="btn" type="button" data-dupname="${esc(sug)}">名前を「${esc(sug)}」にする</button>`:''}<button class="btn sub" type="button" data-dupback="1">自分で名前を直す</button></div></div>`}
+ <div class="acts">${sug&&!edDups(sug).length?`<button class="btn" type="button" data-dupname="${esc(sug)}">名前を「${esc(sug)}」にする</button>`:''}<button class="btn sub" type="button" data-dupback="1">自分で名前を直す</button></div></div>`;drawn(box,'[data-edit]',L)}
  if(scroll)box.scrollIntoView({behavior:'smooth',block:'center'});return true}
 document.addEventListener('click',e=>{
  const o=e.target.closest('[data-dupover]');if(o){edSend(false,{over:o.dataset.dupover});return}
@@ -973,7 +979,7 @@ function edOpen(v){
  if(!org){$('ed-list').innerHTML='<p class="meta">リンクが正しいか、にゃんわん通信までお問い合わせください。</p>';return}
  $('ed-form').innerHTML='';$('ed-msg').textContent='';edList()}
 document.addEventListener('click',e=>{
- const ed=e.target.closest('[data-edit]');if(ed){edForm(all()[+ed.dataset.edit]);return}
+ const ed=e.target.closest('[data-edit]');if(ed){edForm(DRAWN.get(ed));return}
  const ad=e.target.closest('[data-add]');if(ad){edForm(null,ad.dataset.add);return}
  if(e.target.closest('[data-orgedit]')){edOrgForm();return}
  if(e.target.closest('[data-cancel]')){$('ed-form').innerHTML='';return}
