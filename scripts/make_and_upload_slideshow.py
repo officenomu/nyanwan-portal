@@ -1,23 +1,27 @@
 #!/usr/bin/env python3
 """
-にゃんわん通信ポータル (nyanwan-portal) の里親募集データ (data.json + img/) から
+にゃんわん通信ポータル (nyanwan-portal) の里親募集データから
 スライドショー動画 (MP4) を自動生成し、YouTube Data API v3 でアップロードするスクリプト。
+
+掲載データは snapshot.json（ポータルに今出ている掲載の控え。scripts/make_share_pages.py が
+20分ごとに作る）を使う。data.json だけだと、Googleの表から入った子が抜けてしまう。
 """
 
+import io
 import json
 import os
 import random
 import re
 import subprocess
 import tempfile
+import urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DATA_JSON = REPO_ROOT / "data.json"
-IMG_DIR = REPO_ROOT / "img"
+SNAPSHOT_JSON = REPO_ROOT / "snapshot.json"
 BGM_PATH = REPO_ROOT / "scripts" / "bgm.mp3"  # 任意: BGMを置くと自動で合成されます
 OUT_MP4 = REPO_ROOT / "nyanwan_adopt_slideshow.mp4"
 
@@ -177,19 +181,46 @@ def make_animal_slide(r, photo_im, idx, total):
     return img
 
 
+def photo_sources(r):
+    """掲載写真の候補を、ポータル（index.html の picsOf）と同じ優先順で返す。"""
+    if r.get("pics"):
+        return r["pics"]
+    out = []
+    code = re.search(r"instagram\.com/(?:[\w.]+/)?(?:p|reel)/([\w-]+)", r.get("url") or "")
+    if r.get("img"):
+        out.append(f"img/{r['img']}.jpg")
+    elif code:
+        out.append(f"thumbs/{code.group(1)}.jpg")
+    return out + [f"img/{x}.jpg" for x in r.get("imgs") or []]
+
+
+def load_photo(r):
+    """最初に読み込めた写真を返す。1枚もなければ None。"""
+    for src in photo_sources(r):
+        try:
+            if re.fullmatch(r"(img|thumbs)/[\w-]+\.jpg", src):
+                return Image.open(REPO_ROOT / src).convert("RGB")
+            if re.fullmatch(r"https://lh3\.googleusercontent\.com/d/[\w-]+(=w\d+)?", src):
+                url = re.sub(r"=w\d+$", "", src) + "=w1200"
+                with urllib.request.urlopen(url, timeout=30) as res:
+                    return Image.open(io.BytesIO(res.read())).convert("RGB")
+        except Exception as e:
+            print(f"写真を読み込めません: {r.get('name')} {src} ({e})")
+    return None
+
+
 def build_video(date_str):
-    data = json.loads(DATA_JSON.read_text(encoding="utf-8"))
+    data = json.loads(SNAPSHOT_JSON.read_text(encoding="utf-8"))["base"]
     is_done = lambda r: bool(re.search(r"決定|決まり|卒業", r.get("st") or ""))
     active = [r for r in data if r.get("t") == "adopt" and not r.get("hide") and not is_done(r)]
 
     items = []
     for r in active:
-        img_id = r.get("img")
-        if not img_id:
-            continue
-        p = IMG_DIR / f"{img_id}.jpg"
-        if p.exists():
-            items.append((r, Image.open(p).convert("RGB")))
+        im = load_photo(r)
+        if im:
+            items.append((r, im))
+        else:
+            print(f"写真がないため動画に入れません: {r.get('org')} {r.get('name')}")
 
     if not items:
         raise RuntimeError("里親募集中の画像が見つかりませんでした。")
