@@ -1,12 +1,12 @@
 /**
  * にゃんわん通信ポータル 迷子のさがし方Q&A：AIの中継（Google Apps Script）
  *
- * ページ（maigo-qa.html）から質問を受け取り、Gemini に聞いて答えを返す。Geminiの鍵をページに書かないための中継。
+ * ページ（maigo-qa.html）から質問を受け取り、Claude に聞いて答えを返す。Claudeの鍵をページに書かないための中継。
  * 「ウェブアプリ」として公開する（実行ユーザー: 自分 / アクセス: 全員）。
  *
  * スクリプトプロパティ
- *   GEMINI_KEY : Google AI Studio で作った鍵（必須）。コードやリポジトリには書かない
- *   MODELS     : 使うモデル。カンマ区切りで、前から順に試す（省略可）
+ *   CLAUDE_KEY : Claude Console（platform.claude.com）で作った鍵（必須）。コードやリポジトリには書かない
+ *   MODEL      : 使うモデル（省略時は下の MODEL）。答えの質を上げたいときは claude-sonnet-5-6 など。料金も上がる
  *   DAY_LIMIT  : 1日に答える回数の上限（省略時 300）
  *
  * AIに渡す資料は、ポータルの guide/maigo-qa.json。直して公開すると、1時間以内にAIの答えにも反映される。
@@ -14,7 +14,7 @@
  */
 
 var QA_URL = 'https://officenomu.github.io/nyanwan-portal/guide/maigo-qa.json';
-var MODELS = 'gemini-3.5-flash-lite,gemini-3.1-flash-lite';
+var MODEL = 'claude-haiku-5-5'; // いちばん安いモデル。1,000問で約160円の見込み（2026年12月）
 var MINUTE_LIMIT = 10;
 // 選べる項目。ページ側の選択肢と同じにする
 var COND = {
@@ -63,47 +63,46 @@ function prompt_(c, qa) {
     qa.faq.map(function (f) { return '・' + f.q + ' ' + f.a; }).join('\n')].join('\n');
 }
 
-function ask_(system, contents) {
-  var p = PropertiesService.getScriptProperties(), key = p.getProperty('GEMINI_KEY');
-  if (!key) throw new Error('GEMINI_KEY がありません');
-  var models = (p.getProperty('MODELS') || MODELS).split(',');
-  for (var i = 0; i < models.length; i++) {
-    var r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + models[i].trim() + ':generateContent', {
-      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-      headers: { 'x-goog-api-key': key },
-      payload: JSON.stringify({
-        systemInstruction: { parts: [{ text: system }] },
-        contents: contents,
-        store: false,
-        generationConfig: { maxOutputTokens: 3000, thinkingConfig: { thinkingLevel: 'LOW' } }
-      })
-    });
-    if (r.getResponseCode() === 200) {
-      var t = text_(JSON.parse(r.getContentText()));
-      if (t) return t;
-    } else {
-      // 混雑・回数切れ・モデルの終了なら次のモデルで試す。理由だけを記録する（質問は記録しない）
-      console.warn(models[i] + ' ' + r.getResponseCode());
-    }
+function ask_(system, messages) {
+  var p = PropertiesService.getScriptProperties(), key = p.getProperty('CLAUDE_KEY');
+  if (!key) throw new Error('CLAUDE_KEY がありません');
+  // Apps Script には公式の部品がないので、HTTPで直接呼ぶ
+  var req = {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    headers: { 'x-api-key': key, 'anthropic-version': '2026-10-21' },
+    payload: JSON.stringify({
+      model: p.getProperty('MODEL') || MODEL,
+      max_tokens: 4000, // 考える分も含む。実際に使った分だけ料金がかかる
+      output_config: { effort: 'medium' },
+      system: system,
+      messages: messages
+    })
+  };
+  for (var i = 0; i < 2; i++) {
+    var r = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', req), code = r.getResponseCode();
+    if (code === 200) return text_(JSON.parse(r.getContentText()));
+    console.warn('Claude ' + code + ' ' + reason_(r)); // 理由だけを記録する（質問は記録しない）
+    if (code !== 429 && code < 500) break; // 鍵や残高の問題は、もう一度試しても直らない
+    Utilities.sleep(1500);
   }
   return '';
 }
 
 function text_(j) {
-  var c = (j.candidates || [])[0];
-  // 途中で切れた答えは、誤解のもとになるので出さない
-  if (!c || c.finishReason !== 'STOP') return '';
-  return ((c.content && c.content.parts) || []).filter(function (x) { return !x.thought; })
-    .map(function (x) { return x.text || ''; }).join('').replace(/\*\*/g, '').trim();
+  // 途中で切れた答えや、答えを控えたものは、誤解のもとになるので出さない
+  if (j.stop_reason !== 'end_turn') { console.warn('stop_reason ' + j.stop_reason); return ''; }
+  return (j.content || []).filter(function (x) { return x.type === 'text'; })
+    .map(function (x) { return x.text; }).join('').replace(/\*\*/g, '').trim();
 }
+function reason_(r) { try { return JSON.parse(r.getContentText()).error.message; } catch (e) { return ''; } }
 
 function contents_(hist, q) {
   var h = (Array.isArray(hist) ? hist : []).slice(-6).map(function (x) {
-    var ai = !!x && x.role === 'model', t = x && x.text;
+    var ai = !!x && x.role === 'assistant', t = x && x.text;
     // AIの答えに出てくるセンターの電話番号は伏せない
-    return { role: ai ? 'model' : 'user', parts: [{ text: (ai ? String(t || '').slice(0, 1500) : clean_(t, 500)) || '（なし）' }] };
+    return { role: ai ? 'assistant' : 'user', content: (ai ? String(t || '').slice(0, 1500) : clean_(t, 500)) || '（なし）' };
   });
-  return h.concat([{ role: 'user', parts: [{ text: q }] }]);
+  return h.concat([{ role: 'user', content: q }]);
 }
 
 function cond_(c) {
