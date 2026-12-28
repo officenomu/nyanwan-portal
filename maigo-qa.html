@@ -131,7 +131,7 @@ details p{margin:0 0 14px}
 <script>
 {
 // AIの中継（gas/maigo-qa/Code.gs）のウェブアプリURL。空のあいだは、AIに聞く欄を出さない
-const AI_API='';
+const AI_API='https://script.google.com/macros/s/AKfycbxCj3qCM0krza7FgAUsediA6v1e_cMsHblXImJxmHwAkycx4_CztXyQKy3b2Rq2ynxMug/exec';
 const $=i=>document.getElementById(i);
 let FAQ=[];
 fetch('guide/maigo-qa.json').then(r=>r.json()).then(j=>{FAQ=j.faq;faq()}).catch(()=>{$('faq').textContent='よくある質問を読み込めませんでした。「迷子の案内をくわしく読む」をご覧ください。'});
