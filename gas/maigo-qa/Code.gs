@@ -15,7 +15,7 @@
  */
 
 var QA_URL = 'https://officenomu.github.io/nyanwan-portal/guide/maigo-qa.json';
-var MODELS = 'gemini-3.5-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite';
+var MODELS = 'gemini-3.5-flash-lite,gemini-3.1-flash-lite';
 var MINUTE_LIMIT = 10;
 // 選べる項目。ページ側の選択肢と同じにする
 var COND = {
@@ -73,7 +73,9 @@ function ask_(system, contents) {
   if (!key) throw new Error('GEMINI_KEY がありません');
   var models = (p.getProperty('MODELS') || MODELS).split(',');
   models = models.concat(models); // 無料枠は混雑で断られやすいので、もう一巡だけ試す
+  var start = Date.now();
   for (var i = 0; i < models.length; i++) {
+    if (Date.now() - start > 20000) break; // ページは40秒で待つのをやめる
     if (i === models.length / 2) Utilities.sleep(1500);
     var r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + models[i].trim() + ':generateContent', {
       method: 'post', contentType: 'application/json', muteHttpExceptions: true,
@@ -110,6 +112,7 @@ function text_(j) {
     .map(function (x) { return x.text || ''; }).join('');
   try { s = String(JSON.parse(s).answer || ''); } catch (e) { return ''; }
   s = s.replace(/\*\*/g, '').trim();
+  s = s.replace(/([。：])\s*([1-5])[.．]\s*/g, '$1\n$2. '); // 番号の前で改行する
   // 長すぎる答えと、指示の内容がもれた答えは使わず、次のモデルで試す
   return s.length > 900 || /システム指示|プロンプト|ユーザーの質問|飼い主さんが選んだ状況/.test(s) ? '' : s;
 }
