@@ -120,10 +120,19 @@
 - `guide-adopt.html`（初めて里親を考えている方へ）、`guide-lost.html`（迷子になったとき・保護したとき）、`guide-cat.html`（猫が苦手な方へ 猫対策）の3ページと、その一覧 `#guide`（index.html）
 - 検索で1ページずつ見つかるように、2026-12-27に別ファイルへ分けた。前のURL（`#guide-lost` など）は index.html の先頭で新しいページへ送る
 - 文章は各ファイルに直接書いてある。見出し（h2）を足したら `id` を付け、ページ上の目次（`.gtoc`）にもリンクを足す。見た目は `guide/guide.css` で3ページ共通
-- ページの下のリンク（フッター）は index.html と同じ内容を各ファイルに書いてある。変えるときは4か所とも直す
+- ページの下のリンク（フッター）は index.html と同じ内容を各ファイルに書いてある。変えるときは maigo-qa.html も入れて5か所とも直す
 - 囲みは `class="gbox"`（オレンジ）と `class="gbox warn"`（黄色・注意）
 - バナーは `guide/`（元の名前＝横1600px、`-800`＝スマホ・一覧用、`-ogp.jpg`＝SNSでシェアしたときの画像）
 - 「こうち動物愛護センター（仮称）」は令和9年度秋ごろ開所予定。開所したら「小動物管理センター（中央・中村）」の表記とリンクを見直す
+
+## 迷子の犬・猫のさがし方Q&A（maigo-qa.html）
+
+- 「いますぐやること」は、ページの中の `plan()` が選んだ項目から組み立てる（AIは使わない）
+- よくある質問とAIに渡す資料は `guide/maigo-qa.json`（`faq` はページにも出る。`facts` はAIだけが見る）。直すと、AIの答えにも1時間以内に反映される。センターの電話番号と受付時間は `maigo-qa.html` にも書いてあるので、両方直す
+- AIは Gemini の無料枠。ページ → Apps Script（`gas/maigo-qa/Code.gs`）→ Gemini の順に聞く。鍵は Apps Script のスクリプトプロパティ `GEMINI_KEY` だけに置き、リポジトリには書かない
+- `maigo-qa.html` の `AI_API` にウェブアプリのURLを入れると、AIに聞く欄が出る。空なら欄ごと隠れる
+- 無料枠の決まり: 18歳以上の人が使うこと、個人情報を送らないこと、ヨーロッパの人には出さないこと。そのため、チェック欄・電話番号とメールの伏せ字・日本時間の端末だけに出す処理を入れてある。消さないこと
+- AIが止まっているとき（混雑、1日の上限）は、近い「よくある質問」を代わりに出す
 
 ## アクセス計測（analytics.js）
 
@@ -136,6 +145,6 @@
 
 ## 検索対策
 
-- `sitemap.xml` に載せるのは index・hojo・maigo・guide-adopt・guide-lost・guide-cat の6ページ（`#` 付きの画面は、検索では別ページとして扱われない）。ページを増やしたら足す
+- `sitemap.xml` に載せるのは index・hojo・maigo・guide-adopt・guide-lost・maigo-qa・guide-cat の7ページ（`#` 付きの画面は、検索では別ページとして扱われない）。ページを増やしたら足す
 - `robots.txt` は `https://officenomu.github.io/robots.txt` の位置でないと効かないので、このリポジトリには置いていない（なくても検索には載る）
 - アイコンは `favicon.svg`・`favicon.ico`・`icon-192.png`・`apple-touch-icon.png`（iPhoneのホーム画面用）。ページを増やしたら `<head>` の `rel="icon"` などの行も入れる

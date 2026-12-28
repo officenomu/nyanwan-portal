@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>迷子の犬・猫のさがし方Q&amp;A いますぐやること｜にゃんわん通信ポータル</title>
+<meta name="description" content="高知で犬・猫がいなくなったときに。猫か犬か、いなくなってからの日数を選ぶと、いますぐやることが順番に出ます。困っていることはAIに質問でき、連絡先とよくある質問も見られます。">
+<link rel="canonical" href="https://officenomu.github.io/nyanwan-portal/maigo-qa.html">
+<meta property="og:title" content="迷子の犬・猫のさがし方Q&amp;A いますぐやること">
+<meta property="og:description" content="高知で犬・猫がいなくなったときに。猫か犬か、いなくなってからの日数を選ぶと、いますぐやることが順番に出ます。困っていることはAIに質問でき、連絡先とよくある質問も見られます。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://officenomu.github.io/nyanwan-portal/maigo-qa.html">
+<meta property="og:site_name" content="にゃんわん通信ポータル">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://officenomu.github.io/nyanwan-portal/guide/guide-lost-ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="にゃんわん通信">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="guide/guide.css">
+<style>
+.gqa .wrap{max-width:860px}
+h2{font-size:clamp(21px,4.4vw,27px);margin:0 0 10px}
+button,textarea{font:inherit;color:inherit}
+legend{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif}
+.gqa a{color:var(--ginD);font-weight:700}
+[hidden]{display:none!important}
+.hero{background:var(--pale);padding:26px 0 34px}
+.hero p{margin:0 0 18px}
+fieldset{border:0;margin:0 0 16px;padding:0}
+legend{font-weight:700;padding:0;margin-bottom:6px;font-size:17px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{display:flex;align-items:center;min-height:48px;padding:6px 18px;border:2px solid var(--line);border-radius:14px;background:var(--card);font-weight:700}
+.opts input:checked+span{background:var(--ginB);border-color:var(--ginB);color:#fff}
+.opts input:focus-visible+span{outline:3px solid var(--gin);outline-offset:2px}
+.gqa section{padding:34px 0 6px}
+#plan h3{margin:20px 0 6px;font-size:18px;color:var(--ginD)}
+#plan ol{margin:0;padding:0;list-style:none}
+#plan li{border-top:1px solid var(--line)}
+#plan li label{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:12px 0;cursor:pointer}
+#plan input{width:24px;height:24px;margin:3px 0 0;accent-color:var(--ginB)}
+#plan li b{display:block}
+#plan li:has(:checked) label{opacity:.55}
+.why{font-size:14px;color:var(--mute)}
+.ask{background:var(--pale);margin-top:34px;padding-bottom:34px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips button{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ginD);font-weight:700;font-size:15px;cursor:pointer;text-align:left}
+textarea{box-sizing:border-box;width:100%;min-height:88px;font-size:16px;padding:12px;border:2px solid var(--line);border-radius:14px;background:var(--card);resize:vertical}
+.go{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.btn{min-height:50px;padding:8px 26px;border:0;border-radius:999px;background:var(--ginB);color:#fff;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:default}
+#log{display:grid;gap:12px;margin-bottom:14px}
+#log:empty{display:none}
+.q,.a{border-radius:16px;padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.q{background:var(--ginB);color:#fff;justify-self:end;max-width:88%}
+.a{background:var(--card);border:1px solid var(--line)}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.tel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:0 0 14px}
+.tel>div{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tel b{display:block}.tel .num{font-size:23px;font-weight:700;display:inline-block;min-height:44px;line-height:44px}
+.tel p{margin:0;font-size:14px;color:var(--mute)}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:48px}
+details p{margin:0 0 14px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 50px}
+.links a{display:inline-flex;align-items:center;min-height:48px;padding:6px 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.ok{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;cursor:pointer}.ok input{width:24px;height:24px;margin:2px 0 0;flex:none;accent-color:var(--ginB)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="ttl" href="./">にゃんわん通信ポータル</a><a class="back" href="./">トップへ戻る</a></div></header>
+<main class="gqa">
+<div class="hero"><div class="wrap">
+ <h1>いなくなった犬・猫を<wbr>いますぐ探す</h1>
+ <p>あてはまるものを選ぶと、やることが順番に出ます。</p>
+ <form id="cond">
+  <fieldset><legend>いなくなったのは</legend><div class="opts">
+   <label><input type="radio" name="k" id="k1" value="室内飼いの猫" checked><span>室内飼いの猫</span></label>
+   <label><input type="radio" name="k" id="k2" value="外にも出る猫"><span>外にも出る猫</span></label>
+   <label><input type="radio" name="k" id="k3" value="小型犬"><span>小型犬</span></label>
+   <label><input type="radio" name="k" id="k4" value="中型・大型犬"><span>中型・大型犬</span></label></div></fieldset>
+  <fieldset><legend>いなくなってから</legend><div class="opts">
+   <label><input type="radio" name="d" id="d1" value="今日" checked><span>今日</span></label>
+   <label><input type="radio" name="d" id="d2" value="2〜5日"><span>2〜5日</span></label>
+   <label><input type="radio" name="d" id="d3" value="6日以上"><span>6日以上</span></label></div></fieldset>
+  <fieldset style="margin:0"><legend>見かけたという情報は</legend><div class="opts">
+   <label><input type="radio" name="s" id="s1" value="まだない" checked><span>まだない</span></label>
+   <label><input type="radio" name="s" id="s2" value="ある"><span>ある</span></label></div></fieldset>
+ </form>
+</div></div>
+
+<section id="plan"><div class="wrap"><h2 id="ptitle"></h2><div id="steps" aria-live="polite"></div></div></section>
+
+<section class="ask" id="ask" hidden><div class="wrap">
+ <h2>困っていることをAIに聞く</h2>
+ <p style="margin:0">上で選んだ内容をふまえて、すぐに答えます。</p>
+ <div class="chips" id="chips"></div>
+ <div id="log" aria-live="polite"></div>
+ <form id="f"><label for="t" style="font-weight:700">状況や質問</label>
+ <textarea id="t" maxlength="500" placeholder="例：玄関から飛び出しました。こわがりで、呼んでも出てきません。"></textarea>
+ <label class="ok"><input type="checkbox" id="ok"><span>18歳以上です。質問の内容がGoogleのAI（Gemini）に送られ、Googleのサービス改善に使われることや、人が読むことがあると分かりました。<a href="privacy.html#ai">くわしく</a></span></label>
+ <p class="note" id="msg" role="alert"></p>
+ <div class="go"><button class="btn" id="send">聞く</button></div></form>
+ <p class="note">AIの答えは間違うことがあります。収容や届け出のことは、必ず下の連絡先でご確認ください。お名前・住所・電話番号は書かないでください。</p>
+</div></section>
+
+<section id="tel"><div class="wrap">
+ <h2>電話するところ</h2>
+ <p class="note">年末年始の受付日は、電話でお確かめください。</p>
+ <div class="tel">
+  <div><b>中央小動物管理センター</b><a class="num" href="tel:0888317939">088-831-7939</a><p>高知市・県中部・県東部<br>8時30分〜17時15分（水・土・祝日は休み。日曜は開いています。ただし祝日の日曜は休み）</p></div>
+  <div><b>中村小動物管理センター</b><a class="num" href="tel:0880346252">0880-34-6252</a><p>幡多地域<br>8時30分〜17時15分（土・日・祝日は休み）</p></div>
+ </div>
+ <p>ほかに、最寄りの警察署、市町村役場、地域の保健所、近くの動物病院へも連絡してください。保護した人がどこへ届けるかは決まっていないためです。</p>
+ <p><a href="https://kochi-apc.com/maigo/" target="_blank" rel="noopener">センターに収容中の迷子を見る</a></p>
+</div></section>
+
+<section id="qa"><div class="wrap"><h2>よくある質問</h2><div id="faq"></div>
+ <div class="links"><a href="maigo.html#new">迷子さがしマップを作る</a><a href="guide-lost.html">迷子の案内をくわしく読む</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div><h2>掲載を希望する団体・個人の方へ</h2><p>にゃんわん通信の公式LINEからご連絡ください。掲載中の子についてのお問い合わせは、各掲載元へ直接お願いします。</p></div><a class="btn" href="https://lin.ee/R9r74bQ" target="_blank" rel="noopener">公式LINEで連絡する</a><div class="fsns"><span>にゃんわん通信ポータルの新着情報をSNSでもお届けしています</span><a href="https://www.instagram.com/nyanwan.portal/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.facebook.com/profile.php?id=61597434794624" target="_blank" rel="noopener">Facebook ↗</a><a href="https://www.youtube.com/@nyanwan-portal" target="_blank" rel="noopener">YouTube ↗</a><a href="https://note.com/nyanwan_tushin" target="_blank" rel="noopener">note（週刊まとめ） ↗</a></div><div class="flinks"><a href="./#news">お知らせ一覧</a><a href="guide-adopt.html">初めて里親を考えている方へ</a><a href="maigo-qa.html">迷子の犬・猫のさがし方Q&amp;A</a><a href="guide-lost.html">迷子になったとき・保護したとき</a><a href="guide-cat.html">猫が苦手な方へ 猫対策</a><a href="./#support">団体を応援する</a><a href="hojo.html">避妊去勢手術の補助金一覧</a><a href="./#paper">冊子「にゃんわん通信」を読む</a><a href="./#sponsors">協賛企業のみなさま</a><a href="./#ad">広告掲載のご案内</a><a href="./#law">特定商取引法に基づく表記</a></div></div></footer>
+<script>
+{
+// AIの中継（gas/maigo-qa/Code.gs）のウェブアプリURL。空のあいだは、AIに聞く欄を出さない
+const AI_API='https://script.google.com/macros/s/AKfycbxCj3qCM0krza7FgAUsediA6v1e_cMsHblXImJxmHwAkycx4_CztXyQKy3b2Rq2ynxMug/exec';
+const $=i=>document.getElementById(i);
+let FAQ=[];
+fetch('guide/maigo-qa.json').then(r=>r.json()).then(j=>{FAQ=j.faq;faq()}).catch(()=>{$('faq').textContent='よくある質問を読み込めませんでした。「迷子の案内をくわしく読む」をご覧ください。'});
+function faq(){$('faq').append(...FAQ.map(({q,a})=>{const d=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('p');s.textContent=q;p.textContent=a;d.append(s,p);return d}))}
+
+const val=n=>document.querySelector(`[name=${n}]:checked`).value;
+function plan(){
+ const k=val('k'),d=val('d'),s=val('s'),cat=k.includes('猫'),inn=k==='室内飼いの猫',big=k==='中型・大型犬';
+ const now=[],today=[],next=[];
+ if(s==='ある')now.push(['見かけた場所へ静かに向かう',(cat?'キャリーといつものごはん':'リードといつものおやつ')+'を持って行きます。見つけても走って追わないでください。時刻と進んだ方向も控えます。']);
+ if(inn){
+  now.push(['家の中をもう一度探す','押し入れ、家具の裏、洗濯機の中まで見ます。外に出ていないこともあります。']);
+  now.push(['家のすぐまわりのすき間を見る','敷地と両隣、向かいの軒下・側溝・植え込み・物置・車の下。隠れて動けず、呼んでも返事をしないことが多いです。よその敷地は、声をかけてから入ります。']);
+ }else if(k==='外にも出る猫'){
+  now.push(['近所の倉庫・車庫・物置を開けてもらう','閉じ込められていることがあります。名前を呼んだあと、黙って耳を澄ませます。']);
+  now.push(['いつもの通り道をたどる','ケガや、ほかの猫をこわがって動けないことがあります。側溝や軒下も見ます。']);
+ }else{
+  now.push([big?'逃げた方向へ手分けして向かう':'逃げた場所のまわりを聞いて回る',big?'中型・大型犬は速く、時間がたつほど範囲が広がります。1人は逃げた場所に残ります。':'あまり遠くへ行かないことが多いですが、だれかが連れて帰っていることもあります。散歩中の人、お店、学校帰りの子にも聞きます。']);
+  now.push(['いつもの散歩道と好きな場所を見る','なじみの道や公園に戻ることがあります。']);
+ }
+ (d==="今日"&&cat?today:now).push(['センター・警察・役場・保健所・動物病院へ連絡する',d==='6日以上'?'今日中に必ず確認してください。センターの迷子は、収容日の6日目後から順に譲渡対象の情報へ移ります。':'下に電話番号があります。窓口が分かれているので、すべてに連絡します。'+(big?'隣の市町村にも伝えます。':'')]);
+ today.push(['チラシを作って配る',d==='6日以上'?'前に配った場所より範囲を広げます。写真を大きく、「追わずにお電話ください」と入れます。':big?'ポスターを最低200枚。逃げた方向が分かればその方向へ弓の形に、分からなければ半径300mの円を描くように貼ります。':'まず半径100m以内へポスティングします。写真と電話番号を大きく載せます。']);
+ today.push(['迷子さがしマップを作る','見かけた場所を地図に集められ、LINEやSNSで広めやすくなります。このページの一番下から作れます。']);
+ if(cat){next.push(['夜と早朝に、同じ場所をもう一度','静かになると動き出します。懐中電灯で低いところを照らし、目の光を探します。']);
+  next.push([inn?'出ていったドアや窓を少し開けて待つ':'帰ってくる入口を開けておく','雨上がりは特に動き出しやすいときです。いつものトイレの砂も、家のまわりに数粒ずつまきます。ほかの猫が逃げないようにしてください。']);
+ }else next.push(['朝と夕方に、同じ道をもう一度','見かけた情報は地図に書き、進んでいる方向を読みます。']);
+ next.push([d==='6日以上'?'センターの迷子情報を毎日見る':'センターの迷子情報を2日に1度は見る','後から収容されることもあります。似た子がいたら、すぐに電話して見に行ってください。']);
+ $('ptitle').textContent=`${k}・${d==='今日'?'今日いなくなった':d+'たった'}ときにやること`;
+ let n=0;
+ $('steps').replaceChildren(...[['いますぐ',now],['今日のうちに',today],['見つかるまで続ける',next]].flatMap(([h,L])=>{
+  const t=document.createElement('h3'),o=document.createElement('ol');t.textContent=h;
+  o.append(...L.map(([b,w])=>{const li=document.createElement('li'),l=document.createElement('label'),c=document.createElement('input'),x=document.createElement('span'),y=document.createElement('b'),z=document.createElement('span');
+   c.type='checkbox';c.id='c'+n++;y.textContent=b;z.textContent=w;z.className='why';x.append(y,z);l.append(c,x);li.append(l);return li}));
+  return [t,o]}));
+}
+$('cond').addEventListener('change',plan);plan();
+
+// AIに聞く欄。Geminiの無料枠はヨーロッパの人には使えない決まりなので、日本時間の端末だけに出す
+if(AI_API&&Intl.DateTimeFormat().resolvedOptions().timeZone==='Asia/Tokyo')$('ask').hidden=false;
+try{$('ok').checked=localStorage.getItem('maigoQaOk')==='1'}catch{}
+$('ok').addEventListener('change',()=>{$('msg').textContent='';try{localStorage.setItem('maigoQaOk',$('ok').checked?'1':'0')}catch{}});
+$('chips').append(...['隠れている場所が分かったけれど出てきません','夜の間にできることは？','チラシの文章を考えてほしい','知らない犬を保護しました'].map(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>ask(x);return b}));
+
+
+const hist=[];let busy=false;
+const add=(c,t)=>{const e=document.createElement('div');e.className=c;e.textContent=t;$('log').append(e);return e};
+async function getAnswer(q){
+ const r=await fetch(AI_API,{method:'POST',body:JSON.stringify({q,hist:hist.slice(-6),cond:{k:val('k'),d:val('d'),s:val('s')}}),signal:AbortSignal.timeout?.(40000)});
+ const j=await r.json();if(!j.ok)throw Error(j.code);return j.text;
+}
+// AIが使えないときは、よくある質問から近いものを出す
+function near(q){
+ const head='いまAIが答えられません。';
+ if(!FAQ.length)return head+'下の連絡先と「迷子の案内をくわしく読む」をご覧ください。';
+ const g=s=>{const r=new Set;for(let i=0;i<s.length-1;i++)r.add(s.slice(i,i+2));return r},Q=g(q);
+ const best=FAQ.map(f=>[[...g(f.q+f.a)].filter(x=>Q.has(x)).length,f]).sort((a,b)=>b[0]-a[0])[0][1];
+ return head+'近い質問の答えを出します。\n\n'+best.q+'\n'+best.a;
+}
+async function ask(q){
+ q=q.trim();if(!q||busy)return false;
+ if(!$('ok').checked){$('msg').textContent='先に、上の確認にチェックを入れてください。';$('ok').focus();return false}
+ busy=true;$('send').disabled=true;add('q',q);const e=add('a','考えています…');
+ getAnswer(q).then(t=>{e.textContent=t;hist.push({role:'user',text:q},{role:'model',text:t})},()=>{e.textContent=near(q)}).finally(()=>{busy=false;$('send').disabled=false});
+ return true;
+}
+$('f').addEventListener('submit',async ev=>{ev.preventDefault();if(await ask($('t').value))$('t').value=''});
+}
+</script>
+<script src="analytics.js" defer></script>
+</body>
+</html>
