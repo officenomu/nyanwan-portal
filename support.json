@@ -48,6 +48,24 @@
   ]
  },
  {
+  "name": "一般社団法人ニャンとかなるワンの会",
+  "use": "保護団体やボランティアさんの活動を、お金の面から支える法人です。お預かりしたお金は会の運営費には使わず、全額を動物愛護のために使います。",
+  "site": [
+   [
+    "ホームページ",
+    "https://officenomu.github.io/nyantokanaruwan/"
+   ]
+  ],
+  "links": [
+   {
+    "k": "other",
+    "label": "遺贈・贈与での応援のご案内",
+    "url": "https://officenomu.github.io/nyantokanaruwan/#service"
+   }
+  ],
+  "banks": []
+ },
+ {
   "id": "everslink",
   "name": "一般社団法人 EVERS LINK（アニマルレスキュー高知）",
   "use": "活動資金として使われます。",

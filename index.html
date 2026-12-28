@@ -633,7 +633,7 @@ function supRender(){
  $('sup-list').innerHTML=SUPPORT.filter(e=>supHas(e,supK)).map(e=>{const n=Object.keys(META).find(x=>e.id&&META[x].id===e.id),im=n?orgImg(META[n]):'';return `<article class="supc"><div class="suph">${im?`<span class="av" style="background:#fff center/cover no-repeat url('${esc(im)}');border:1px solid var(--line)"></span>`:`<span class="av" style="background:var(--ginB)">${ini(e.name.replace(/^保護猫カフェ /,''))}</span>`}<div><h3>${esc(e.name)}</h3>${n?`<a class="lnk" href="#${slug(n)}">団体のページを見る →</a>`:(e.site||[]).map(x=>`<a class="lnk" href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>`).join('')}</div></div>${e.use&&supK!=='goods'?`<p class="use">${esc(e.use)}</p>`:''}${supItems(e,supK)}</article>`}).join('')}
 document.addEventListener('click',async e=>{const k=e.target.closest('[data-supk]');if(k){supK=k.dataset.supk;supRender();return}
  const c=e.target.closest('[data-copy]');if(c){try{await navigator.clipboard.writeText(c.dataset.copy);c.textContent='コピーしました'}catch(x){c.textContent='長押しでコピーしてください'}setTimeout(()=>{c.textContent='コピー'},2000)}});
-fetch('support.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{SUPPORT=d;if(view==='support')supRender();else if(org&&view==='org')orgHead()}).catch(()=>{$('sup-list').innerHTML='<p>読み込めませんでした。時間をおいて、もう一度開いてください。</p>'});
+fetch('support.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{SUPPORT=d;supRender();if(org&&view==='org')orgHead()}).catch(()=>{$('sup-list').innerHTML='<p>読み込めませんでした。時間をおいて、もう一度開いてください。</p>'});
 function orgHead(){
  const m=META[org]||{};
  const img=orgImg(m);
