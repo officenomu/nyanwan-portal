@@ -66,6 +66,13 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .tabs a b{font-size:13px;background:rgba(0,0,0,.2);border-radius:99px;padding:0 8px}
 .tabs a[aria-current]{background:var(--bg);color:var(--ginD)}
 .tabs a[aria-current] b{background:var(--pale)}
+/* パソコンの幅では全部のタブが収まるように、幅に合わせてすき間と文字を詰める */
+@media(min-width:900px){.tabs{gap:0}.tabs a{padding-inline:clamp(5px,calc(2.1vw - 14px),12px);font-size:clamp(14px,calc(.9vw + 5.4px),16px);gap:4px}.tabs a b{font-size:12px;padding:0 6px}}
+@media(min-width:2400px){.tabs a{padding-inline:5px}}
+/* 収まらない幅では、右に続きがあるときだけ端をぼかして「›」を出す */
+.tabw{position:relative;max-width:100%}
+.tabm{display:none;position:absolute;right:0;top:0;bottom:0;width:56px;border:0;padding:0 4px 2px 0;text-align:right;color:#fff;font-size:28px;font-weight:700;line-height:1;cursor:pointer;background:linear-gradient(90deg,transparent,var(--ginB) 60%)}
+.tabw.more .tabm{display:block}
 .note{font-size:13px;color:var(--mute);margin:10px 0 0}
 </style>
 <header class="top">
@@ -74,7 +81,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="30" r="10" fill="#fff"/><circle cx="11" cy="19" r="5" fill="#fff"/><circle cx="19" cy="11" r="5" fill="#fff"/><circle cx="29" cy="11" r="5" fill="#fff"/><circle cx="37" cy="19" r="5" fill="#fff"/></svg>
    <div><h1>にゃんわん通信ポータル</h1><p>高知の保護犬・保護猫の情報をひとつに</p></div>
   </a>
-  <nav class="tabs" aria-label="ページ">
+  <div class="tabw"><nav class="tabs" aria-label="ページ">
    <a href="#top" data-v="top">トップ</a>
    <a href="#adopt" data-v="adopt">里親募集 <b id="n-adopt">…</b></a>
    <a href="#lost" data-v="lost">迷子情報 <b id="n-lost">…</b></a>
@@ -85,9 +92,15 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
    <a href="hojo.html">避妊去勢の補助</a>
    <a href="#paper" data-v="paper">冊子</a>
    <a href="#sponsors" data-v="sponsors">協賛企業</a>
-  </nav>
+  </nav><button class="tabm" type="button" tabindex="-1" aria-hidden="true">›</button></div>
  </div>
 </header>
+<script>
+{const t=document.querySelector('.tabs'),w=t.parentNode,f=()=>w.classList.toggle('more',t.scrollWidth-t.clientWidth-t.scrollLeft>4);
+t.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);
+if(window.ResizeObserver){const o=new ResizeObserver(f);o.observe(t);[...t.children].forEach(a=>o.observe(a))}
+w.querySelector('.tabm').addEventListener('click',()=>t.scrollBy({left:t.clientWidth*.7,behavior:'smooth'}));f()}
+</script>
 
 <style>
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
