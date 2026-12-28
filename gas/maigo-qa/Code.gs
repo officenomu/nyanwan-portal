@@ -8,6 +8,7 @@
  *   GEMINI_KEY : Google AI Studio で作った鍵（必須）。コードやリポジトリには書かない
  *   MODELS     : 使うモデル。カンマ区切りで、前から順に試す（省略可）
  *   DAY_LIMIT  : 1日に答える回数の上限（省略時 300）
+ *   QA_URL     : 資料の場所。公開前の資料で試すときだけ入れる（ふだんは空）
  *
  * AIに渡す資料は、ポータルの guide/maigo-qa.json。直して公開すると、1時間以内にAIの答えにも反映される。
  * 質問の中身はこちらでは保存しない。
@@ -116,7 +117,7 @@ function cond_(c) {
 function qa_() {
   var cache = CacheService.getScriptCache(), t = cache.get('qa');
   if (!t) {
-    t = UrlFetchApp.fetch(QA_URL).getContentText('UTF-8');
+    t = UrlFetchApp.fetch(PropertiesService.getScriptProperties().getProperty('QA_URL') || QA_URL).getContentText('UTF-8');
     JSON.parse(t);
     cache.put('qa', t, 3600);
   }
