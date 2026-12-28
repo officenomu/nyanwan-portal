@@ -155,5 +155,6 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
 
 /** 設定の確認用。エディタで実行すると、ログにAIの答えが出る */
 function test() {
+  CacheService.getScriptCache().remove('qa2'); // 直した資料をすぐ読み直す
   console.log(ask_(prompt_({ k: '室内飼いの猫', d: '今日', s: 'まだない' }, qa_()), contents_([], '呼んでも出てきません。どうすればいいですか？')) || '答えがありません。鍵と実行ログを確認してください');
 }
