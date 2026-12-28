@@ -73,6 +73,7 @@ details p{margin:0 0 14px}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 50px}
 .links a{display:inline-flex;align-items:center;min-height:48px;padding:6px 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.ok{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;cursor:pointer}.ok input{width:24px;height:24px;margin:2px 0 0;flex:none;accent-color:var(--ginB)}
 </style>
 </head>
 <body>
@@ -106,8 +107,10 @@ details p{margin:0 0 14px}
  <div id="log" aria-live="polite"></div>
  <form id="f"><label for="t" style="font-weight:700">状況や質問</label>
  <textarea id="t" maxlength="500" placeholder="例：玄関から飛び出しました。こわがりで、呼んでも出てきません。"></textarea>
+ <label class="ok"><input type="checkbox" id="ok"><span>18歳以上です。質問の内容がGoogleのAI（Gemini）に送られ、Googleのサービス改善に使われることや、人が読むことがあると分かりました。<a href="privacy.html#ai">くわしく</a></span></label>
+ <p class="note" id="msg" role="alert"></p>
  <div class="go"><button class="btn" id="send">聞く</button></div></form>
- <p class="note">AIの答えは間違うことがあります。収容や届け出のことは、必ず下の連絡先でご確認ください。お名前・住所・電話番号は書かないでください。<a href="privacy.html#ai">質問の扱い</a></p>
+ <p class="note">AIの答えは間違うことがあります。収容や届け出のことは、必ず下の連絡先でご確認ください。お名前・住所・電話番号は書かないでください。</p>
 </div></section>
 
 <section id="tel"><div class="wrap">
@@ -166,7 +169,10 @@ function plan(){
 }
 $('cond').addEventListener('change',plan);plan();
 
-$('ask').hidden=!AI_API;
+// AIに聞く欄。Geminiの無料枠はヨーロッパの人には使えない決まりなので、日本時間の端末だけに出す
+if(AI_API&&Intl.DateTimeFormat().resolvedOptions().timeZone==='Asia/Tokyo')$('ask').hidden=false;
+try{$('ok').checked=localStorage.getItem('maigoQaOk')==='1'}catch{}
+$('ok').addEventListener('change',()=>{$('msg').textContent='';try{localStorage.setItem('maigoQaOk',$('ok').checked?'1':'0')}catch{}});
 $('chips').append(...['隠れている場所が分かったけれど出てきません','夜の間にできることは？','チラシの文章を考えてほしい','知らない犬を保護しました'].map(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>ask(x);return b}));
 
 
@@ -184,13 +190,14 @@ function near(q){
  const best=FAQ.map(f=>[[...g(f.q+f.a)].filter(x=>Q.has(x)).length,f]).sort((a,b)=>b[0]-a[0])[0][1];
  return head+'近い質問の答えを出します。\n\n'+best.q+'\n'+best.a;
 }
-function ask(q){
+async function ask(q){
  q=q.trim();if(!q||busy)return false;
+ if(!$('ok').checked){$('msg').textContent='先に、上の確認にチェックを入れてください。';$('ok').focus();return false}
  busy=true;$('send').disabled=true;add('q',q);const e=add('a','考えています…');
- getAnswer(q).then(t=>{e.textContent=t;hist.push({role:'user',text:q},{role:'assistant',text:t})},()=>{e.textContent=near(q)}).finally(()=>{busy=false;$('send').disabled=false});
+ getAnswer(q).then(t=>{e.textContent=t;hist.push({role:'user',text:q},{role:'model',text:t})},()=>{e.textContent=near(q)}).finally(()=>{busy=false;$('send').disabled=false});
  return true;
 }
-$('f').addEventListener('submit',ev=>{ev.preventDefault();if(ask($('t').value))$('t').value=''});
+$('f').addEventListener('submit',async ev=>{ev.preventDefault();if(await ask($('t').value))$('t').value=''});
 }
 </script>
 <script src="analytics.js" defer></script>
