@@ -67,7 +67,10 @@
 | area, place, date | 市町村・場所・日付（YYYY-MM-DD） |
 | org | 団体名（`orgs.json` の name と同じ） |
 | txt, url, img | 説明・元の投稿URL・写真ファイル名（`img/` の中、拡張子なし） |
+| video | 動画のURL（任意。YouTube か Instagram のリール） |
 | added | 取り込んだ日（7日以内は「新着」表示） |
+
+動画：掲載内容に「動画: URL」と書くか、修正ページの「動画のURL」に入れると、その子のページの写真の下に出る（「動画: なし」で消す）。投稿URLが YouTube・リールのときも同じ。YouTube はその場で再生し、Instagram は投稿によってサイト内に出せないため Instagram を開く。
 
 団体の情報（名前・紹介文・SNS・問い合わせ先・合言葉）はスプレッドシートの「団体」シートで管理する。`orgs.json` は予備（空でよい）。
 
