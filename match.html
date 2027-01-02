@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>希望に合う犬・猫が載ったらメールでお知らせ（高知の里親募集）｜にゃんわん通信ポータル</title>
+<meta name="description" content="高知で犬・猫を迎えたい方へ。種類・年齢・性格などの希望を登録しておくと、里親募集に合う子が載ったときにメールでお知らせします。登録は無料、お名前や住所は聞きません。">
+<link rel="canonical" href="https://officenomu.github.io/nyanwan-portal/match.html">
+<meta property="og:title" content="合う子が載ったらお知らせ">
+<meta property="og:description" content="高知で犬・猫を迎えたい方へ。種類・年齢・性格などの希望を登録しておくと、里親募集に合う子が載ったときにメールでお知らせします。登録は無料、お名前や住所は聞きません。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://officenomu.github.io/nyanwan-portal/match.html">
+<meta property="og:site_name" content="にゃんわん通信ポータル">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://officenomu.github.io/nyanwan-portal/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="にゃんわん通信">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#2a211c;--mute:#6d5f55;--gin:#d9661f;--ginD:#b24f12;--ginB:#b85014;--pale:#fdf0e6;--line:#ecdcd0;--card:#fff;--ok:#2f7d4f;--warnbg:#fff3c9;--warnln:#ecd27c}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1a1412;--ink:#f3ebe5;--mute:#b9aaa0;--gin:#e57c38;--ginD:#f09a5f;--pale:#2a1f19;--line:#3d2f27;--card:#241c18;--ok:#6cc08e;--warnbg:#3a3013;--warnln:#6b5a22}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1a1412;--ink:#f3ebe5;--mute:#b9aaa0;--gin:#e57c38;--ginD:#f09a5f;--pale:#2a1f19;--line:#3d2f27;--card:#241c18;--ok:#6cc08e;--warnbg:#3a3013;--warnln:#6b5a22}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,legend,.disp{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-weight:900;line-height:1.35}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(4vw,16px)}
+button,input{font:inherit;font-size:16px;color:inherit}
+a{color:var(--ginD)}
+:focus-visible{outline:3px solid var(--gin);outline-offset:2px}
+.mihon{background:var(--warnbg);border-bottom:1px solid var(--warnln);font-size:14px}.mihon .wrap{padding-block:8px}
+.top{background:var(--ginB);color:#fff}.top .wrap{padding-top:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}.brand svg{width:30px;height:30px;fill:#fff;flex:none}
+.top h1{margin:8px 0 2px;font-size:clamp(24px,5.4vw,36px)}.top p{margin:0 0 14px;max-width:38em}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;color:#fff;text-decoration:none;font-weight:700;padding:10px 14px;min-height:44px;border-radius:12px 12px 0 0;white-space:nowrap}
+.tabs a[aria-current]{background:var(--bg);color:var(--ginD)}
+@media(max-width:480px){.tabs{gap:0}.tabs a{padding-inline:9px;font-size:14px}}
+main{padding-block:24px 64px}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:start}
+.side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}}
+fieldset{border:0;padding:0;margin:0 0 22px}legend{padding:0;font-size:18px;margin-bottom:6px}
+legend small,.hint{font:400 14px/1.5 "Noto Sans JP",sans-serif;color:var(--mute)}.hint{margin:6px 0 0}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch label{position:relative;cursor:pointer}
+.ch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ch span{display:flex;align-items:center;min-height:46px;padding:6px 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);line-height:1.35}
+.ch input:checked+span{background:var(--ginB);border-color:var(--ginB);color:#fff;font-weight:700}
+.ch input:focus-visible+span{outline:3px solid var(--gin);outline-offset:2px}
+.mail{width:100%;height:50px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--card)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 22px;border:0;border-radius:12px;background:var(--ginB);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.sub{background:var(--card);color:var(--ginD);box-shadow:inset 0 0 0 2px var(--gin)}
+.agree{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;cursor:pointer}.agree input{width:22px;height:22px;margin:3px 0 0;flex:none;accent-color:var(--gin)}
+.prom{margin:0 0 22px;padding:14px 16px 14px 34px;background:var(--pale);border-radius:12px;font-size:15px}.prom li+li{margin-top:4px}
+.now{background:var(--pale);border-radius:16px;padding:18px}
+.now h2{margin:0 0 4px;font-size:18px}.nums{display:flex;gap:22px;margin:0 0 6px}.nums b{font:900 34px/1.1 "Zen Maru Gothic",sans-serif;color:var(--ginD);margin-right:3px}
+.kid{display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.kid img,.kid i{width:84px;height:84px;object-fit:cover;border-radius:10px;background:var(--line);display:block}
+.kid h3{margin:0;font-size:17px}.kid p{margin:0;font-size:14px}.tag{display:inline-block;font:700 13px/1.5 "Noto Sans JP",sans-serif;padding:0 8px;border-radius:99px;margin-right:6px;vertical-align:2px;background:var(--ok);color:var(--bg)}.tag.near{background:none;color:var(--ginD);box-shadow:inset 0 0 0 1.5px var(--gin)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.seg button{min-height:44px;padding:6px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}.seg button[aria-pressed=true]{border-color:var(--gin);color:var(--ginD);font-weight:700;background:var(--pale)}
+.env{max-width:640px;margin:0 auto;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.env header{padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}.env header b{display:block;color:var(--ink);font-size:18px;line-height:1.45}
+.body{padding:18px}.body>p{margin:0 0 14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px}
+.card .hd{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px}.card .hd img{width:130px;height:130px;border-radius:10px;object-fit:cover}
+@media(max-width:420px){.card .hd{grid-template-columns:96px minmax(0,1fr)}.card .hd img{width:96px;height:96px}}
+.card h3{margin:2px 0;font-size:20px}.card .hd p{margin:0;font-size:14px;color:var(--mute)}
+dl{margin:12px 0;font-size:15px}dt{font-weight:700}dd{margin:0 0 8px}
+.card .btn{width:100%}
+.foot{border-top:1px solid var(--line);padding:14px 18px;font-size:14px;color:var(--mute)}.foot p{margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.lnk{background:none;border:0;padding:8px 0;min-height:44px;color:var(--ginD);text-decoration:underline;cursor:pointer}
+.panel{border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}.panel h2{margin:0 0 6px;font-size:19px}.panel p{margin:0 0 12px}
+.b{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}.b i{display:block;height:16px;border-radius:5px;background:var(--gin)}.b div{background:var(--pale);border-radius:5px}.b b{text-align:right}
+@media(max-width:480px){.b{grid-template-columns:7.6em minmax(0,1fr) 4em;font-size:14px}}
+.try{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.try button{text-align:left;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:14px;cursor:pointer}.try b{display:block}.try span{color:var(--ginD);font-weight:700}
+h2.s{font-size:22px;margin:34px 0 6px}h2.s:first-child{margin-top:0}
+[role=status]{min-height:1.6em;color:var(--ok);font-weight:700}
+#wbox{position:absolute;left:-9999px}.top .wrap{padding-bottom:4px}.err{color:#b3261e}@media(prefers-color-scheme:dark){.err{color:#ff9a8f}}button[disabled]{opacity:.5}a.brand{color:#fff;text-decoration:none;min-height:44px}.credit{border-top:1px solid var(--line);padding:18px 16px 28px;text-align:center;font-size:14px;color:var(--mute)}.credit a{display:inline-block;padding:6px 4px}</style>
+</head>
+<body>
+<div class="mihon" id="trial" hidden><div class="wrap">試験中です。今は、決めたメールアドレスにだけ届きます。</div></div>
+<header class="top"><div class="wrap"><a class="brand" href="./"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="30" r="10"/><circle cx="11" cy="19" r="5"/><circle cx="19" cy="11" r="5"/><circle cx="29" cy="11" r="5"/><circle cx="37" cy="19" r="5"/></svg>にゃんわん通信ポータル</a>
+ <h1>合う子が載ったらお知らせ</h1><p>希望を選んでおくと、合う子が載ったときにメールが届きます。</p></div></header>
+<main class="wrap">
+<p id="wait">読み込んでいます…</p>
+<section id="v-form" hidden>
+<div class="two">
+<form id="f" novalidate>
+ <fieldset><legend>どちらを迎えたいですか</legend><div class="ch" data-k="sp" data-one></div></fieldset>
+ <fieldset><legend>年齢 <small>いくつでも。選ばなければ、こだわらない</small></legend><div class="ch" data-k="age"></div></fieldset>
+ <fieldset><legend>性別</legend><div class="ch" data-k="sex" data-one></div></fieldset>
+ <fieldset><legend>会いに行けるところ <small>いくつでも。選ばなければ、県内どこでも</small></legend><div class="ch" data-k="area"></div></fieldset>
+ <fieldset><legend>性格の希望 <small>いくつでも。選ばなくても大丈夫</small></legend><div class="ch" data-k="per"></div></fieldset>
+ <fieldset id="fivbox"><legend>猫エイズキャリアの子について</legend><div class="ch" data-k="fiv" data-one></div><p class="hint">発症しないまま長く暮らす子もいます。迎えられる方には、その子たちもお知らせします。</p></fieldset>
+ <fieldset><legend>いっしょに暮らしている家族 <small>いくつでも</small></legend><div class="ch" data-k="home"></div><p class="hint">この答えで子をはずすことはありません。会うときに確かめたいことを、メールに添えます。</p></fieldset>
+ <fieldset><legend>お知らせの届き方</legend><div class="ch" data-k="freq" data-one></div><p class="hint">合う子がいない日は送りません。1通に載せるのは3匹までです。</p></fieldset>
+ <fieldset id="embox"><legend><label for="em">メールアドレス</label></legend><input class="mail" id="em" type="email" autocomplete="off" placeholder="例 hanako@example.com"></fieldset>
+ <ul class="prom" id="prom"><li>お名前・住所・電話番号は聞きません。メールアドレスは、このお知らせにだけ使い、団体さんにも渡しません。<a href="privacy.html#match" target="_blank" rel="noopener">個人情報について</a></li><li>登録は3か月で終わり、メールアドレスも消します。続けたいときは延長できます。</li><li>お知らせは、譲渡のお約束ではありません。譲渡は、それぞれの団体さんや保護主さんが決めます。</li></ul>
+ <div id="wbox" aria-hidden="true"><label>空のままにしてください<input id="w" tabindex="-1" autocomplete="off"></label></div>
+ <label class="agree" id="agbox"><input type="checkbox" id="ag"><span>18歳以上で、上の内容を確かめました</span></label>
+ <button class="btn" type="submit"><span id="sb">登録する</span></button>
+ <p role="status" id="msg"></p>
+</form>
+<aside class="side"><div class="now" aria-live="polite" id="now"></div></aside>
+</div>
+</section>
+<section id="v-done" hidden><div class="panel"><h2 id="dh"></h2><p id="dt"></p><div class="row" id="db"></div></div></section>
+<section id="v-ok" hidden><div class="panel"><h2>登録を完了しますか</h2><p class="cond"></p><div class="row"><button class="btn" type="button" id="okb">登録を完了する</button></div><p role="status" id="om"></p></div></section>
+<section id="v-me" hidden>
+ <div class="panel"><h2>いまの登録</h2><p class="cond"></p><p id="until"></p><p role="status" id="st"></p>
+ <div class="row"><button class="btn" type="button" id="chg">条件を変える</button><button class="btn sub" type="button" id="ext">今日から3か月にのばす</button><button class="btn sub" type="button" id="pau"></button></div></div>
+ <div class="panel"><h2>お知らせを終わりにする</h2><p>メールアドレスと条件を消します。元には戻せません。</p><div class="row"><button class="btn sub" type="button" data-end="1">家族が決まりました</button><button class="btn sub" type="button" data-end="2">登録をやめる</button></div><div class="row" id="sure" hidden style="margin-top:12px"><button class="btn" type="button" id="yes">消して終わりにする</button><button class="btn sub" type="button" id="no">やめておく</button></div></div>
+</section>
+</main>
+<script>
+// 元は gas（match.gs）と同じ。直すときは build.py で作り直す
+/* 里親マッチング：掲載の読み取りと照らし合わせ。画面（page.html）とお知らせ（Code.gs）の両方で同じものを使う */
+function makeMatch_(hold) {
+  var OPT = {
+    sp: [['猫', '猫'], ['犬', '犬'], ['', 'どちらも']],
+    age: [['k', '1歳になるまで'], ['a', '1〜6歳'], ['s', '7歳から']],
+    sex: [['', 'こだわらない'], ['オス', '男の子'], ['メス', '女の子']],
+    area: [['e', '東部（室戸など）'], ['c', '高知市のまわり'], ['w', '西部（四万十など）']],
+    per: [['am', '甘えん坊・人なつこい'], ['gen', '元気でよく遊ぶ'], ['sho', 'おっとり・のんびり']],
+    fiv: [['', '迎えられる'], ['no', 'むずかしい']],
+    home: [['cat', '猫がいる'], ['dog', '犬がいる'], ['kid', '小さな子どもがいる']],
+    freq: [['d', '見つかった日の夕方に1通'], ['w', '週に1回まとめて']]
+  };
+  var MULTI = { age: 1, area: 1, per: 1, home: 1 };
+  var AREA = { e: /室戸|安芸|東洋町|奈半利|田野|安田|北川|馬路|芸西/, c: /高知市|南国|香南|香美|土佐市|いの町|日高|佐川|須崎|春野|土佐町|本山|大豊|大川|仁淀川|越知/, w: /四万十|中土佐|津野|檮原|梼原|宿毛|土佐清水|黒潮|大月|三原/ };
+  var WORD = {
+    am: /甘えん坊|甘えて|甘える|甘えた|人懐|人なつ|人馴れ|人慣れ|人が大好き|人間のことが大好き|ゴロゴロ|撫でると|なでなで|ブラッシング/,
+    gen: /元気|やんちゃ|ヤンチャ|遊ぶのが|遊びが|遊びも|遊ぶのは|遊びたい|走り回|おてんば|活発|はちきん/,
+    sho: /のんびり|おっとり|おとなしい|大人しい|穏やか|まったり/
+  };
+  // 性格の言葉があっても、その性格ではない書き方（食欲やケガの話、まだ慣れていない、など）
+  var NOT = { am: /まだ人[馴慣]れ|人[馴慣]れ(が|は)?(十分では|していな|してな)|甘えん坊ではな/, gen: /元気(に|で)?(なっ|してい?ます)|元気がな/, sho: /(?!)/ };
+  var NOTE = [/20kgを超え/, /ストルバイト/, /後遺症/, /アトピー/, /難聴/, /治療中/, /恥ずかしがり|ビビり|警戒心|慎重/, /検査等はこれから/, /まだ人[馴慣]れ/];
+  var WITHCAT = /(ほか|他)の(子?猫|猫)[^。]*仲良|誰とでも仲良|猫(さん|ちゃん)[^。]{0,12}(いる|居る)(ご家庭|ご家族|お家|おうち)/;
+
+  /** ワードを含む一文を、そのまま抜き出す */
+  function pick(list, re, not) {
+    for (var i = 0; i < list.length; i++) if (re.test(list[i]) && !(not && not.test(list[i]))) return list[i].length > 60 ? list[i].slice(0, 58) + '…' : list[i];
+    return '';
+  }
+  function ym(s) { var m = String(s || '').match(/(\d{4})[-\/.年,](\d{1,2})/); return m ? +m[1] * 12 + +m[2] : 0; }
+  /** 今の月齢のめやす。掲載の「4ヶ月」は書いた時点の年齢なので、情報の日付から数え直す */
+  function months(r, now) {
+    var s = String(r.age || ''), n = now.getFullYear() * 12 + now.getMonth() + 1, m;
+    if (/生/.test(s)) {
+      if ((m = s.match(/(\d{4}|R\d{1,2})[年.\/](\d{1,2})/))) return { mo: n - ((m[1].charAt(0) === 'R' ? 2018 + +m[1].slice(1) : +m[1]) * 12 + +m[2]) };
+      if ((m = s.match(/(\d{4})年/))) return { mo: n - (+m[1] * 12 + 7) };
+    }
+    var ref = ym(r.date) || ym((String(r.other || '').match(/\d{4}[,年\/.-]\d{1,2}[^。]{0,6}現在/) || [''])[0]);
+    if (/^(子猫|子犬)$/.test(s)) return { mo: 4 + (ref ? n - ref : 0) };
+    var y = s.match(/(\d+)(?:[〜～~-]\d+)?\s*[才歳]/), k = s.match(/([\d.]+)\s*[かヶケカ]月(半)?/);
+    if (!y && !k) return {};
+    var v = (y ? +y[1] * 12 : 0) + (k ? parseFloat(k[1]) + (k[2] ? .5 : 0) : 0);
+    return { mo: Math.floor(v + (ref ? n - ref : 0)), un: !ref && v < 12 };
+  }
+  /** ポータルの掲載1件を、照らし合わせに使う形にする。使わない掲載は null */
+  function kid(r, now) {
+    if (r.t !== 'adopt' || r.hide || /決定|決まり|卒業/.test(r.st || '')) return null;
+    if (hold && (hold[r.org] || []).indexOf(r.name) >= 0) return null; // 確認待ちの子
+    var full = [r.txt, r.health, r.other].filter(Boolean).join('\n');
+    if (/トライアル/.test(full + (r.st || ''))) return null;
+    var body = [r.txt, r.other].filter(Boolean).join('\n').split(/[。\n！!]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    var all = full.split(/[。\n！!]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    var safe = function (s) { return /\d{2,4}-?\d{2,4}-?\d{3,4}|[@＠]/.test(s) ? '' : s; }; // 連絡先の入った文は使わない
+    body = body.filter(safe); all = all.filter(safe);
+    var a = months(r, now), code = (String(r.url || '').match(/instagram\.com\/(?:[\w.]+\/)?(?:p|reel)\/([\w-]+)/) || [])[1];
+    var pic = (r.pics || [])[0] || (r.img ? 'img/' + r.img + '.jpg' : code ? 'thumbs/' + code + '.jpg' : '');
+    if (!/^(https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]+(=w\d+)?|(img|thumbs)\/[\w-]+\.jpg)$/.test(pic)) pic = '';
+    var f = full.replace(/[\s・]/g, '');
+    return {
+      key: [r.t, r.name, r.org].concat(r.sep || []).join('|'), id: rid(r), n: r.name || '（名前なし）', sp: r.sp || '', sex: r.sex || '', age: r.age || '', mo: a.mo === undefined || isNaN(a.mo) ? null : Math.max(0, a.mo), un: !!a.un,
+      area: r.area || '', org: r.org || '', pic: pic, pg: /^thumbs/.test(pic) ? pic : '',
+      fiv: /エイズ(キャリア|陽性)/.test(f) ? true : /(エイズ[＆&]?(白血病)?陰性|エイズ[＆&]?白血病ともに陰性|血液検査陰性)/.test(f) ? false : null,
+      am: pick(body, WORD.am, NOT.am), gen: pick(body, WORD.gen, NOT.gen), sho: pick(body, WORD.sho, NOT.sho), cat: pick(body, WITHCAT),
+      note: NOTE.map(function (x) { return pick(all, x); }).filter(function (x, i, l) { return x && l.indexOf(x) === i; }).slice(0, 2)
+    };
+  }
+  function rid(r) {
+    if (r.img) return r.img;
+    var s = [r.t, r.name, r.org || '', r.date || ''].concat(r.sep || []).join('|'), x = 0;
+    Array.from(s).forEach(function (c) { x = (x * 31 + c.codePointAt(0)) >>> 0; });
+    return 'k' + x.toString(36);
+  }
+  /** 掲載の目印。確認待ちの子の名前を、画面の側に出さずに外すために使う */
+  function mark(org, name) { var x = 7; Array.from(org + '|' + name).forEach(function (c) { x = (x * 31 + c.codePointAt(0)) >>> 0; }); return x.toString(36); }
+  function lab(k, v) { var o = OPT[k].filter(function (x) { return x[0] === v; })[0]; return o ? o[1] : ''; }
+  function sexJ(s) { return s === 'オス' ? '男の子' : s === 'メス' ? '女の子' : ''; }
+  function ageJ(k) {
+    if (k.un) return '掲載文では' + k.age + '（いつの時点かは不明）';
+    if (k.mo == null) return '';
+    if (k.mo < 12) return k.mo + 'か月くらい';
+    if (k.mo < 24) return '1歳' + (k.mo % 12 ? k.mo % 12 + 'か月' : '') + 'くらい';
+    return Math.floor(k.mo / 12) + '歳くらい';
+  }
+  /** 受け取った条件を、決めた選択肢だけにする */
+  function clean(c) {
+    var o = {}; c = c || {};
+    Object.keys(OPT).forEach(function (k) {
+      var ok = OPT[k].map(function (x) { return x[0]; });
+      if (MULTI[k]) o[k] = ok.filter(function (v) { return Array.isArray(c[k]) && c[k].indexOf(v) >= 0; });
+      else o[k] = ok.indexOf(c[k]) >= 0 ? c[k] : ok[0];
+    });
+    if (o.sp === '犬') o.fiv = '';
+    return o;
+  }
+  /** o=合う n=違う u=載っていない。null はお知らせしない */
+  function judge(k, S) {
+    if (!k || (S.sp && k.sp !== S.sp)) return null;
+    if (S.fiv === 'no' && k.sp === '猫' && k.fiv === true) return null;
+    var o = [], n = [], u = [], has = function (a, v) { return a.indexOf(v) >= 0; };
+    if (S.age.length) {
+      var m = k.mo, b = m < 12 ? 'k' : m < 84 ? 'a' : 's';
+      if (m == null) u.push('年齢');
+      else if (k.un) u.push('今の年齢（掲載文では' + k.age + '）');
+      else if (has(S.age, b)) o.push(ageJ(k));
+      else if ((has(S.age, 'k') && m < 24) || (has(S.age, 'a') && m >= 8 && m < 120) || (has(S.age, 's') && m >= 60)) n.push('年齢は' + ageJ(k) + 'です');
+      else return null;
+    }
+    if (S.sex) { if (!sexJ(k.sex)) u.push('性別'); else if (k.sex === S.sex) o.push(sexJ(k.sex)); else n.push(sexJ(k.sex) + 'です'); }
+    if (S.area.length) {
+      if (!k.area) u.push('いる場所');
+      else if (S.area.some(function (a) { return AREA[a].test(k.area); })) o.push(k.area);
+      else n.push(k.area + 'の子です');
+    }
+    if (S.per.length) {
+      var h = S.per.filter(function (p) { return k[p]; });
+      if (h.length) h.forEach(function (p) { o.push(lab('per', p) + '：紹介文に「' + k[p] + '」'); });
+      else if (S.per.length === 1 && S.per[0] === 'sho' && k.gen) n.push('元気なタイプのようです：紹介文に「' + k.gen + '」');
+      else u.push('性格');
+    }
+    if (S.fiv === 'no' && k.sp === '猫') { if (k.fiv === false) o.push('猫エイズは陰性'); else u.push('猫エイズの検査の結果'); }
+    if (n.length > 1 || n.length + u.length > 2) return null;
+    return { k: k, o: o, n: n, u: u, hit: !n.length && !u.length };
+  }
+  function rank(kids, S) {
+    return kids.map(function (k) { return judge(k, S); }).filter(Boolean).sort(function (a, b) { return b.hit - a.hit || a.n.length - b.n.length || a.u.length - b.u.length || b.o.length - a.o.length; });
+  }
+  /** 同じ写真のきょうだいは1枚にまとめる */
+  function pack(R) {
+    var o = [];
+    R.forEach(function (r) {
+      var f = r.k.pg && o.filter(function (x) { return x.k.pg === r.k.pg && x.hit === r.hit; })[0];
+      if (f) { f.more.push(r.k.n); f.keys.push(r.k.key); } else { o.push({ k: r.k, o: r.o, n: r.n, u: r.u, hit: r.hit, more: [], keys: [r.k.key] }); }
+    });
+    return o;
+  }
+  function checks(k, S) {
+    var c = [], has = function (v) { return S.home.indexOf(v) >= 0; };
+    if (k.fiv === true) c.push('猫エイズキャリアの子です。' + (has('cat') ? 'いっしょに暮らす猫さんへの感染を防ぐ暮らし方を、先に動物病院で聞いておくと安心です。' : ''));
+    k.note.forEach(function (x) { c.push('掲載に「' + x + '」とあります。'); });
+    if (has('cat') && k.sp === '猫') c.push(k.cat ? 'ほかの猫とのことは、紹介文に「' + k.cat + '」とあります。' : 'ほかの猫との相性は、掲載に書かれていません。');
+    var w = [has('cat') && k.sp === '犬' && '猫', has('dog') && '犬', has('kid') && '小さなお子さん'].filter(Boolean);
+    if (w.length) c.push(w.join('や') + 'との相性は、掲載に書かれていません。');
+    return c;
+  }
+  function sub(k) { return [k.sp, sexJ(k.sex), ageJ(k), k.area].filter(Boolean).join('・'); }
+  function words(S) {
+    var l = function (k) { return S[k].map(function (v) { return lab(k, v); }).join('か'); };
+    return [S.sp || '犬か猫', S.age.length ? l('age') : '年齢はこだわらない', S.sex ? sexJ(S.sex) : '性別はこだわらない', S.area.length ? l('area') : '県内どこでも', l('per'), S.fiv === 'no' ? '猫エイズキャリアの子はむずかしい' : ''].filter(Boolean).join('、');
+  }
+  return { mark: mark, OPT: OPT, MULTI: MULTI, kid: kid, clean: clean, judge: judge, rank: rank, pack: pack, checks: checks, sub: sub, words: words };
+}
+var Match = makeMatch_({});
+</script>
+<script>
+(function(){
+const $=i=>document.getElementById(i),P='./',API='https://script.google.com/macros/s/AKfycbx9_oqeuq-JiFUVjKFVZRzoXWYsmlo6nmICGpMCoaglQyYBwjbLth1dlHiaLlGKLDgeFA/exec';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ERR={mail:'メールアドレスの形を確かめてください。',agree:'「18歳以上で、上の内容を確かめました」に印を付けてください。',testing:'試験中のため、このメールアドレスではまだ登録できません。',limit:'今は受付の人数がいっぱいです。空きが出たら、また受け付けます。',many:'確認メールを何度もお送りしています。届いているメールをご確認ください。',full:'今日送れるメールの数を使い切りました。明日もう一度お試しください。',busy:'混み合っています。少し待って、もう一度押してください。',nokey:'この登録は見つかりませんでした。期限が過ぎて消えたか、すでに終わりにした登録です。'};
+const msg=c=>ERR[c]||'うまくいきませんでした。少し待って、もう一度お試しください。';
+const TRY=!!(window.google&&google.script);
+const GS=window.google&&google.script&&google.script.run;
+const api=b=>GS?new Promise(r=>google.script.run.withSuccessHandler(r).withFailureHandler(()=>r({ok:false,code:'error'})).api(b)):fetch(API,{method:'POST',body:JSON.stringify(b)}).then(r=>r.json()).catch(()=>({ok:false,code:'error'}));
+let S=Match.clean({sp:'猫'}),OFF=[],K=null,KEY='',ME=null,end='',editing=false;
+const show=v=>{$('wait').hidden=true;['form','done','ok','me'].forEach(x=>$('v-'+x).hidden=x!==v);window.scrollTo(0,0)};
+const say=(id,t,bad)=>{$(id).textContent=t;$(id).className=bad?'err':''};
+const pic=k=>k.pic?`<img src="${esc(/^http/.test(k.pic)?k.pic:P+k.pic)}" alt="" loading="lazy">`:'<i></i>';
+const tag=r=>`<span class="tag${r.hit?'':' near'}">${r.hit?'ぴったり':'近い子'}</span>`;
+function now(){if(!K)return;const R=Match.rank(K.filter(k=>!OFF.includes(Match.mark(k.org,k.n))),S),H=R.filter(r=>r.hit).length,L=Match.pack(R).slice(0,4),l=R.length-L.reduce((a,r)=>a+r.keys.length,0);
+ $('now').innerHTML=`<h2>今この条件に合う子</h2><p class="nums"><span>ぴったり <b>${H}</b>匹</span><span>近い子 <b>${R.length-H}</b>匹</span></p>`+(L.length?L.map(r=>`<div class="kid">${pic(r.k)}<div><h3>${tag(r)}${esc(r.k.n)}</h3><p>${esc(Match.sub(r.k))}</p><p>${esc(r.hit?r.o.slice(-1)[0]||'':r.n.length?r.n[0]:r.u.join('、')+'は載っていません')}</p>${r.more.length?`<p>${esc('同じ写真の'+r.more.join('、')+'も、条件は同じです。')}</p>`:''}</div></div>`).join('')+(l>0?`<p class="hint">ほか${l}匹</p>`:''):'<p>今はいません。このまま登録して待つか、条件を1つ減らすと見つかりやすくなります。</p>')}
+function form(){document.querySelectorAll('.ch').forEach(d=>{const k=d.dataset.k,one=!Match.MULTI[k];d.innerHTML=Match.OPT[k].map(([v,t],i)=>`<label><input type="${one?'radio':'checkbox'}" name="${k}" id="${k}-${i}" value="${v}"${(one?S[k]===v:S[k].includes(v))?' checked':''}><span>${t}</span></label>`).join('')});
+ $('fivbox').hidden=S.sp==='犬';['embox','agbox','prom'].forEach(i=>$(i).hidden=editing);$('sb').textContent=editing?'この条件に変える':'登録する';now()}
+function me(r){ME=r;S=Match.clean(r.c);document.querySelectorAll('.cond').forEach(e=>e.textContent=r.words);$('until').textContent=r.end+'まで'+(r.st==='お休み'?'（お休み中）':'');$('pau').textContent=r.st==='お休み'?'お知らせを再開する':'お休みする'}
+function done(h,t,b){$('dh').textContent=h;$('dt').textContent=t;$('db').innerHTML=b||`<a class="btn sub" href="${P}#adopt" target="_blank" rel="noopener">里親募集を見る</a>`;show('done')}
+$('f').addEventListener('change',e=>{const k=e.target.name;if(!Match.OPT[k])return;const v=[...document.querySelectorAll(`[name=${k}]:checked`)].map(x=>x.value);S=Match.clean({...S,[k]:Match.MULTI[k]?v:v[0]});if(k==='sp')form();else now();if(k==='sp')$(e.target.id).focus()});
+const busy=async(b,f)=>{b.disabled=true;try{return await f()}finally{b.disabled=false}};
+$('f').addEventListener('submit',e=>{e.preventDefault();const b=e.submitter||$('f').querySelector('[type=submit]');busy(b,async()=>{
+ if(editing){say('msg','変えています…');const r=await api({a:'change',k:KEY,c:S});if(!r.ok)return say('msg',msg(r.code),1);me(r);say('msg','');say('st','条件を変えました');return show('me')}
+ const m=$('em').value.trim();if(!m||!$('em').checkValidity()){say('msg',ERR.mail,1);return $('em').focus()}
+ if(!$('ag').checked){say('msg',ERR.agree,1);return $('ag').focus()}
+ say('msg','送っています…');const r=await api({a:'add',m,ag:true,w:$('w').value,c:S});if(!r.ok)return say('msg',msg(r.code),1);say('msg','');
+ done('確認メールを送りました',m+' に届いたメールのボタンを押すと、登録が完了します。届かないときは、迷惑メールの中もご確認ください。')})});
+$('okb').onclick=()=>busy($('okb'),async()=>{say('om','登録しています…');const r=await api({a:'confirm',k:KEY});if(!r.ok)return say('om',msg(r.code),1);me(r);say('st','登録が完了しました。最初のお知らせをメールで送りました。');show('me')});
+$('chg').onclick=()=>{editing=true;form();show('form')};
+$('ext').onclick=()=>busy($('ext'),async()=>{const r=await api({a:'extend',k:KEY});if(!r.ok)return say('st',msg(r.code),1);me(r);say('st','期限をのばしました')});
+$('pau').onclick=()=>busy($('pau'),async()=>{const on=ME.st!=='お休み',r=await api({a:'pause',k:KEY,on});if(!r.ok)return say('st',msg(r.code),1);me(r);say('st',on?'お休みしました。再開するまでメールは届きません。':'再開しました')});
+document.querySelectorAll('[data-end]').forEach(b=>b.onclick=()=>{end=b.dataset.end;$('sure').hidden=false;$('yes').focus()});
+$('no').onclick=()=>{$('sure').hidden=true};
+$('yes').onclick=()=>busy($('yes'),async()=>{const r=await api({a:'end',k:KEY});if(!r.ok)return say('st',msg(r.code),1);done(end==='1'?'おめでとうございます':'登録を終わりにしました','メールアドレスと条件を消しました。これからお知らせは届きません。')});
+async function start(q){KEY=q.k||'';editing=false;
+ api({a:'info'}).then(i=>{if(!i.ok)return;OFF=i.hold||[];$('trial').hidden=!i.trial;if(i.full&&!KEY)say('msg',ERR.limit,1);now()});
+ if(KEY){const r=await api({a:'get',k:KEY});if(!r.ok)done('登録が見つかりません',msg(r.code));else{me(r);show(r.st==='確認待ち'?'ok':'me')}}else{form();show('form')}
+ try{const n=new Date(),b=(await(await fetch(P+'snapshot.json?t='+Date.now())).json()).base;K=b.map(r=>Match.kid(r,n)).filter(Boolean);now()}catch(e){$('now').textContent='今いる子を読み込めませんでした。登録はこのままできます。'}}
+if(window.google&&google.script&&google.script.url)google.script.url.getLocation(l=>start(l.parameter||{}));else start(Object.fromEntries(new URLSearchParams(location.search||location.hash.slice(1))));
+if(!TRY)addEventListener('hashchange',()=>{$('sure').hidden=true;start(Object.fromEntries(new URLSearchParams(location.hash.slice(1))))});
+})();
+</script>
+<footer class="credit">にゃんわん通信ポータル（合同会社オフィス野村）<br><a href="./#adopt">里親募集を見る</a>　<a href="./#law">連絡先</a></footer>
+<script src="analytics.js" defer></script>
+</body>
+</html>
