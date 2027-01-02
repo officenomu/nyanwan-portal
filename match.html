@@ -312,7 +312,7 @@ async function start(q){KEY=q.k||'';editing=false;
  api({a:'info'}).then(i=>{if(!i.ok)return;OFF=i.hold||[];$('trial').hidden=!i.trial;if(i.full&&!KEY)say('msg',ERR.limit,1);now()});
  if(KEY){const r=await api({a:'get',k:KEY});if(!r.ok)done('登録が見つかりません',msg(r.code));else{me(r);show(r.st==='確認待ち'?'ok':'me')}}else{form();show('form')}
  try{const n=new Date(),b=(await(await fetch(P+'snapshot.json?t='+Date.now())).json()).base;K=b.map(r=>Match.kid(r,n)).filter(Boolean);now()}catch(e){$('now').textContent='今いる子を読み込めませんでした。登録はこのままできます。'}}
-if(window.google&&google.script&&google.script.url)google.script.url.getLocation(l=>start(l.parameter||{}));else start(Object.fromEntries(new URLSearchParams(location.search||location.hash.slice(1))));
+if(window.google&&google.script&&google.script.url)google.script.url.getLocation(l=>start(l.parameter||{}));else start(Object.fromEntries(new URLSearchParams(location.hash.slice(1)||location.search)));
 if(!TRY)addEventListener('hashchange',()=>{$('sure').hidden=true;start(Object.fromEntries(new URLSearchParams(location.hash.slice(1))))});
 })();
 </script>
