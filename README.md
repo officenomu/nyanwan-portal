@@ -151,3 +151,7 @@
 - `sitemap.xml` に載せるのは index・hojo・maigo・guide-adopt・guide-lost・maigo-qa・guide-cat の7ページ（`#` 付きの画面は、検索では別ページとして扱われない）。ページを増やしたら足す
 - `robots.txt` は `https://officenomu.github.io/robots.txt` の位置でないと効かないので、このリポジトリには置いていない（なくても検索には載る）
 - アイコンは `favicon.svg`・`favicon.ico`・`icon-192.png`・`apple-touch-icon.png`（iPhoneのホーム画面用）。ページを増やしたら `<head>` の `rel="icon"` などの行も入れる
+
+## 合う子が載ったらお知らせ（match.html）
+
+里親になりたい方が希望を登録し、合う子が載ったらメールで知らせる仕組み。登録とメール送信は Google Apps Script（コードは officenomu/nyantokanaruwan の gas/matching/）。毎日17時台に snapshot.json を読んで照らし合わせる。match.html の中の makeMatch_ は Apps Script の match.gs と同じものなので、直すときは両方を直す。

@@ -158,6 +158,11 @@ w.querySelector('.tabm').addEventListener('click',()=>t.scrollBy({left:t.clientW
 @media(max-width:700px){.hm{gap:8px}.hm .main{grid-column:1/-1}.hb{grid-column:span 3;gap:6px;min-height:72px;padding:10px 12px}.hb.main{gap:12px;min-height:80px;padding-inline:16px}.main b{font-size:24px}.main strong{font-size:32px}.hs{grid-column:span 3}}
 @media(max-width:359px){.hb{padding-inline:10px}.hb b{font-size:17px}.hb:not(.main) small{display:none}.hb strong{font-size:22px}}
 .hn{padding-block:16px 56px}
+.mtc{display:flex;align-items:center;gap:12px 18px;margin-top:18px;padding:14px 18px;background:var(--pale);border:2px solid var(--gin);border-radius:14px;color:var(--ink);text-decoration:none}
+.mtc span{flex:1}.mtc b{display:block;font:700 18px/1.4 "Zen Maru Gothic","Noto Sans JP",sans-serif}.mtc small{display:block;font-size:14px;line-height:1.5;color:var(--mute)}
+.mtc em{flex:none;display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 20px;border-radius:999px;background:var(--ginB);color:#fff;font-style:normal;font-weight:700}
+@media(max-width:600px){.mtc{flex-direction:column;align-items:stretch}}
+@media(max-width:600px){#mtc-list{gap:10px;margin-top:10px;padding:12px 14px}#mtc-list b{font-size:16px}#mtc-list small{display:none}}
 .hnh{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .hnh h2{margin:0;font-size:20px}
 .hnh a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-decoration:none}
@@ -208,6 +213,7 @@ w.querySelector('.tabm').addEventListener('click',()=>t.scrollBy({left:t.clientW
  <p class="note stale" hidden>最新の情報を確認できなかったため、少し前の内容を表示しています。 <button class="btn sub" type="button" data-reload="1">もう一度読み込む</button></p>
  <div class="grid" id="home-grid"></div>
  <a class="hnall" href="#adopt">里親募集の子をすべて見る</a>
+ <a class="mtc" href="match.html"><span><b>希望に合う子が載ったら、メールでお知らせします</b><small>種類・年齢・性格などを選ぶだけ。無料で、お名前や住所は聞きません。</small></span><em>希望を登録する</em></a>
 </section>
 <div class="bar" id="bar">
  <div class="wrap">
@@ -352,6 +358,7 @@ html.orgmode .credit{display:block}
 .dv a:not(.back):not(.line){color:var(--ginD)}
 </style>
 <main class="wrap" id="list-view">
+ <a class="mtc" href="match.html" id="mtc-list" style="display:none"><span><b>希望に合う子が載ったら、メールでお知らせします</b><small>種類・年齢・性格などを選ぶだけ。無料で、お名前や住所は聞きません。</small></span><em>希望を登録する</em></a>
  <p class="count" id="count"></p>
  <p class="note stale" hidden>最新の情報を確認できなかったため、少し前の内容を表示しています。 <button class="btn sub" type="button" data-reload="1">もう一度読み込む</button></p>
  <div class="grid" id="grid"><div class="empty" style="grid-column:1/-1">掲載情報を読み込んでいます…</div></div>
@@ -742,6 +749,7 @@ function home(){
  else drawCards($('home-grid'),all().map((r,i)=>[r,i]).filter(([r])=>r.t==='adopt'&&live(r)&&!isDone(r)).sort(byNew).slice(0,HOME_NEW));
  window.scrollTo(0,0)}
 function render(){
+ $('mtc-list').style.display=view==='adopt'&&!org?'':'none';
  if(DATA==='wait'||DATA==='fail'){$('count').textContent='';$('grid').innerHTML=waitBox();return}
  counts();
  if(view==='orgs'){orgList();$('srcnote').style.display='';return}
@@ -754,7 +762,7 @@ function render(){
  const name=(org?org+'の':'')+{adopt:'里親募集',lost:'迷子情報',events:'イベント'}[kind];
  $('count').innerHTML=`${esc(name)} <strong>${hits.length}</strong> 件`;
  drawCards($('grid'),hits);
- if(!hits.length)$('grid').innerHTML=`<div class="empty" style="grid-column:1/-1"><h3>${kind==='events'&&!list.some(r=>r.t==='events'&&(!org||r.org===org))?'イベントはまだありません':'条件に合う情報がありません'}</h3>${kind==='events'?'譲渡会などの予定が入ると、ここに並びます。終わったイベントは自動で消えます。':'条件をゆるめるか、キーワードを変えてみてください。'}</div>`;
+ if(!hits.length)$('grid').innerHTML=`<div class="empty" style="grid-column:1/-1"><h3>${kind==='events'&&!list.some(r=>r.t==='events'&&(!org||r.org===org))?'イベントはまだありません':'条件に合う情報がありません'}</h3>${kind==='events'?'譲渡会などの予定が入ると、ここに並びます。終わったイベントは自動で消えます。':'条件をゆるめるか、キーワードを変えてみてください。'}${kind==='adopt'?'<p><a class="lnk" href="match.html">合う子が載ったら、メールで知らせてもらう →</a></p>':''}</div>`;
  $('srcnote').style.display=kind==='adopt'?'':'none'}
 // お役立ちガイドの一覧（#guide）。各ページは guide-adopt.html などの別ファイル
 const GLINK={adopt:'<a href="guide-adopt.html"><span><b>初めて里親を考えている方へ</b><small>お迎えの流れ・費用・準備</small></span><span aria-hidden="true">→</span></a>',lost:'<a href="maigo-qa.html"><span><b>いま探している方へ さがし方Q&amp;A</b><small>選ぶだけで、いますぐやることが順番に出ます</small></span><span aria-hidden="true">→</span></a><a href="guide-lost.html"><span><b>迷子になったとき・保護したとき</b><small>まず連絡するところ・探し方・チラシの作り方</small></span><span aria-hidden="true">→</span></a>'};

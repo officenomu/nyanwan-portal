@@ -22,7 +22,7 @@
   };
   const GUIDES = {
     'guide-adopt': '初めて里親を考えている方へ', 'guide-lost': '迷子になったとき・保護したとき', 'guide-cat': '猫が苦手な方へ 猫対策',
-    'maigo-qa': '迷子の犬・猫のさがし方Q&A',
+    'maigo-qa': '迷子の犬・猫のさがし方Q&A', 'match': '合う子が載ったらお知らせ',
   };
 
   // 今の画面を {path, title} で返す。数えない画面は null。
